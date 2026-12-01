@@ -7,8 +7,8 @@ description: "Preços de referência de Presença Digital Local, Sites & Integra
 canonical: "https://www.v2o5.com.br/precos"
 robots: null
 h1: "O preço de cada solução, antes de qualquer conversa."
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:18:49.768Z"
+fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # O preço de cada solução, antes de qualquer conversa.
@@ -23,7 +23,7 @@ Cada pacote diz o que entra e o que fica de fora. Na dúvida, o diagnóstico gra
 
 [Presença Digital Local Quando o cliente procura o seu negócio e acha informação errada, perfil parado ou não acha como chamar. A partir de R$ 790](/presenca-digital-local)
 
-[Sites & Integrações Quando o negócio depende só de rede social ou de portal, ou tem um site que não leva quem chega até a conversa. A partir de R$ 2.900](/criacao-de-sites)
+[Sites & Integrações Quando o negócio depende só de rede social ou de portal, ou tem um site que não leva quem chega até a conversa. A partir de R$ 1.900](/criacao-de-sites)
 
 [Atendimento com IA Quando o cliente chama no WhatsApp e fica esperando, ou a conversa se perde e ninguém chama de volta. A partir de R$ 3.900](/agente-de-ia-para-whatsapp)
 
@@ -53,15 +53,15 @@ R$ 1.490
 
 Landing Page
 
-R$ 2.900
+R$ 1.900
 
 Site Personalizado
 
-R$ 5.900
+R$ 3.900
 
 Site Conectado
 
-A partir de R$ 9.900
+A partir de R$ 6.900
 
 [Ver Sites & Integrações](/criacao-de-sites)
 
@@ -108,7 +108,7 @@ Preço, pagamento, o que cada solução entrega e o que vem depois. Se a sua per
 
 Quanto custa?
 
-O diagnóstico inicial, de 45 minutos, é gratuito. Preços de entrada: Presença Digital Local, a partir de R$ 790; Sites & Integrações, a partir de R$ 2.900; Atendimento com IA, a partir de R$ 3.900. A continuidade tem planos a partir de R$ 349/mês. São preços de referência: o valor fechado sai em proposta, para um escopo conhecido.
+O diagnóstico inicial, de 45 minutos, é gratuito. Preços de entrada: Presença Digital Local, a partir de R$ 790; Sites & Integrações, a partir de R$ 1.900; Atendimento com IA, a partir de R$ 3.900. A continuidade tem planos a partir de R$ 349/mês. São preços de referência: o valor fechado sai em proposta, para um escopo conhecido.
 
 Preciso contratar tudo?
 

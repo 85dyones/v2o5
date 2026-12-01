@@ -7,8 +7,8 @@ description: "Digitalização para pequenos negócios: presença no Google, site
 canonical: "https://www.v2o5.com.br"
 robots: null
 h1: "Coloque seu negócio no mapa e cuide de cada cliente que chega."
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:18:49.768Z"
+fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 Digitalização para pequenos negócios
@@ -51,7 +51,7 @@ Cada uma resolve um tipo de problema e tem pacotes com preço de referência. El
 
 [Presença Digital Local → Quando o cliente procura o seu negócio e acha informação errada, perfil parado ou não acha como chamar. Perfil no Google, redes e WhatsApp organizados, com pedido de avaliação, modelos de conteúdo e, se quiser, a rotina mensal. A partir de R$ 790](/presenca-digital-local)
 
-[Sites & Integrações → Quando o negócio depende só de rede social ou de portal, ou tem um site que não leva quem chega até a conversa. Site próprio, rápido no celular e achado no Google, que leva o cliente até o WhatsApp e, quando precisa, se liga ao sistema que você já usa. A partir de R$ 2.900](/criacao-de-sites)
+[Sites & Integrações → Quando o negócio depende só de rede social ou de portal, ou tem um site que não leva quem chega até a conversa. Site próprio, rápido no celular e achado no Google, que leva o cliente até o WhatsApp e, quando precisa, se liga ao sistema que você já usa. A partir de R$ 1.900](/criacao-de-sites)
 
 [Atendimento com IA → Quando o cliente chama no WhatsApp e fica esperando, ou a conversa se perde e ninguém chama de volta. WhatsApp organizado e um agente de IA que responde na hora e passa a conversa à pessoa certa. No Integrado, entra também o contato de volta com quem já comprou. A partir de R$ 3.900](/agente-de-ia-para-whatsapp)
 
@@ -150,7 +150,7 @@ Preço, pagamento, o que cada solução entrega e o que vem depois. Se a sua per
 
 Quanto custa?
 
-O diagnóstico inicial, de 45 minutos, é gratuito. Preços de entrada: Presença Digital Local, a partir de R$ 790; Sites & Integrações, a partir de R$ 2.900; Atendimento com IA, a partir de R$ 3.900. A continuidade tem planos a partir de R$ 349/mês. São preços de referência: o valor fechado sai em proposta, para um escopo conhecido.
+O diagnóstico inicial, de 45 minutos, é gratuito. Preços de entrada: Presença Digital Local, a partir de R$ 790; Sites & Integrações, a partir de R$ 1.900; Atendimento com IA, a partir de R$ 3.900. A continuidade tem planos a partir de R$ 349/mês. São preços de referência: o valor fechado sai em proposta, para um escopo conhecido.
 
 Preciso contratar tudo?
 

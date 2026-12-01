@@ -7,8 +7,8 @@ description: "Site ligado ao estoque do sistema da loja (Revenda Mais, Autoconf 
 canonical: "https://www.v2o5.com.br/segmentos/revendas-de-veiculos"
 robots: null
 h1: "Site de estoque e atendimento com IA para revendas de veículos."
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:18:49.768Z"
+fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # Site de estoque e atendimento com IA para revendas de veículos.
@@ -97,7 +97,7 @@ Para a revenda que quer o site ligado ao estoque do sistema de gestão, com os c
 
 Implantação
 
-A partir de R$ 9.900
+A partir de R$ 6.900
 
 Continuidade opcional
 

@@ -3,8 +3,8 @@ rota: "/llms.txt"
 url: "https://www.v2o5.com.br/llms.txt"
 status: 200
 content_type: "text/plain; charset=utf-8"
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:18:49.768Z"
+fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
 ---
 
 <!-- Corpo de /llms.txt exatamente como servido (gerado por src/app/llms.txt/route.ts). -->
@@ -30,9 +30,9 @@ Fora dos pacotes: Verba de anúncios; Gravação presencial de fotos e vídeos; 
 
 ### [Sites & Integrações](https://www.v2o5.com.br/criacao-de-sites)
 Quando o negócio depende só de rede social ou de portal, ou tem um site que não leva quem chega até a conversa. Site próprio, rápido no celular e achado no Google, que leva o cliente até o WhatsApp e, quando precisa, se liga ao sistema que você já usa.
-- Landing Page: R$ 2.900. Para um serviço ou uma oferta que precisa de uma página que leve o cliente até a conversa.
-- Site Personalizado: R$ 5.900. Para o negócio que precisa de um site próprio, com as páginas dos seus serviços e o WhatsApp à mão.
-- Site Conectado: a partir de R$ 9.900. Para quem precisa do site ligado ao sistema que já usa.
+- Landing Page: R$ 1.900. Para um serviço ou uma oferta que precisa de uma página que leve o cliente até a conversa.
+- Site Personalizado: R$ 3.900. Para o negócio que precisa de um site próprio, com as páginas dos seus serviços e o WhatsApp à mão.
+- Site Conectado: a partir de R$ 6.900. Para quem precisa do site ligado ao sistema que já usa.
 Fora dos pacotes: Domínio, e-mail, APIs pagas e licenças de terceiros; Mídia paga; Loja virtual com pagamento; Fotos e vídeos; Integrações novas depois da entrega.
 
 ### [Atendimento com IA](https://www.v2o5.com.br/agente-de-ia-para-whatsapp)

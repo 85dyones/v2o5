@@ -47,7 +47,7 @@ describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026; Atendime
   });
 
   it("o preço de entrada é o da tabela do handoff", () => {
-    expect(OFERTAS.map(precoDeEntrada)).toEqual([790, 2900, 3900]);
+    expect(OFERTAS.map(precoDeEntrada)).toEqual([790, 1900, 3900]);
     expect(continuidadeAPartirDe()).toBe(349);
   });
 
@@ -59,9 +59,9 @@ describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026; Atendime
         ["Presença Estruturada", 1490, false, 490],
       ],
       sites: [
-        ["Landing Page", 2900, false, null],
-        ["Site Personalizado", 5900, false, null],
-        ["Site Conectado", 9900, true, null],
+        ["Landing Page", 1900, false, null],
+        ["Site Personalizado", 3900, false, null],
+        ["Site Conectado", 6900, true, null],
       ],
       atendimento: [
         ["Atendimento Essencial", 3900, true, null],
@@ -103,7 +103,7 @@ describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026; Atendime
   it("revenda compra o Site Conectado: não há pacote automotivo, e a faixa interna fica em oferta.md (17/11/2026)", () => {
     expect(ofertaDa("sites").pacotes.map((p) => p.nome)).not.toContain("Site Automotivo Integrado");
     const conectado = ofertaDa("sites").pacotes.find((p) => p.nome === "Site Conectado")!;
-    expect(precoEmTexto(conectado.preco)).toBe("a partir de R$ 9.900");
+    expect(precoEmTexto(conectado.preco)).toBe("a partir de R$ 6.900");
     expect(conectado.inclui.join(" ")).toMatch(/estoque/);
     expect(vigente).toContain("R$ 11.900 a R$ 16.900");
     expect(JSON.stringify(OFERTAS)).not.toMatch(/11\.900|16\.900|Automotivo/);

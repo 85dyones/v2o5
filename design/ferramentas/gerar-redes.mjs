@@ -156,7 +156,7 @@ cartao({ arquivo: "linkedin-servico-atendimento-1200x627.png", etiqueta: "Atendi
   linhas: [["Atendimento Essencial", "Caixa organizada e agente de IA", "a partir de R$ 3.900"], ["Atendimento Integrado", "Qualifica e leva ao seu sistema", "a partir de R$ 6.900"]],
   rodape: "IA e mensagens pelo valor do provedor. O valor fechado sai em proposta." });
 cartao({ arquivo: "linkedin-servico-sites-1200x627.png", etiqueta: "Sites & Integrações", cor: COR.azul, titulo: "Site próprio, rápido e ligado ao seu sistema.",
-  linhas: [["Landing Page", "Uma oferta, uma página", "R$ 2.900"], ["Site Personalizado", "Estrutura comercial", "R$ 5.900"], ["Site Conectado", "CRM ou estoque", "a partir de R$ 9.900"]],
+  linhas: [["Landing Page", "Uma oferta, uma página", "R$ 1.900"], ["Site Personalizado", "Estrutura comercial", "R$ 3.900"], ["Site Conectado", "CRM ou estoque", "a partir de R$ 6.900"]],
   rodape: "Case: Motors Store · capturas de 26/10/2026",
   lateral: `<div class="abs" style="right:64px;top:44px;display:flex;gap:18px"><img src="${dataUri("vitrine.webp", "image/webp")}" style="width:190px;height:411px;object-fit:cover;object-position:top;border:2px solid ${COR.tinta}"><img src="${dataUri("veiculo.webp", "image/webp")}" style="width:190px;height:411px;object-fit:cover;object-position:top;border:2px solid ${COR.tinta};margin-top:56px"></div>` });
 cartao({ arquivo: "linkedin-servico-presenca-1200x627.png", etiqueta: "Presença Digital Local", cor: COR.verde, titulo: "Ser encontrado com a informação certa.",

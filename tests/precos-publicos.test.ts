@@ -51,8 +51,8 @@ const publicos: Record<string, string> = {
 for (const f of [...arquivos("src/app"), ...arquivos("src/components"), ...arquivos("src/lib")]) publicos[f] = ler(f);
 
 describe("preços públicos", () => {
-  it("a lista de permitidos é a tabela de 27/10/2026, sem a Presença Assistida e o Sprint Avançado (25/11/2026)", () => {
-    expect(VALORES_PUBLICOS).toEqual([349, 390, 490, 590, 790, 990, 1490, 2900, 3900, 5900, 6900, 9900]);
+  it("a lista de permitidos é a tabela de 27/10/2026, sem a Presença Assistida e o Sprint Avançado (25/11/2026) e com os Sites de 01/12/2026", () => {
+    expect(VALORES_PUBLICOS).toEqual([349, 390, 490, 590, 790, 990, 1490, 1900, 3900, 6900]);
   });
 
   it("nenhum texto público, código de página, vitrine, llms.txt ou fluxo do n8n traz valor fora da tabela", () => {
@@ -74,9 +74,9 @@ describe("preços públicos", () => {
     for (const n of numeros) expect(VALORES_PUBLICOS, n).toContain(Number(n.split(":")[1]));
   });
 
-  it("o cardápio de 15/10, as faixas de 25/10, as mensalidades de entrada da manhã de 27/10, o Branding (12/11), a Presença Assistida e o Sprint Avançado (25/11) saíram de tudo que é público", () => {
+  it("o cardápio de 15/10, as faixas de 25/10, as mensalidades de entrada da manhã de 27/10, o Branding (12/11), a Presença Assistida e o Sprint Avançado (25/11) e os Sites antigos (01/12) saíram de tudo que é público", () => {
     const todos = Object.values(publicos).join("\n");
-    for (const velho of ["R$ 8.900", "R$ 14.900", "R$ 1.590", "R$ 2.290", "R$ 1.699", "R$ 3.000", "R$ 6.000", "R$ 12.000", "R$ 1.200", "R$ 5.000", "R$ 49,90", "R$ 690", "R$ 249", "R$ 290", "R$ 2.400", "R$ 4.900", "R$ 7.900", "R$ 11.900", "R$ 1.990", "R$ 890", "R$ 12.900"]) {
+    for (const velho of ["R$ 8.900", "R$ 14.900", "R$ 1.590", "R$ 2.290", "R$ 1.699", "R$ 3.000", "R$ 6.000", "R$ 12.000", "R$ 1.200", "R$ 5.000", "R$ 49,90", "R$ 690", "R$ 249", "R$ 290", "R$ 2.400", "R$ 4.900", "R$ 7.900", "R$ 11.900", "R$ 1.990", "R$ 890", "R$ 12.900", "R$ 2.900", "R$ 5.900", "R$ 9.900"]) {
       expect(todos, velho).not.toContain(velho);
     }
     expect(todos).not.toMatch(/sob consulta|por tempo limitado/i);

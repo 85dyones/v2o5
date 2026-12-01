@@ -66,10 +66,10 @@ const PRESENCA = ofertaDa("presenca");
 const ATENDIMENTO = ofertaDa("atendimento");
 const continuidade = (i: number) => PLANOS_DE_CONTINUIDADE[i];
 
-/** "a partir de R$ 2.900": o preço de entrada da solução. */
+/** "a partir de R$ 1.900": o preço de entrada da solução. */
 const entrada = (o: typeof SITES) => precoEmTexto({ valor: precoDeEntrada(o), aPartirDe: true });
 
-/** "Os pacotes: Landing Page, R$ 2.900; ...": a resposta de preço do FAQ, sempre da tabela. */
+/** "Os pacotes: Landing Page, R$ 1.900; ...": a resposta de preço do FAQ, sempre da tabela. */
 const listaDePrecos = (o: typeof SITES) =>
   `Os pacotes: ${o.pacotes
     .map((p) => `${p.nome}, ${precoEmTexto(p.preco)}${p.mensal ? `, com mensalidade opcional de ${mensalEmTexto(p.mensal.valor)}` : ""}`)
