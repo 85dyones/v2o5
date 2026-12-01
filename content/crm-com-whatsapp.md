@@ -7,8 +7,8 @@ description: "CRM simples com o WhatsApp dentro: cada cliente com a conversa e a
 canonical: "https://www.v2o5.com.br/crm-com-whatsapp"
 robots: null
 h1: "CRM com WhatsApp para saber quem atender e quem chamar de volta."
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # CRM com WhatsApp para saber quem atender e quem chamar de volta.
@@ -25,7 +25,7 @@ Entra no Atendimento com IA quando os contatos ficam espalhados entre conversas 
 
 O que entra
 
-Etapas e campos do seu negócio, WhatsApp dentro do CRM, banco de dados próprio, backups e treinamento da equipe, conforme o escopo
+Etapas e campos do seu negócio, WhatsApp dentro do CRM, banco de dados próprio e treinamento da equipe, conforme o escopo
 
 Funcionando
 
@@ -73,15 +73,15 @@ As conversas ficam junto de cada cliente, com o histórico. O agente de IA e a e
 
 ### Aviso na hora certa
 
-Cliente esperando resposta, horário marcado, orçamento sem retorno: quem cuida dele recebe o aviso.
+Cliente esperando resposta, horário marcado, orçamento sem retorno: quem cuida dele recebe o aviso. Entra no Atendimento Integrado.
 
 ### Do jeito do seu negócio
 
 Os campos são os do seu ramo: o pet e o porte, o procedimento da clínica, o carro da oficina, o veículo de interesse na revenda.
 
-### Banco de dados e backups
+### Banco de dados e backup
 
-Os dados ficam num banco de dados só seu, com backup diário e exportação quando você pedir.
+Os dados ficam num banco de dados só seu, com exportação quando você pedir. Com as Integrações Monitoradas, o backup é diário.
 
 ## Do diagnóstico ao ar.
 
@@ -129,7 +129,7 @@ Banco de dados da Motors Store, lido em 17/11/2026. Leads contados de 05/09 a 17
 
 ## CRM com WhatsApp no Atendimento com IA.
 
-O CRM entra no Atendimento com IA quando os contatos se perdem entre conversas e planilhas. No Essencial, a lista de contatos com a origem; no Integrado, a ligação com o CRM ou o sistema que a empresa já usa, com as etapas e os campos desenhados com a equipe.
+O CRM entra no Atendimento com IA quando os contatos se perdem entre conversas e planilhas. No Essencial, a lista de contatos com a origem; no Integrado, a ligação com o CRM ou o sistema que a empresa já usa, com as etapas e os campos desenhados com a equipe e o aviso para quem cuida do cliente.
 
 [Ver os pacotes e os valores](/agente-de-ia-para-whatsapp#titulo-pacotes)
 

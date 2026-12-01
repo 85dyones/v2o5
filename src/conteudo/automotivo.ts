@@ -135,7 +135,7 @@ export const HUB_AUTOMOTIVO = {
     {
       pergunta: "O site e os dados são meus?",
       resposta:
-        "Sim. Domínio, hospedagem e código ficam no nome da loja, e os dados ficam num banco de dados da sua loja, com exportação quando você pedir, nos termos do contrato.",
+        "Sim. Domínio e código ficam no nome da loja, com o projeto pago. Os dados ficam num banco de dados da loja, com exportação quando você pedir; dados e hospedagem seguem os termos do contrato.",
     },
   ],
   chamada: {

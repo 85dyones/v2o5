@@ -150,7 +150,7 @@ export const SOLUCOES: Solucao[] = [
       {
         pergunta: "O site fica no meu nome?",
         resposta:
-          "O domínio fica no nome da sua empresa, e o código e os dados são entregues nos termos do contrato. Com o Cuidado Técnico, a V2O5 cuida da hospedagem.",
+          "Sim. Domínio e código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato, e com o Cuidado Técnico a V2O5 cuida da hospedagem.",
       },
       {
         pergunta: "Preciso ter fotos e textos prontos?",
@@ -376,7 +376,7 @@ export const SOLUCOES: Solucao[] = [
       "Seus clientes num lugar só, com a conversa do WhatsApp e a origem de cada um, para saber quem atender e quem chamar de volta.",
     fatos: [
       { rotulo: "Na solução", valor: "Entra no Atendimento com IA quando os contatos ficam espalhados entre conversas e planilhas" },
-      { rotulo: "O que entra", valor: "Etapas e campos do seu negócio, WhatsApp dentro do CRM, banco de dados próprio, backups e treinamento da equipe, conforme o escopo" },
+      { rotulo: "O que entra", valor: "Etapas e campos do seu negócio, WhatsApp dentro do CRM, banco de dados próprio e treinamento da equipe, conforme o escopo" },
       { rotulo: "Funcionando", valor: "Motors Store: o cliente atendido pelo agente de IA chega ao CRM do Revenda Mais com a origem e a ficha" },
     ],
     problema: {
@@ -395,7 +395,7 @@ export const SOLUCOES: Solucao[] = [
       },
       {
         titulo: "Aviso na hora certa",
-        texto: "Cliente esperando resposta, horário marcado, orçamento sem retorno: quem cuida dele recebe o aviso.",
+        texto: "Cliente esperando resposta, horário marcado, orçamento sem retorno: quem cuida dele recebe o aviso. Entra no Atendimento Integrado.",
       },
       {
         titulo: "Do jeito do seu negócio",
@@ -403,8 +403,8 @@ export const SOLUCOES: Solucao[] = [
           "Os campos são os do seu ramo: o pet e o porte, o procedimento da clínica, o carro da oficina, o veículo de interesse na revenda.",
       },
       {
-        titulo: "Banco de dados e backups",
-        texto: "Os dados ficam num banco de dados só seu, com backup diário e exportação quando você pedir.",
+        titulo: "Banco de dados e backup",
+        texto: `Os dados ficam num banco de dados só seu, com exportação quando você pedir. Com as ${continuidade(1).nome}, o backup é diário.`,
       },
     ],
     comoFunciona: [
@@ -421,7 +421,7 @@ export const SOLUCOES: Solucao[] = [
       fonte: `${CASE.fonte} Envios ao CRM de 04/11 a 17/11/2026.`,
     },
     naSolucao:
-      "O CRM entra no Atendimento com IA quando os contatos se perdem entre conversas e planilhas. No Essencial, a lista de contatos com a origem; no Integrado, a ligação com o CRM ou o sistema que a empresa já usa, com as etapas e os campos desenhados com a equipe.",
+      "O CRM entra no Atendimento com IA quando os contatos se perdem entre conversas e planilhas. No Essencial, a lista de contatos com a origem; no Integrado, a ligação com o CRM ou o sistema que a empresa já usa, com as etapas e os campos desenhados com a equipe e o aviso para quem cuida do cliente.",
     perguntas: [
       {
         pergunta: "Posso integrar com o sistema que já uso?",

@@ -7,8 +7,8 @@ description: "Chatbot com IA no WhatsApp: um agente que responde na hora com as 
 canonical: "https://www.v2o5.com.br/agente-de-ia-para-whatsapp"
 robots: null
 h1: "Agente de IA para WhatsApp que responde na hora e chama a pessoa certa."
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # Agente de IA para WhatsApp que responde na hora e chama a pessoa certa.
@@ -196,7 +196,8 @@ Para quem quer o agente fazendo as perguntas do seu negócio e levando cada cont
 - Agente de IA que faz as perguntas do seu negócio e agenda ou encaminha
 - Integração com um sistema que a empresa já usa (CRM, agenda, estoque ou catálogo), depois de verificar a documentação e o acesso
 - Contato de volta com quem parou de responder ou já comprou, só para quem consentiu e dentro das regras do WhatsApp
-- Uma rodada de ajustes com as conversas reais
+- Aviso para quem cuida do cliente: conversa esperando resposta, horário marcado ou orçamento sem retorno
+- Mais uma rodada de ajustes, depois da integração
 
 ### Fora dos pacotes
 

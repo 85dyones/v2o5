@@ -7,13 +7,13 @@ description: "A triagem automatizada do WhatsApp da serventia da 16ª Vara Cíve
 canonical: "https://www.v2o5.com.br/cases/16-vara-civel"
 robots: null
 h1: "16ª Vara Cível: a triagem do WhatsApp da serventia."
-extraido_em: "2026-11-27T12:45:09.800Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de português do site), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # 16ª Vara Cível: a triagem do WhatsApp da serventia.
 
-Um WhatsApp para onze setores e o gabinete. A V2O5 desenhou com a serventia a triagem que separa cada pedido antes de ele chegar à equipe.
+Um WhatsApp para onze setores, do arquivo ao gabinete. A V2O5 desenhou com a serventia a triagem que leva cada pedido ao setor certo.
 
 ![Tribunal de Justiça do Estado do Paraná](/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmarca-tjpr.29y-9zpby_ub9.png&w=3840&q=75)
 
