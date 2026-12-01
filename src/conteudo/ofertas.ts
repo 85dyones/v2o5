@@ -118,7 +118,7 @@ const SITES: Oferta = {
   pacotes: [
     {
       nome: "Landing Page",
-      preco: { valor: 2900 },
+      preco: { valor: 1900 },
       para: "Para um serviço ou uma oferta que precisa de uma página que leve o cliente até a conversa.",
       inclui: [
         "Uma página comercial com textos escritos pela V2O5",
@@ -130,7 +130,7 @@ const SITES: Oferta = {
     },
     {
       nome: "Site Personalizado",
-      preco: { valor: 5900 },
+      preco: { valor: 3900 },
       para: "Para o negócio que precisa de um site próprio, com as páginas dos seus serviços e o WhatsApp à mão.",
       inclui: [
         "Site institucional personalizado, com até seis páginas",
@@ -142,7 +142,7 @@ const SITES: Oferta = {
     },
     {
       nome: "Site Conectado",
-      preco: { valor: 9900, aPartirDe: true },
+      preco: { valor: 6900, aPartirDe: true },
       para: "Para quem precisa do site ligado ao sistema que já usa.",
       inclui: [
         "Tudo do Site Personalizado",

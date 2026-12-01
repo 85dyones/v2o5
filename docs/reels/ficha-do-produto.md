@@ -34,7 +34,7 @@ Agência de redes sociais, site de modelo pronto, caderno, planilha e WhatsApp m
 
 ## Oferta e preço (valores sempre de `src/conteudo/ofertas.ts`)
 - **Presença Digital Local** (ser encontrado): Essencial R$ 790 (mensalidade opcional de R$ 390), com o pedido de avaliação no Google; Estruturada R$ 1.490 (mensalidade opcional de R$ 490).
-- **Sites & Integrações** (o seu site): Landing Page R$ 2.900, Site Personalizado R$ 5.900, Site Conectado a partir de R$ 9.900.
+- **Sites & Integrações** (o seu site): Landing Page R$ 1.900, Site Personalizado R$ 3.900, Site Conectado a partir de R$ 6.900.
 - **Atendimento com IA** (cuidar de quem chega): Atendimento Essencial a partir de R$ 3.900; Atendimento Integrado a partir de R$ 6.900. IA e mensagens pelo valor do provedor.
 - **Continuidade** opcional: Cuidado Técnico R$ 349/mês, Integrações Monitoradas R$ 590/mês, Evolução Contínua R$ 990/mês.
 

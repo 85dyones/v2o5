@@ -50,7 +50,7 @@ Link na bio.
 ```
 Quanto custa colocar seu negócio no mapa? Aqui o preço aparece.
 
-A V2O5 digitaliza pequenos negócios que vendem pelo WhatsApp. Atende on-line, em todo o Brasil. Três soluções, com escopo fechado e preço de referência público: Presença Digital Local (a partir de R$ 790), Sites & Integrações (a partir de R$ 2.900) e Atendimento com IA (a partir de R$ 3.900). Tudo começa por um diagnóstico gratuito de 45 minutos, sem compromisso de contratação.
+A V2O5 digitaliza pequenos negócios que vendem pelo WhatsApp. Atende on-line, em todo o Brasil. Três soluções, com escopo fechado e preço de referência público: Presença Digital Local (a partir de R$ 790), Sites & Integrações (a partir de R$ 1.900) e Atendimento com IA (a partir de R$ 3.900). Tudo começa por um diagnóstico gratuito de 45 minutos, sem compromisso de contratação.
 
 Descubra onde seu negócio perde cliente. Gratuitamente.
 Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-1
@@ -60,7 +60,7 @@ Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_med
 ```
 Quanto custa colocar seu negócio no mapa? Aqui o preço aparece.
 
-A V2O5 digitaliza pequenos negócios: faz o cliente encontrar a empresa e faz a empresa atender bem quem chega. Três soluções, cada uma com escopo fechado e preço de referência público: Presença Digital Local (a partir de R$ 790), Sites & Integrações (a partir de R$ 2.900) e Atendimento com IA (a partir de R$ 3.900). Depois do projeto, a continuidade é opcional, a partir de R$ 349 por mês.
+A V2O5 digitaliza pequenos negócios: faz o cliente encontrar a empresa e faz a empresa atender bem quem chega. Três soluções, cada uma com escopo fechado e preço de referência público: Presença Digital Local (a partir de R$ 790), Sites & Integrações (a partir de R$ 1.900) e Atendimento com IA (a partir de R$ 3.900). Depois do projeto, a continuidade é opcional, a partir de R$ 349 por mês.
 
 Tudo começa por um diagnóstico gratuito de 45 minutos. Descubra onde seu negócio perde cliente. Gratuitamente.
 
@@ -234,7 +234,7 @@ Arquivo `L1-17-v3.mp4` · Capa `capas/L1-17-v3.jpg`
 ```
 Orçamento escondido ou preço público?
 
-Presença Digital Local a partir de R$ 790, Sites & Integrações a partir de R$ 2.900 e Atendimento com IA a partir de R$ 3.900.
+Presença Digital Local a partir de R$ 790, Sites & Integrações a partir de R$ 1.900 e Atendimento com IA a partir de R$ 3.900.
 
 Diagnóstico de 45 minutos com o fundador.
 Descubra onde seu negócio perde cliente. Gratuitamente.
@@ -278,7 +278,7 @@ Quanto custa um site que leva o cliente até o WhatsApp?
 
 Sites & Integrações, por dentro: Landing Page, Site Personalizado e Site Conectado.
 
-Site próprio, rápido no celular, que leva o cliente até o WhatsApp e se liga à agenda, ao estoque ou ao sistema que você já usa quando o escopo pede. A partir de R$ 2.900, com o valor fechado em proposta.
+Site próprio, rápido no celular, que leva o cliente até o WhatsApp e se liga à agenda, ao estoque ou ao sistema que você já usa quando o escopo pede. A partir de R$ 1.900, com o valor fechado em proposta.
 
 Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
@@ -291,7 +291,7 @@ Quanto custa um site que leva o cliente até o WhatsApp?
 
 Sites & Integrações, por dentro: Landing Page, Site Personalizado e Site Conectado.
 
-Site próprio, rápido no celular, que leva o cliente até o WhatsApp e se liga à agenda, ao estoque ou ao sistema que você já usa quando o escopo pede. A partir de R$ 2.900, com o valor fechado em proposta.
+Site próprio, rápido no celular, que leva o cliente até o WhatsApp e se liga à agenda, ao estoque ou ao sistema que você já usa quando o escopo pede. A partir de R$ 1.900, com o valor fechado em proposta.
 
 Descubra onde seu negócio perde cliente. Gratuitamente.
 Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=sites-por-dentro
@@ -419,7 +419,7 @@ Arquivos `instagram/dor-site-sem-whatsapp-01.png` a `-07.png`
 ```
 Seu site está no ar. O cliente acha como chamar você? Cinco sinais para conferir.
 
-Site bonito que esconde o WhatsApp é vitrine fechada. Sites & Integrações, a partir de R$ 2.900: site próprio, rápido no celular, com o WhatsApp à vista.
+Site bonito que esconde o WhatsApp é vitrine fechada. Sites & Integrações, a partir de R$ 1.900: site próprio, rápido no celular, com o WhatsApp à vista.
 
 Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
 
@@ -489,7 +489,7 @@ Arquivos `instagram/dor-formulario-01.png` a `-07.png`
 ```
 Para onde vai o contato que chega pelo seu site? Cinco sinais para conferir no seu negócio.
 
-O caminho do formulário até uma pessoa precisa estar desenhado. Na Landing Page, o contato do formulário chega a quem atende, com a origem gravada. A partir de R$ 2.900.
+O caminho do formulário até uma pessoa precisa estar desenhado. Na Landing Page, o contato do formulário chega a quem atende, com a origem gravada. A partir de R$ 1.900.
 
 Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
 
@@ -502,7 +502,7 @@ Link na bio.
 ```
 Para onde vai o contato que chega pelo seu site? Cinco sinais para conferir no seu negócio.
 
-O caminho do formulário até uma pessoa precisa estar desenhado. Na Landing Page, o contato do formulário chega a quem atende, com a origem gravada. A partir de R$ 2.900.
+O caminho do formulário até uma pessoa precisa estar desenhado. Na Landing Page, o contato do formulário chega a quem atende, com a origem gravada. A partir de R$ 1.900.
 
 Descubra onde seu negócio perde cliente. Gratuitamente.
 Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=dor-formulario

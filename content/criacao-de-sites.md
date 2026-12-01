@@ -7,8 +7,8 @@ description: "Site próprio para pequeno negócio, achado no Google e com o What
 canonical: "https://www.v2o5.com.br/criacao-de-sites"
 robots: null
 h1: "Criação de sites profissionais que levam o cliente até o seu WhatsApp."
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:18:49.768Z"
+fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # Criação de sites profissionais que levam o cliente até o seu WhatsApp.
@@ -25,7 +25,7 @@ Quando o negócio depende só de rede social ou de portal, ou tem um site que n�
 
 Preço de entrada
 
-a partir de R$ 2.900, da landing page ao site conectado
+a partir de R$ 1.900, da landing page ao site conectado
 
 Entrega-base
 
@@ -173,7 +173,7 @@ Sites & Integrações
 
 ### Landing Page
 
-R$ 2.900
+R$ 1.900
 
 Preço de referência da implantação.
 
@@ -189,7 +189,7 @@ Sites & Integrações
 
 ### Site Personalizado
 
-R$ 5.900
+R$ 3.900
 
 Preço de referência da implantação.
 
@@ -205,7 +205,7 @@ Sites & Integrações
 
 ### Site Conectado
 
-A partir de R$ 9.900
+A partir de R$ 6.900
 
 Preço de referência da implantação.
 
@@ -242,7 +242,7 @@ O que entra, quanto custa e o que fica de fora. O resto cabe no diagnóstico.
 
 Quanto custa um site profissional?
 
-Os pacotes: Landing Page, R$ 2.900; Site Personalizado, R$ 5.900; Site Conectado, a partir de R$ 9.900. São preços de referência: o valor fechado sai em proposta, depois de conhecer o escopo e o sistema que o site precisa ligar. O diagnóstico inicial, de 45 minutos, é gratuito.
+Os pacotes: Landing Page, R$ 1.900; Site Personalizado, R$ 3.900; Site Conectado, a partir de R$ 6.900. São preços de referência: o valor fechado sai em proposta, depois de conhecer o escopo e o sistema que o site precisa ligar. O diagnóstico inicial, de 45 minutos, é gratuito.
 
 Posso aproveitar o site que já tenho?
 

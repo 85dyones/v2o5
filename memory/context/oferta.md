@@ -20,7 +20,7 @@ Fonte em código: `src/conteudo/ofertas.ts` (as três soluções e a continuidad
 | Solução | Preço público de entrada | Página |
 |---|---|---|
 | Presença Digital Local | a partir de R$ 790 | `/presenca-digital-local` |
-| Sites & Integrações | a partir de R$ 2.900 | `/criacao-de-sites` |
+| Sites & Integrações | a partir de R$ 1.900 | `/criacao-de-sites` |
 | Atendimento com IA | a partir de R$ 3.900 | `/agente-de-ia-para-whatsapp` |
 | Continuidade | planos a partir de R$ 349/mês | `/continuidade` |
 
@@ -43,11 +43,13 @@ Substitui, como oferta, o "Conteúdo e gestão de redes sociais" (R$ 1.500 + R$ 
 ## Sites & Integrações
 | Pacote | Implantação | Escopo de referência |
 |---|---|---|
-| Landing Page | R$ 2.900 | Uma página comercial, formulário ou botão funcional e rastreamento básico |
-| Site Personalizado | R$ 5.900 | Site institucional personalizado, estrutura comercial, SEO técnico básico e contatos funcionais |
-| Site Conectado | a partir de R$ 9.900 | Site personalizado, integração com um sistema existente e medição dos contatos |
+| Landing Page | R$ 1.900 | Uma página comercial, formulário ou botão funcional e rastreamento básico |
+| Site Personalizado | R$ 3.900 | Site institucional personalizado, estrutura comercial, SEO técnico básico e contatos funcionais |
+| Site Conectado | a partir de R$ 6.900 | Site personalizado, integração com um sistema existente e medição dos contatos |
 
-Revenda de veículos compra o Site Conectado (17/11/2026): não há pacote automotivo na tabela. Referência interna para a revenda: perto de R$ 9.900 quando o sistema da loja já tem integração pronta (Revenda Mais em produção) e o escopo é o do pacote; R$ 11.900 a R$ 16.900 quando o sistema ainda não tem integração, quando contatos vão para um CRM separado do gestor ou quando o escopo pede mais (a faixa do antigo Site Automotivo Integrado, 27/10). O público vê só o "a partir de R$ 9.900". Entrega-base de todo site em `src/conteudo/sitePadrao.ts`. Regras: preço fechado só para escopo conhecido; integração só depois de verificar documentação, credenciais, limites e custos do sistema; integração padrão é diferente de desenvolvimento específico; sem promessa de compatibilidade universal; prever veículo vendido, atualização, falha e contato que não chega ao CRM. Fora: domínio, e-mail, APIs pagas e licenças de terceiros, mídia paga, loja com pagamento, fotos e vídeos.
+Preços de Sites de 01/12/2026 (Dyones); antes, Landing Page R$ 2.900, Site Personalizado R$ 5.900 e Site Conectado a partir de R$ 9.900.
+
+Revenda de veículos compra o Site Conectado (17/11/2026): não há pacote automotivo na tabela. Referência interna para a revenda: perto de R$ 6.900 (01/12/2026; antes R$ 9.900) quando o sistema da loja já tem integração pronta (Revenda Mais em produção) e o escopo é o do pacote; R$ 11.900 a R$ 16.900 quando o sistema ainda não tem integração, quando contatos vão para um CRM separado do gestor ou quando o escopo pede mais (a faixa do antigo Site Automotivo Integrado, 27/10). O público vê só o "a partir de R$ 9.900". Entrega-base de todo site em `src/conteudo/sitePadrao.ts`. Regras: preço fechado só para escopo conhecido; integração só depois de verificar documentação, credenciais, limites e custos do sistema; integração padrão é diferente de desenvolvimento específico; sem promessa de compatibilidade universal; prever veículo vendido, atualização, falha e contato que não chega ao CRM. Fora: domínio, e-mail, APIs pagas e licenças de terceiros, mídia paga, loja com pagamento, fotos e vídeos.
 
 ## Atendimento com IA
 | Pacote | Implantação | Escopo de referência |
