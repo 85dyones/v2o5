@@ -7,8 +7,8 @@ description: "Site próprio para pequeno negócio, achado no Google e com o What
 canonical: "https://www.v2o5.com.br/criacao-de-sites"
 robots: null
 h1: "Criação de sites profissionais que levam o cliente até o seu WhatsApp."
-extraido_em: "2026-12-01T17:18:49.768Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # Criação de sites profissionais que levam o cliente até o seu WhatsApp.
@@ -77,7 +77,7 @@ Entram na fundação do projeto. O registro do domínio e a caixa de e-mail são
 
 ### O código é seu
 
-Domínio, hospedagem e código ficam no nome da sua empresa, nos termos do contrato.
+Domínio e código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato.
 
 ### Segurança básica
 
@@ -258,7 +258,7 @@ A continuidade é opcional. O Cuidado Técnico (R$ 349/mês) inclui hospedagem, 
 
 O site fica no meu nome?
 
-O domínio fica no nome da sua empresa, e o código e os dados são entregues nos termos do contrato. Com o Cuidado Técnico, a V2O5 cuida da hospedagem.
+Sim. Domínio e código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato, e com o Cuidado Técnico a V2O5 cuida da hospedagem.
 
 Preciso ter fotos e textos prontos?
 

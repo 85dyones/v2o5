@@ -7,8 +7,8 @@ description: "Planos opcionais para manter e melhorar o que foi entregue: Cuidad
 canonical: "https://www.v2o5.com.br/continuidade"
 robots: null
 h1: "Continuidade: o que segue depois da entrega."
-extraido_em: "2026-11-27T15:35:39.615Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # Continuidade: o que segue depois da entrega.
@@ -54,6 +54,7 @@ Para o atendimento com IA ou o site ligado a outros sistemas.
 - Tudo do Cuidado Técnico
 - Monitoramento das integrações entregues: estoque, envio de contatos e automações
 - Registro de erros e aviso quando algo para
+- Backup diário do banco de dados dos contatos e das conversas
 - Correção de falhas nas integrações entregues
 - Até 2 horas de suporte técnico por mês, com resposta a falha de integração em até 1 dia útil
 

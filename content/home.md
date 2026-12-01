@@ -7,8 +7,8 @@ description: "Digitalização para pequenos negócios: presença no Google, site
 canonical: "https://www.v2o5.com.br"
 robots: null
 h1: "Coloque seu negócio no mapa e cuide de cada cliente que chega."
-extraido_em: "2026-12-01T17:18:49.768Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 Digitalização para pequenos negócios
@@ -133,7 +133,7 @@ Revenda de seminovos em Curitiba. O site se liga ao estoque, o agente de IA aten
 
 ### 16ª Vara Cível de Curitiba
 
-Um WhatsApp para os onze setores e o gabinete. A triagem pergunta o assunto e entrega cada conversa ao setor certo, com os dados preenchidos.
+Um WhatsApp para os onze setores, do arquivo ao gabinete. A triagem pergunta o assunto e entrega cada conversa ao setor certo, com os dados preenchidos.
 
 - Triagem no WhatsApp
 - Conversa no setor certo

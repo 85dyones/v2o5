@@ -80,6 +80,14 @@ describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026; Atendime
     expect(atendimento.pacotes[1].inclui.join(" ")).toMatch(/só para quem consentiu/);
   });
 
+  it("o Integrado tem o aviso e mais uma rodada de ajustes, e o backup diário do CRM é da continuidade (01/12/2026)", () => {
+    const integrado = ofertaDa("atendimento").pacotes[1].inclui.join(" ");
+    expect(integrado).toMatch(/Aviso para quem cuida do cliente/);
+    expect(integrado).toMatch(/Mais uma rodada de ajustes, depois da integração/);
+    expect(integrado).not.toMatch(/^Uma rodada de ajustes/m);
+    expect(PLANOS_DE_CONTINUIDADE[1].inclui.join(" ")).toMatch(/Backup diário do banco de dados/);
+  });
+
   it("cada pacote diz para quem é e o que inclui, e cada solução diz o que fica de fora", () => {
     for (const o of OFERTAS) {
       expect(o.resolve.length, o.nome).toBeGreaterThan(40);

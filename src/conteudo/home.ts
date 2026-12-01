@@ -91,7 +91,7 @@ export const PROJETO = {
     {
       nome: "16ª Vara Cível de Curitiba",
       texto:
-        "Um WhatsApp para os onze setores e o gabinete. A triagem pergunta o assunto e entrega cada conversa ao setor certo, com os dados preenchidos.",
+        "Um WhatsApp para os onze setores, do arquivo ao gabinete. A triagem pergunta o assunto e entrega cada conversa ao setor certo, com os dados preenchidos.",
       pilulas: ["Triagem no WhatsApp", "Conversa no setor certo", "Sempre com saída para uma pessoa"],
       link: "Ler o case da 16ª Vara Cível",
       href: "/cases/16-vara-civel",

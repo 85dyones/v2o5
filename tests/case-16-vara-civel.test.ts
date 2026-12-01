@@ -59,6 +59,9 @@ describe("case 16ª Vara Cível", () => {
   it("conta a história: o ponto de partida, o desenho com as regras, uma conversa rotulada como exemplo e o depois", () => {
     expect(CASE_16VC.antes.setores).toHaveLength(11);
     expect(CASE_16VC.antes.titulo).toMatch(/onze setores/);
+    // 01/12/2026 (Dyones): são onze caminhos, e o despacho com a magistrada é um deles.
+    expect(CASE_16VC.resumo).toMatch(/onze setores, do arquivo ao gabinete/);
+    expect(JSON.stringify(CASE_16VC)).not.toMatch(/onze setores e o gabinete/);
     expect(CASE_16VC.desenho.regras.map((r) => r.titulo)).toContain("Toda conversa tem saída para uma pessoa");
     expect(CASE_16VC.conversa.nota).toMatch(/fictícios/);
     expect(CASE_16VC.conversa.mensagens.at(-1)?.texto).toMatch(/48 horas úteis/);

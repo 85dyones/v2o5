@@ -3,8 +3,8 @@ rota: "/llms.txt"
 url: "https://www.v2o5.com.br/llms.txt"
 status: 200
 content_type: "text/plain; charset=utf-8"
-extraido_em: "2026-12-01T17:18:49.768Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 
 <!-- Corpo de /llms.txt exatamente como servido (gerado por src/app/llms.txt/route.ts). -->
@@ -44,7 +44,7 @@ Fora dos pacotes: Consumo de IA e mensagens do WhatsApp, pelo valor do provedor;
 ### [Continuidade](https://www.v2o5.com.br/continuidade)
 A implantação termina na entrega. Se o que foi entregue continua rodando, a continuidade cuida dele, com limites escritos no contrato. Nenhum plano é obrigatório: a necessidade e o escopo decidem.
 - Cuidado Técnico: R$ 349/mês. Para manter no ar o site ou a página entregue. Hospedagem gerenciada e certificado SSL; Backup do código e do conteúdo, com restauração da última versão publicada; Monitoramento de disponibilidade do site e do formulário; Até 1 hora de suporte técnico por mês: correções e pequenas trocas de texto ou imagem; Resposta em até 2 dias úteis, por WhatsApp ou e-mail, em horário comercial.
-- Integrações Monitoradas: R$ 590/mês. Para o atendimento com IA ou o site ligado a outros sistemas. Tudo do Cuidado Técnico; Monitoramento das integrações entregues: estoque, envio de contatos e automações; Registro de erros e aviso quando algo para; Correção de falhas nas integrações entregues; Até 2 horas de suporte técnico por mês, com resposta a falha de integração em até 1 dia útil.
+- Integrações Monitoradas: R$ 590/mês. Para o atendimento com IA ou o site ligado a outros sistemas. Tudo do Cuidado Técnico; Monitoramento das integrações entregues: estoque, envio de contatos e automações; Registro de erros e aviso quando algo para; Backup diário do banco de dados dos contatos e das conversas; Correção de falhas nas integrações entregues; Até 2 horas de suporte técnico por mês, com resposta a falha de integração em até 1 dia útil.
 - Evolução Contínua: R$ 990/mês. Para quem quer melhorar o que foi entregue mês a mês, como as respostas do agente de IA. Tudo das Integrações Monitoradas; Uma conversa mensal de 30 minutos para priorizar as melhorias; Até 2 horas por mês reservadas para pequenas melhorias, além do suporte; Registro do que mudou e da próxima prioridade.
 - As horas: As horas de cada plano valem no mês e não acumulam para o seguinte.
 - Correção ou novidade: Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo e é orçada à parte.
@@ -84,7 +84,7 @@ Atendimento com IA na loja: o Ney, agente de IA da Motors Store no WhatsApp. Ban
 - 37 leads qualificados pelo Ney entregues ao CRM do Revenda Mais desde 04/11.
 
 ## Case 16ª Vara Cível
-Um WhatsApp para onze setores e o gabinete. A V2O5 desenhou com a serventia a triagem que separa cada pedido antes de ele chegar à equipe. Uma triagem por menu, sem resposta jurídica automática, que registra cada pedido no sistema de atendimento com o setor e os dados de que o servidor precisa para responder. Em uso desde outubro de 2025. Sistema de atendimento da serventia, lido em 14/10/2026. Conversas criadas de 07/01 a 13/10/2026; só contagens, sem dado pessoal. [Case completo](https://www.v2o5.com.br/cases/16-vara-civel).
+Um WhatsApp para onze setores, do arquivo ao gabinete. A V2O5 desenhou com a serventia a triagem que leva cada pedido ao setor certo. Uma triagem por menu, sem resposta jurídica automática, que registra cada pedido no sistema de atendimento com o setor e os dados de que o servidor precisa para responder. Em uso desde outubro de 2025. Sistema de atendimento da serventia, lido em 14/10/2026. Conversas criadas de 07/01 a 13/10/2026; só contagens, sem dado pessoal. [Case completo](https://www.v2o5.com.br/cases/16-vara-civel).
 - 950 conversas no WhatsApp da serventia de 07/01 a 13/10/2026.
 - 345 pedidos com os dados completos do fluxo: 128 consultas de processo, 110 dúvidas, 59 intimações e 48 assuntos do gabinete.
 - 118 pedidos encaminhados direto a um de oito setores específicos, de petições e alvarás a audiências e decurso de prazo.

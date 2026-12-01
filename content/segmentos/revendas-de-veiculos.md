@@ -7,8 +7,8 @@ description: "Site ligado ao estoque do sistema da loja (Revenda Mais, Autoconf 
 canonical: "https://www.v2o5.com.br/segmentos/revendas-de-veiculos"
 robots: null
 h1: "Site de estoque e atendimento com IA para revendas de veículos."
-extraido_em: "2026-12-01T17:18:49.768Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 01/12/2026 (preços novos de Sites & Integrações), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # Site de estoque e atendimento com IA para revendas de veículos.
@@ -152,7 +152,7 @@ Pode. O Site Conectado funciona sozinho: o estoque no site e a origem dos contat
 
 O site e os dados são meus?
 
-Sim. Domínio, hospedagem e código ficam no nome da loja, e os dados ficam num banco de dados da sua loja, com exportação quando você pedir, nos termos do contrato.
+Sim. Domínio e código ficam no nome da loja, com o projeto pago. Os dados ficam num banco de dados da loja, com exportação quando você pedir; dados e hospedagem seguem os termos do contrato.
 
 ## Descubra onde a sua revenda perde cliente.
 

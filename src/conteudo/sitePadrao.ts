@@ -3,7 +3,7 @@
  * de Sites & Integrações ou projeto que inclua um site (Dyones, 25/10/2026: "vamos padronizar a entrega do
  * site e desenvolver valor percebido"). Montada a partir do que o site da
  * V2O5 e o da Motors Store já entregam; sem número, só o que existe.
- * `tests/site-padrao.test.ts` confere. Revisada em 26/10/2026 (onze itens; privacidade para o cliente validar com o jurídico; código nos termos do contrato).
+ * `tests/site-padrao.test.ts` confere. Revisada em 26/10/2026 (onze itens; privacidade para o cliente validar com o jurídico; código nos termos do contrato; desde 01/12, o código é do cliente com o projeto pago).
  */
 export const SITE_PADRAO = {
   titulo: "O que todo site da V2O5 entrega.",
@@ -47,7 +47,7 @@ export const SITE_PADRAO = {
     },
     {
       titulo: "O código é seu",
-      texto: "Domínio, hospedagem e código ficam no nome da sua empresa, nos termos do contrato.",
+      texto: "Domínio e código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato.",
     },
     {
       titulo: "Segurança básica",

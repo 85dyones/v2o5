@@ -219,7 +219,7 @@ export const CASE_16VC = {
   titulo: "16ª Vara Cível: a triagem do WhatsApp da serventia.",
   /** Curto de propósito: o LCP da página é o H1. */
   resumo:
-    "Um WhatsApp para onze setores e o gabinete. A V2O5 desenhou com a serventia a triagem que separa cada pedido antes de ele chegar à equipe.",
+    "Um WhatsApp para onze setores, do arquivo ao gabinete. A V2O5 desenhou com a serventia a triagem que leva cada pedido ao setor certo.",
   fatos: [
     { rotulo: "Cliente", valor: "Serventia da 16ª Vara Cível do Foro Central de Curitiba (TJPR)" },
     { rotulo: "Entrega", valor: "triagem por WhatsApp, encaminhamento por setor e registro no sistema de atendimento" },

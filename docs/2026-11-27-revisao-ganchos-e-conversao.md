@@ -175,10 +175,14 @@ O que era erro objetivo ou quebrava regra do projeto já foi corrigido, sem muda
 ## 4. Fatos para você confirmar
 
 32. **Sites, FAQ "O site fica no meu nome?".** A resposta diz que o código é entregue "nos termos do contrato", e a entrega-base diz "O código é seu". Qual vale?
+    - **Resposta (01/12):** o código é do cliente, com o projeto pago; o contrato rege hospedagem e dados.
 33. **Atendimento Integrado, item "Uma rodada de ajustes com as conversas reais".** É a mesma rodada do Essencial (aí sai) ou uma a mais (vira "Mais uma rodada de ajustes")?
+    - **Resposta (01/12):** uma a mais: "Mais uma rodada de ajustes, depois da integração".
 34. **CRM.** A página promete o aviso na hora certa e o banco de dados com backup diário. Em qual pacote do Atendimento com IA isso entra?
+    - **Resposta (01/12):** o aviso entra no Atendimento Integrado; o backup diário, nas Integrações Monitoradas.
 35. **Carrossel dor-formulario.** Ancorar em "Landing Page, a partir de R$ 2.900", que já inclui o formulário chegando a quem atende, em vez de "Site Conectado, a partir de R$ 9.900"? Para o pequeno negócio, R$ 9.900 assusta.
 36. **16ª Vara Cível.** O resumo fala em "onze setores e o gabinete", mas a lista "Os onze caminhos" já inclui o despacho com a magistrada. São onze ou doze?
+    - **Resposta (01/12):** onze, com o despacho com a magistrada entre eles. O texto diz "onze setores, do arquivo ao gabinete".
 37. **LinkedIn, Especialidades.** "CRM com WhatsApp" é o nome do recurso no site e palavra de busca, mas nas redes a regra troca CRM por "lista de clientes". Mantenho?
 
 ## Notas por peça (1 a 5, poder de conversão)

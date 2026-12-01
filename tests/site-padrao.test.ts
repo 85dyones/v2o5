@@ -21,7 +21,9 @@ describe("entrega-base do site", () => {
     expect(por("Perfil da Empresa no Google")).toMatch(/A verificação depende do Google/);
     expect(por("Privacidade e consentimento")).toMatch(/validar com o jurídico/);
     expect(por("Domínio, e-mail e hospedagem")).toMatch(/custos de terceiros/);
-    expect(por("O código é seu")).toMatch(/nos termos do contrato/);
+    // 01/12/2026 (Dyones, item 32): o código é do cliente com o projeto pago; o contrato rege hospedagem e dados.
+    expect(por("O código é seu")).toMatch(/com o projeto pago/);
+    expect(por("O código é seu")).toMatch(/Hospedagem e dados seguem os termos do contrato/);
     expect(SITE_PADRAO.itens.map((i) => i.titulo)).toEqual(expect.arrayContaining(["Segurança básica", "Entrega documentada"]));
   });
 
