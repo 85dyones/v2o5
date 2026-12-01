@@ -1,0 +1,164 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import sitemap from "@/app/sitemap";
+import { CASE_16VC, CASE_MOTORS } from "@/conteudo/case";
+import { GUIAS, pedacosDo, textoDo, type Guia } from "@/conteudo/guias";
+import { VALORES_PUBLICOS } from "@/conteudo/ofertas";
+import { metadataDa, PAGINAS, paginaDa } from "@/conteudo/paginas";
+import { BRL } from "@/conteudo/precos";
+import { grafoDoGuia, ID_DO_FUNDADOR } from "@/lib/schema";
+import { ler, RAIZ, semComentarios } from "./fonte";
+
+/**
+ * O molde dos guias (01/12/2026, brief de `docs/2026-10-28-guias-primeira-onda.md`):
+ * título curto, descrição no tamanho do Google, resposta em duas frases, de
+ * três a seis seções, de três a cinco perguntas iguais às do schema, números
+ * iguais aos dos cases e preços só da tabela pública.
+ */
+
+type No = Record<string, unknown>;
+
+/** Todo o texto que o leitor vê no guia, sem a marcação dos links. */
+const textoDoGuia = (g: Guia) =>
+  [
+    g.titulo,
+    g.descricao,
+    g.h1,
+    g.resposta,
+    ...g.secoes.flatMap((s) => [s.titulo, ...s.paragrafos, ...(s.lista?.itens ?? []), s.fonte ?? ""]),
+    ...g.perguntas.flatMap((p) => [p.pergunta, p.resposta]),
+    ...g.fontes.map((f) => f.titulo),
+    g.saida.texto,
+  ]
+    .map(textoDo)
+    .join("\n");
+
+const frases = (texto: string) => texto.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/).filter(Boolean);
+
+describe("guias", () => {
+  it("cada guia é uma rota do mapa com page.tsx próprio, com os dados do guia", () => {
+    for (const g of GUIAS) {
+      expect(g.rota).toBe(`/guias/${g.slug}`);
+      expect(paginaDa(g.rota)).toEqual({ rota: g.rota, titulo: g.titulo, descricao: g.descricao, atualizadaEm: g.atualizadoEm, pronta: !g.rascunho });
+      expect(existsSync(join(RAIZ, "src/app", g.rota, "page.tsx")), g.rota).toBe(true);
+    }
+  });
+
+  it("rascunho leva noindex, fica fora do sitemap e não tem data de publicação", () => {
+    const noSitemap = new Set(sitemap().map((u) => new URL(u.url).pathname));
+    for (const g of GUIAS.filter((x) => x.rascunho)) {
+      expect(noSitemap.has(g.rota), g.rota).toBe(false);
+      expect(metadataDa(g.rota).robots, g.rota).toEqual({ index: false, follow: true });
+      expect(g.publicadoEm, g.rota).toBeNull();
+    }
+  });
+
+  it("título até 60 caracteres, descrição de 150 a 160 e resposta em duas frases", () => {
+    for (const g of GUIAS) {
+      expect(g.titulo.length, g.slug).toBeLessThanOrEqual(60);
+      expect(g.descricao.length, g.slug).toBeGreaterThanOrEqual(150);
+      expect(g.descricao.length, g.slug).toBeLessThanOrEqual(160);
+      expect(frases(g.resposta), g.slug).toHaveLength(2);
+    }
+  });
+
+  it("de três a seis seções e de três a cinco perguntas, com âncoras únicas", () => {
+    for (const g of GUIAS) {
+      expect(g.secoes.length, g.slug).toBeGreaterThanOrEqual(3);
+      expect(g.secoes.length, g.slug).toBeLessThanOrEqual(6);
+      expect(g.perguntas.length, g.slug).toBeGreaterThanOrEqual(3);
+      expect(g.perguntas.length, g.slug).toBeLessThanOrEqual(5);
+      const ids = g.secoes.map((s) => s.id);
+      expect(new Set(ids).size, g.slug).toBe(ids.length);
+      for (const id of ids) expect(id, g.slug).toMatch(/^[a-z0-9-]+$/);
+    }
+  });
+
+  it("as perguntas do schema são as da página, e o artigo é do fundador", () => {
+    for (const g of GUIAS) {
+      const grafo = grafoDoGuia(g)["@graph"] as No[];
+      const faq = grafo.find((n) => n["@type"] === "FAQPage") as No;
+      const perguntas = (faq.mainEntity as No[]).map((q) => ({ pergunta: q.name, resposta: (q.acceptedAnswer as No).text }));
+      expect(perguntas, g.slug).toEqual(g.perguntas);
+      const artigo = grafo.find((n) => n["@type"] === "Article") as No;
+      expect(artigo.headline, g.slug).toBe(g.h1);
+      expect(artigo.author, g.slug).toEqual({ "@id": ID_DO_FUNDADOR });
+      const trilha = grafo.find((n) => n["@type"] === "BreadcrumbList") as No;
+      expect((trilha.itemListElement as No[]).map((i) => i.name), g.slug).toEqual(["Início", "Guias", g.titulo]);
+    }
+  });
+
+  it("sem travessão e sem a fórmula \"não é X, é Y\"", () => {
+    for (const g of GUIAS) {
+      const texto = textoDoGuia(g);
+      expect(texto, g.slug).not.toMatch(/[—–]/);
+      expect(texto, g.slug).not.toMatch(/não é [^.]*, é /i);
+    }
+  });
+
+  it("todo preço é da tabela pública", () => {
+    const aceitos = new Set(VALORES_PUBLICOS.map(BRL));
+    for (const g of GUIAS) {
+      for (const v of textoDoGuia(g).match(/R\$ ?\d{1,3}(?:\.\d{3})*(?:,\d{2})?/g) ?? []) expect(aceitos.has(v), `${g.slug}: ${v}`).toBe(true);
+    }
+  });
+
+  it("link interno aponta para uma página do mapa, e a saída é uma solução pronta", () => {
+    const rotas = new Set(PAGINAS.map((p) => p.rota));
+    for (const g of GUIAS) {
+      const internos = [
+        ...g.secoes.flatMap((s) => [...s.paragrafos, ...(s.lista?.itens ?? [])]).flatMap(pedacosDo).flatMap((p) => ("href" in p ? [p.href] : [])),
+        ...g.fontes.filter((f) => f.url.startsWith("/")).map((f) => f.url),
+      ];
+      for (const href of internos) expect(rotas.has(href.split("#")[0]), `${g.slug}: ${href}`).toBe(true);
+      expect(paginaDa(g.saida.href).pronta, g.slug).toBe(true);
+      for (const f of g.fontes.filter((x) => !x.url.startsWith("/"))) expect(f.url, g.slug).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("o parágrafo com link vira os pedaços certos", () => {
+    expect(pedacosDo("Veja o [case](/cases/motors-store) e o [outro](/sobre).")).toEqual([
+      { texto: "Veja o " },
+      { texto: "case", href: "/cases/motors-store" },
+      { texto: " e o " },
+      { texto: "outro", href: "/sobre" },
+      { texto: "." },
+    ]);
+    expect(textoDo("sem link")).toBe("sem link");
+  });
+});
+
+describe("guia de chatbot para WhatsApp", () => {
+  const g = GUIAS.find((x) => x.slug === "chatbot-para-whatsapp")!;
+  const texto = textoDoGuia(g);
+
+  it("os números do Ney são os do case da Motors", () => {
+    const [clientes, primeiras, crm] = CASE_MOTORS.atendimento.numeros;
+    expect(clientes.valor).toBe(125);
+    expect(texto).toContain("atendeu 125 clientes");
+    expect(primeiras.valor).toBe(93);
+    expect(primeiras.texto).toContain("mediana de 38 segundos");
+    expect(texto).toContain("93 de 100 primeiras mensagens, com mediana de 38 segundos");
+    expect(crm.valor).toBe(37);
+    expect(texto).toContain("37 contatos já qualificados");
+    expect(CASE_MOTORS.atendimento.fonte).toMatch(/^Banco de dados da Motors Store, lido em 17\/11\/2026\./);
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+  });
+
+  it("os números da triagem são os do case da 16ª Vara Cível", () => {
+    const [conversas, completos, direto] = CASE_16VC.numeros.itens;
+    expect([conversas.valor, completos.valor, direto.valor]).toEqual([950, 345, 118]);
+    expect(direto.texto).toContain("um de oito setores");
+    expect(texto).toContain("950 conversas, 345 pedidos com os dados completos e 118 encaminhados direto a um de oito setores");
+    expect(CASE_16VC.numeros.fonte).toMatch(/^Sistema de atendimento da serventia, lido em 14\/10\/2026\./);
+    expect(texto).toContain("Sistema de atendimento da serventia, lido em 14/10/2026.");
+  });
+
+  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
+    expect(g.rascunho).toBe(true);
+    expect(paginaDa(g.rota).pronta).toBe(false);
+    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
+    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
+  });
+});

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GUIAS } from "@/conteudo/guias";
 
 /**
  * O mapa de páginas do site (`memory/context/seo.md`), num lugar só.
@@ -140,6 +141,8 @@ export const PAGINAS: Pagina[] = [
     atualizadaEm: "2026-11-27",
     pronta: false,
   },
+  // Um guia por rota (`guias.ts`, 01/12/2026); rascunho fica fora do índice.
+  ...GUIAS.map((g) => ({ rota: g.rota, titulo: g.titulo, descricao: g.descricao, atualizadaEm: g.atualizadoEm, pronta: !g.rascunho })),
   {
     rota: "/privacidade",
     titulo: "Política de privacidade",

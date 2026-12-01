@@ -2,6 +2,11 @@
 
 Log datado. Decisão nova entra no topo do dia; decisão revogada fica riscada com a data da troca.
 
+## 01/12/2026, noite (rota dos guias e o primeiro rascunho. Dyones: "Pode montar o PR", em resposta a "Posso montar a rota dos guias e o rascunho do guia de chatbot num PR em rascunho, sem publicar nada?")
+- **Guias em `/guias/<slug>`:** o conteúdo mora em `src/conteudo/guias.ts` (dado em TypeScript, sem MDX), cada guia vira rota do mapa de páginas e ganha um `page.tsx` próprio com o molde `PaginaDeGuia`. Schema: artigo assinado pelo fundador, perguntas iguais às da página e trilha Início › Guias › guia. `tests/guias.test.ts` trava o brief (título até 60, descrição de 150 a 160, resposta em duas frases, três a seis seções, três a cinco perguntas), os números contra `case.ts` e os preços contra a tabela pública.
+- **Rascunho não vai ao ar:** `rascunho: true` deixa o guia com `noindex`, fora do sitemap e com 404 em produção (`VERCEL_ENV`); ele só aparece nas prévias da Vercel. Publicar é trocar para `rascunho: false` com `publicadoEm`, e só com o "sim" do Dyones. O hub `/guias` continua em construção até o primeiro guia publicado.
+- **Primeiro rascunho: "Chatbot para WhatsApp ou agente de IA"** (busca "chatbot whatsapp"), com a triagem de menu da 16ª Vara Cível e o Ney da Motors como exemplos, a regra do WhatsApp de 15/01/2026 (fonte: TechCrunch, 18/10/2025) e o Atendimento com IA como saída. Aguarda a revisão do Dyones.
+
 ## 01/12/2026, tarde (itens 32, 33, 34 e 36 da revisão de 27/11. Dyones: "32. siga sua recomendação / 33. recomendação também / 34. recomendação / 36. 11")
 - **Código do site (32):** domínio e código ficam no nome do cliente, com o projeto pago; "nos termos do contrato" fica só para hospedagem e dados (entrega-base, pergunta de Sites e pergunta da revenda). A saída da continuidade segue igual.
 - **Atendimento Integrado (33 e 34):** o último item vira "Mais uma rodada de ajustes, depois da integração", e entra o "Aviso para quem cuida do cliente: conversa esperando resposta, horário marcado ou orçamento sem retorno". A página do CRM diz que o aviso entra no Integrado.
