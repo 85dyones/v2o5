@@ -13,4 +13,4 @@ ffmpeg -v error -y -i "$reel" -ss "$ini" -t "$dur" -i "$trilha" -filter_complex 
 [1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=${nivel}:TP=-3:LRA=7,afade=t=in:st=0:d=0.8,afade=t=out:st=${fim}:d=1.6[mus];
 [mus][chave]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[duck];
 [efx][duck]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-2:LRA=9,atrim=0:${dur}[o]" \
-  -map 0:v -map "[o]" -c:v copy -c:a aac -b:a 192k -ar 48000 "$saida"
+  -map 0:v -map "[o]" -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$saida"

@@ -51,3 +51,6 @@ Limite: eu não ouvi o áudio (só medi nível e conferi os quadros); a escolha 
 
 ## Música de fundo (24/11/2026)
 `scripts/musica.sh <reel.mp4> <trilha.mp3> <saida.mp4> [inicio_s=10] [nivel_lufs=-21]` mistura uma trilha por baixo do áudio de efeitos de um reel já renderizado, sem refazer o vídeo: a trilha é nivelada, cai sozinha quando há efeito (sidechain), entra e sai em fade, e o resultado volta a -14 LUFS. As trilhas ficam fora do repositório (licença é conferida pelo Dyones; padrão do lote 1: "minimal electronica", do banco de áudio livre que ele escolheu). Os arquivos finais saem como `L1-XX-v2-musica.mp4`.
+
+## Faststart (02/12/2026)
+Todo MP4 que sai daqui precisa ter o índice (`moov`) no começo do arquivo, senão o celular e as redes só tocam depois de ler o arquivo inteiro. `renderizar-lote.mjs` e `musica.sh` agora gravam com `-movflags +faststart`. Para consertar um arquivo antigo sem recodificar: `scripts/faststart.sh arquivo.mp4`. Para conferir: o átomo `moov` aparece antes do `mdat` (`ffprobe -v trace` ou qualquer leitor de átomos).

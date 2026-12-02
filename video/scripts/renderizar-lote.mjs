@@ -285,14 +285,14 @@ for (const r of reels) {
   else if (pl) {
     const wav = join(saida, `${r.codigo}${sufixo}.mix.wav`);
     mixar(pl.falas, dv2 ? efeitosV2(pl) : cena === "conversa" ? efeitosConversa(pl) : [], dur, wav);
-    const m = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", arq], { stdio: "inherit" });
+    const m = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", arq], { stdio: "inherit" });
     if (m.status !== 0) { console.error(`falhou ao juntar o som: ${r.codigo}`); process.exit(m.status ?? 1); }
     rmSync(mudo, { force: true }); rmSync(wav, { force: true });
   }
   else {
     const wav = join(saida, `${r.codigo}.efeito.wav`);
     efeito(wav, E, dur);
-    const m = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", arq], { stdio: "inherit" });
+    const m = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", arq], { stdio: "inherit" });
     if (m.status !== 0) { console.error(`falhou ao juntar o som: ${r.codigo}`); process.exit(m.status ?? 1); }
     rmSync(mudo, { force: true }); rmSync(wav, { force: true });
   }
