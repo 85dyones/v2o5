@@ -10,7 +10,7 @@ import BotaoWhatsAppFixo from "@/components/layout/BotaoWhatsAppFixo";
 import Entradas from "@/components/layout/Entradas";
 import Construcao from "@/components/marca/Construcao";
 import { COR_DA_ROTA, ComMarcas, Parada, TEXTO_DA_ETAPA, Trecho } from "@/components/rota/Rota";
-import { VISAO_360 } from "@/conteudo/home";
+import { NOME_DA_ETAPA, VISAO_360 } from "@/conteudo/home";
 import { metadataDa } from "@/conteudo/paginas";
 import { SOBRE } from "@/conteudo/sobre";
 import { linkEmail } from "@/lib/email";
@@ -23,13 +23,11 @@ const ROTA = SOBRE.rota;
 
 export const metadata = metadataDa(ROTA);
 
-/** As quatro etapas do caminho do cliente, na ordem e na cor da rota. */
-const ETAPAS: { nome: string; etapa: Etapa }[] = [
-  { nome: "Atração", etapa: "violeta" },
-  { nome: "Atendimento", etapa: "verde" },
-  { nome: "Gestão", etapa: "azul" },
-  { nome: "Venda", etapa: "ambar" },
-];
+/** As quatro etapas do caminho do cliente, na ordem e na cor da rota (nomes de `NOME_DA_ETAPA`, 26/11/2026). */
+const ETAPAS: { nome: string; etapa: Etapa }[] = (["violeta", "verde", "azul", "ambar"] as const).map((etapa) => ({
+  nome: NOME_DA_ETAPA[etapa],
+  etapa,
+}));
 
 /** O que decide na regra: o prazo do diagnóstico e o da saída. */
 const PRAZOS = ["45 minutos"];
@@ -86,7 +84,7 @@ export default function Pagina() {
           </div>
         </Trecho>
 
-        {/* O propósito: a tecnologia é o meio; as três saídas possíveis em lista, com o fio fino da rota. */}
+        {/* O propósito: o cliente bem atendido; as três saídas possíveis em lista, com o fio fino da rota. */}
         <Trecho aria-labelledby="titulo-proposito">
           <div className="relative grid grid-cols-12 gap-x-6 gap-y-8">
             <Parada />
@@ -179,7 +177,7 @@ export default function Pagina() {
           </div>
         </Trecho>
 
-        {/* O método em cinco perguntas e as três coisas que todo projeto entrega. */}
+        {/* Como um projeto anda, em quatro passos (25/11/2026), e as três coisas que todo projeto entrega. */}
         <Trecho aria-labelledby="titulo-metodo" etapa="verde">
           <div className="relative grid grid-cols-12 gap-x-6 gap-y-6">
             <Parada />
@@ -280,7 +278,7 @@ export default function Pagina() {
           </Link>
         </Trecho>
 
-        {/* A relação com a Motors: cliente, case principal, autorização registrada. */}
+        {/* A relação com os dois cases: Motors Store e 16ª Vara Cível, clientes, com autorização registrada. */}
         <Trecho aria-label="Case">
           <div className="relative grid grid-cols-12 gap-x-6 gap-y-6">
             <Parada />
@@ -323,7 +321,6 @@ export default function Pagina() {
                       </li>
                     ))}
                   </ul>
-                  {c.nota ? <p className="col-span-12 max-w-[40rem] text-sm leading-relaxed text-texto-secundario">{c.nota}</p> : null}
                 </div>
               </details>
             ))}

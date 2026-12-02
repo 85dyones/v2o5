@@ -178,7 +178,10 @@ describe("fluxo do diagnóstico", () => {
   it("traduz os códigos do formulário com os mesmos rótulos que a pessoa viu", () => {
     const mapa = (lista: readonly { valor: string; rotulo: string }[]) => Object.fromEntries(lista.map((o) => [o.valor, o.rotulo]));
     const rotulos = { segmento: mapa(SEGMENTOS), porte: mapa(PORTES), objetivos: mapa(OBJETIVOS), estoque: mapa(ESTOQUES), sistema: mapa(SISTEMAS) };
-    expect(js(diagnostico, "Lead")).toContain(`const ROTULOS = ${JSON.stringify(rotulos)};`);
+    // A ordem das opções no formulário pode mudar (26/11/2026: Comércio primeiro, sem republicar o fluxo); o que vale é cada código ter o rótulo que a pessoa viu.
+    const literal = js(diagnostico, "Lead").match(/const ROTULOS = (\{.*\});\n/)?.[1];
+    expect(literal, "ROTULOS no fluxo Lead").toBeDefined();
+    expect(JSON.parse(literal!)).toEqual(rotulos);
   });
 
   it("avisa o número público, usa a instância da Evolution e responde pelo e-mail público", () => {
@@ -291,7 +294,7 @@ describe("fluxo do diagnóstico", () => {
     const codigo = js(diagnostico, "Lead");
     expect(codigo).not.toMatch(/[—–]/);
     expect(codigo).toContain("45 minutos com o Dyones");
-    expect(codigo).toContain("identificar e priorizar um gargalo");
+    expect(codigo).toContain("ver onde o seu negócio perde cliente");
     expect(codigo).not.toContain("24 horas");
   });
 });
@@ -458,9 +461,9 @@ describe("fluxo do agente", () => {
   it("as instruções do agente seguem as regras do texto público e levam ao diagnóstico", () => {
     const instrucoes = js(agente, "Montar pedido");
     expect(instrucoes).not.toMatch(/[—–]/);
-    for (const trecho of ["45 minutos", "Sprint de Eficiência", "As três soluções e a continuidade têm preço de referência público", "o valor fechado sai em proposta", "A V2O5 não faz gestão de tráfego pago nem projeto de marca", "Não invente número"]) expect(instrucoes).toContain(trecho);
+    for (const trecho of ["45 minutos", "Atendimento com IA", "As três soluções e a continuidade têm preço de referência público", "o valor fechado sai em proposta", "A V2O5 não faz gestão de tráfego pago nem projeto de marca", "Não invente número"]) expect(instrucoes).toContain(trecho);
     // Branding & Identidade e o tráfego pago saíram do portfólio em 12/11/2026.
-    expect(instrucoes).not.toMatch(/quatro soluções|Branding/);
+    expect(instrucoes).not.toMatch(/quatro soluções|Branding|Sprint|liga cada venda ao anúncio/);
     expect(instrucoes).not.toContain("24 horas");
     expect(campo(agente, "conhecimentoUrl")).toBe("https://v2o5.vercel.app/llms.txt");
   });

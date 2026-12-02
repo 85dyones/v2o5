@@ -1,466 +1,1022 @@
-# Semana 1: 3 reels e 2 carrosséis por dia (terça 01/12 a sábado 05/12/2026)
+# Agenda completa de 26/11 a 07/12/2026: fixos, 25 reels e 12 carrosséis
 
-Horários de Brasília. Cada dia alterna reel, carrossel, reel, carrossel, reel. Dos 25 reels prontos, 15 entram nesta semana; os outros 10 (L1-03, 05, 06, 09, 12, 15, 16, 18, 19 e 25) seguem para a semana de 08/12. Arquivos: reels em `L1-XX-v2.mp4` (L1-01, 07, 20, 24 e 25 na revisão `-v2.1.mp4`) com capa `capas/L1-XX-v2.jpg`; carrosséis no zip `carrosseis-semana-1.zip`, em três pastas, porque a chamada muda por rede: `instagram/<nome>-01.png` a `-07.png` (chamada "link na bio"), `facebook/<nome>-01.png` a `-07.png` ("link na legenda") e `linkedin/<nome>.pdf` (documento, com o endereço na chamada e "link no primeiro comentário"). O link da bio muda por dia (`utm_content=L1-D1` a `L1-D5`, em `lote-1-agenda.md`).
+Gerada por `social/carrosseis/agenda-semana1.py` (não edite à mão). Horários de Brasília. Cobre todo o material atualizado em 25/11: os 3 fixos (hoje, 26/11), os 25 reels e os 12 carrosséis. De 27/11 a 01/12 saem 3 reels e 2 carrosséis por dia; de 02/12 a 06/12, os 10 reels e os 2 carrosséis restantes. O primeiro post de cada dia é sempre às 09:00 em ponto.
 
-Facebook: o primeiro reel (08:30) e o primeiro carrossel (11:30) de cada dia, como reel e como álbum. LinkedIn: um carrossel em PDF por dia de terça a quinta, às 10:00, e dois reels (L1-13 na quarta e L1-20 na quinta, às 12:00), com o link no primeiro comentário.
+## Como ler
 
-## Terça 01/12
+- **Instagram:** todos os posts. A legenda termina com "Link na bio." e até 5 hashtags. Troque o link da bio antes do primeiro post de cada dia (o endereço está no começo do dia).
+- **Facebook:** os três fixos e, em cada dia, o reel das 09:00 e o carrossel das 11:30 (quando houver). A legenda tem o link clicável no fim, porque lá não existe link na bio. O carrossel vai como publicação com várias fotos, na ordem 01 a 07 (no feed aparece em mosaico; quem clica vê cada slide inteiro).
+- **LinkedIn:** só em dia útil, um documento por dia às 10:00: os três fixos e os cinco PDFs `atendimento-por-dentro`, `diagnostico-diferencial`, `dor-google`, `dor-avaliacoes` e `dor-formulario`; mais os reels L1-13 e L1-20 às 12:00. O link vai no primeiro comentário, logo depois de publicar.
+- **"Cena de exemplo."** na legenda de um reel avisa que horários, números ou conversas do vídeo são ilustrativos. Não tire.
+- **Arquivos:** fixos em `V2O5-fixos-26-11.zip` (pastas `instagram/`, `facebook/`, `linkedin/`); carrosséis em `carrosseis-semana-1.zip` (mesmas pastas); reels em `reels-lote-1-v3-com-musica.zip` (`L1-XX-v3.mp4` e `capas/L1-XX-v3.jpg`). Não publique arquivos de pacotes anteriores (`-v2`, fixos de 18/11 ou de 25/11).
 
-### 08:30 · Reel L1-01 (também no Facebook)
-Arquivo `L1-01-v2.mp4` · Capa `capas/L1-01-v2.jpg`
+## Resumo
 
+| Dia | Instagram | Facebook | LinkedIn |
+|---|---|---|---|
+| qui 26/11 | 3 fixos | 3 fixos | fixo 1 |
+| sex 27/11 | 3 reels e 2 carrosséis | L1-01, diagnostico-diferencial | fixo-3 |
+| sáb 28/11 | 3 reels e 2 carrosséis | L1-11, sites-por-dentro | - |
+| dom 29/11 | 3 reels e 2 carrosséis | L1-22, atendimento-por-dentro | - |
+| seg 30/11 | 3 reels e 2 carrosséis | L1-10, dor-formulario | atendimento-por-dentro, L1-13 |
+| ter 01/12 | 3 reels e 2 carrosséis | L1-09, dor-google | fixo-2, L1-20 |
+| qua 02/12 | 2 reels e 1 carrossel | L1-18, dor-recompra | diagnostico-diferencial |
+| qui 03/12 | 2 reels | L1-03 | dor-google |
+| sex 04/12 | 2 reels e 1 carrossel | L1-06, dor-perfil-parado | dor-avaliacoes |
+| sáb 05/12 | 2 reels | L1-04 | - |
+| dom 06/12 | 2 reels | L1-24 | - |
+| seg 07/12 | - | - | dor-formulario |
+
+## Quinta 26/11 (hoje): os três fixos
+
+Publique na ordem fixo 1, fixo 2 e fixo 3, de preferência com algumas horas entre um e outro. Link da bio do dia (trocar antes do primeiro): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=bio&utm_campaign=posts-fixos&utm_content=fixos`
+
+### 1º post · Fixo 1: O que fazemos
+Arquivos: `instagram/fixo-1-o-que-fazemos-01.png` a `-07.png` · `facebook/fixo-1-o-que-fazemos-01.png` a `-07.png` · `linkedin/fixo-1-o-que-fazemos.pdf`
+
+**Instagram** (carrossel)
+```
+Quanto custa colocar seu negócio no mapa? Aqui o preço aparece.
+
+A V2O5 digitaliza pequenos negócios que vendem pelo WhatsApp. Coloca o negócio no Google com a informação certa, faz um site que leva o cliente até a conversa e organiza o atendimento com um agente de IA que responde na hora. Cada solução tem escopo fechado e preço de entrada público, e tudo começa por um diagnóstico gratuito de 45 minutos.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#pequenosnegocios #negociolocal #whatsappbusiness #googlemeunegocio #v2o5
+```
+
+**Facebook** (várias fotos)
+```
+Quanto custa colocar seu negócio no mapa? Aqui o preço aparece.
+
+A V2O5 digitaliza pequenos negócios que vendem pelo WhatsApp. Atende on-line, em todo o Brasil. Três soluções, com escopo fechado e preço de referência público: Presença Digital Local (a partir de R$ 790), Sites & Integrações (a partir de R$ 1.900) e Atendimento com IA (a partir de R$ 3.900). Tudo começa por um diagnóstico gratuito de 45 minutos, sem compromisso de contratação.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-1
+```
+
+**LinkedIn** (documento `linkedin/fixo-1-o-que-fazemos.pdf`, junto com o Instagram; título do documento: "V2O5: o que fazemos")
+```
+Quanto custa colocar seu negócio no mapa? Aqui o preço aparece.
+
+A V2O5 digitaliza pequenos negócios: faz o cliente encontrar a empresa e faz a empresa atender bem quem chega. Três soluções, cada uma com escopo fechado e preço de referência público: Presença Digital Local (a partir de R$ 790), Sites & Integrações (a partir de R$ 1.900) e Atendimento com IA (a partir de R$ 3.900). Depois do projeto, a continuidade é opcional, a partir de R$ 349 por mês.
+
+Tudo começa por um diagnóstico gratuito de 45 minutos. Descubra onde seu negócio perde cliente. Gratuitamente.
+
+Link no primeiro comentário.
+
+#PequenosNegócios #Atendimento #WhatsApp
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-1`
+
+### 2º post · Fixo 2: Como trabalhamos
+Arquivos: `instagram/fixo-2-como-trabalhamos-01.png` a `-07.png` · `facebook/fixo-2-como-trabalhamos-01.png` a `-07.png` · `linkedin/fixo-2-como-trabalhamos.pdf`
+
+**Instagram** (carrossel)
+```
+Pedir o diagnóstico não obriga você a nada. Veja o que vem depois.
+
+São 45 minutos com o fundador, gratuitos e sem compromisso. A gente vê como o cliente acha o seu negócio e como ele é atendido no WhatsApp. O combinado vale antes de qualquer projeto: escopo fechado, preço de referência público, nenhum escopo ilimitado e nenhuma solução que obrigue a seguinte. Um projeto anda em quatro passos, do diagnóstico ao acompanhamento.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#pequenosnegocios #negociolocal #atendimentoaocliente #whatsappbusiness #v2o5
+```
+
+**Facebook** (várias fotos)
+```
+Pedir o diagnóstico não obriga você a nada. Veja o que vem depois.
+
+São 45 minutos com o fundador, gratuitos e sem compromisso. A gente vê como o cliente acha o seu negócio e como ele é atendido no WhatsApp. O combinado vale antes de qualquer projeto: escopo fechado, preço de referência público, nenhum escopo ilimitado e nenhuma solução que obrigue a seguinte.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-2
+```
+
+**LinkedIn:** sai na terça 01/12, 10:00 (texto no dia).
+
+### 3º post · Fixo 3: Case Motors Store
+Arquivos: `instagram/fixo-3-case-motors-01.png` a `-07.png` · `facebook/fixo-3-case-motors-01.png` a `-07.png` · `linkedin/fixo-3-case-motors.pdf`
+
+**Instagram** (carrossel)
+```
+93 de 100 conversas com a primeira resposta em até 1 minuto. A mediana é de 38 segundos.
+
+É o que o agente de IA da Motors Store, revenda de seminovos em Curitiba, registrou no WhatsApp entre 21/10 e 17/11/2026 (conversas lidas no banco de dados da loja). A V2O5 montou o site de estoque ligado ao sistema da loja, o agente que atende e preenche a ficha, a passagem do cliente ao CRM e as automações.
+
+São contagens do sistema, sem número de venda, e a resposta humana não é medida. O resultado é o da Motors; o que cabe no seu negócio, o diagnóstico mostra. O case completo está em v2o5.com.br/cases/motors-store.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#atendimentoaocliente #whatsappbusiness #inteligenciaartificial #pequenosnegocios #v2o5
+```
+
+**Facebook** (várias fotos)
+```
+93 de 100 conversas com a primeira resposta em até 1 minuto, mediana de 38 segundos: o que o agente de IA da Motors Store registrou no WhatsApp entre 21/10 e 17/11/2026. A V2O5 montou o site de estoque ligado ao sistema da loja, o agente que atende e preenche a ficha, a passagem do cliente ao CRM e as automações.
+
+São contagens lidas no banco de dados da loja, sem número de venda, e a resposta humana não é medida. O resultado é o da Motors. Case completo: https://www.v2o5.com.br/cases/motors-store?utm_source=facebook&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-3
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-3
+```
+
+**LinkedIn:** sai na sexta 27/11, 10:00 (texto no dia).
+
+**Depois do terceiro:** fixe os três no Instagram, na ordem fixo 3, fixo 2 e fixo 1, e confira a grade (se a ordem sair invertida, desafixe e fixe de novo). No Facebook, fixe o fixo 1 no topo da página.
+
+## Sexta 27/11
+
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D1`
+
+### 09:00 · Reel L1-01
+Arquivo `L1-01-v3.mp4` · Capa `capas/L1-01-v3.jpg`
+
+**Instagram** (reel)
 ```
 Seu cliente pediu o preço às 14h02. Quando você respondeu?
 Cena de exemplo.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #atendimentoaocliente #whatsappbusiness #vendas #pequenasempresas #gestaoempresarial
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
 ```
+**Facebook** (reel, 09:00)
+```
+Seu cliente pediu o preço às 14h02. Quando você respondeu?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-01
+```
+
+### 10:00 · LinkedIn: Fixo 3: Case Motors Store
+Documento `linkedin/fixo-3-case-motors.pdf` (do pacote dos fixos; título do documento: "V2O5: case Motors Store")
+
+```
+93 de 100 conversas com a primeira resposta em até 1 minuto, mediana de 38 segundos. É o que o agente de IA da Motors Store, revenda de seminovos em Curitiba, registrou no WhatsApp entre 21/10 e 17/11/2026.
+
+A V2O5 montou o site de estoque ligado ao Revenda Mais, o agente que atende e preenche a ficha, a passagem do cliente pronto ao CRM e as automações, na mesma base de dados. O banco da loja mostra 237 contatos de 05/09 a 17/11/2026 e, desde 21/10, 125 clientes atendidos pelo agente; desde 04/11, 37 contatos qualificados entregues ao CRM.
+
+Os números são contagens lidas no banco de dados da loja em 17/11/2026. Não incluem vendas, a resposta humana não é medida e o resultado é o da Motors.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Diagnóstico e case completo no primeiro comentário.
+
+#Atendimento #WhatsAppBusiness #InteligênciaArtificial
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-3` e `https://www.v2o5.com.br/cases/motors-store?utm_source=linkedin&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-3`
 
 ### 11:30 · Carrossel: O diagnóstico como diferencial
-Arquivos `diagnostico-diferencial-01.png` a `diagnostico-diferencial-07.png` · Instagram
+Arquivos `instagram/diagnostico-diferencial-01.png` a `-07.png`
 
+**Instagram** (carrossel)
 ```
-O diferencial da V2O5: antes de vender a solução, entender o problema.
+Antes de gastar com tecnologia, saiba onde você perde cliente.
 
-O diagnóstico gratuito de 45 minutos identifica o gargalo que mais pesa e recomenda por onde começar. Havendo um bom caso, a proposta vem por escrito, com escopo, entregáveis, prazo e investimento. Se não houver, a conversa termina ali.
+O diagnóstico gratuito de 45 minutos vê como o cliente acha o seu negócio e como ele é atendido, mostra o que pesa mais hoje e recomenda por onde começar. Se fizer sentido seguir, a proposta vem por escrito, com escopo, entregáveis, prazo e investimento. Se não houver, a conversa termina ali.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #diagnosticoempresarial #consultoriaempresarial #pequenasempresas #gestaoempresarial #eficiencia
+#pequenosnegocios #negociolocal #atendimentoaocliente #empreendedorismo #v2o5
 ```
-
-Facebook (álbum, às 11:30; arquivos `facebook/diagnostico-diferencial-01.png` a `-07.png`):
+**Facebook** (várias fotos, 11:30; arquivos `facebook/diagnostico-diferencial-01.png` a `-07.png`)
 ```
-O diferencial da V2O5: antes de vender a solução, entender o problema.
+Antes de gastar com tecnologia, saiba onde você perde cliente.
 
-O diagnóstico gratuito de 45 minutos identifica o gargalo que mais pesa e recomenda por onde começar. Havendo um bom caso, a proposta vem por escrito, com escopo, entregáveis, prazo e investimento. Se não houver, a conversa termina ali.
+O diagnóstico gratuito de 45 minutos vê como o cliente acha o seu negócio e como ele é atendido, mostra o que pesa mais hoje e recomenda por onde começar. Se fizer sentido seguir, a proposta vem por escrito, com escopo, entregáveis, prazo e investimento. Se não houver, a conversa termina ali.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=diagnostico-diferencial
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=diagnostico-diferencial
 ```
-
-### 10:00 · LinkedIn: O diagnóstico como diferencial
-Documento `linkedin/diagnostico-diferencial.pdf` (título do documento: "V2O5: o diagnóstico como diferencial")
-
-```
-Antes de vender a solução, a V2O5 entende o problema.
-
-O diagnóstico gratuito de 45 minutos é a nossa porta de entrada: olhamos presença, atendimento, operação e funil com os números da empresa, identificamos o gargalo que mais pesa e recomendamos por onde começar. O diagnóstico não inclui mapeamento completo, implementação nem acompanhamento. Se houver um bom caso, a proposta vem por escrito, com escopo, prazo e investimento. Se não houver, a conversa termina ali.
-
-#Diagnóstico #PequenasEmpresas #Consultoria
-```
-Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=diagnostico-diferencial`
 
 ### 14:00 · Reel L1-21
-Arquivo `L1-21-v2.mp4` · Capa `capas/L1-21-v2.jpg`
+Arquivo `L1-21-v3.mp4` · Capa `capas/L1-21-v3.jpg`
 
+**Instagram** (reel)
 ```
-45 minutos para achar o que trava a sua venda.
+Você perde cliente. Em 45 minutos, vemos onde.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #consultoriaempresarial #diagnosticoempresarial #pequenasempresas #empreendedorismo #eficiencia
+#pequenosnegocios #negociolocal #empreendedorismo #comerciolocal #v2o5
 ```
 
 ### 17:30 · Carrossel: Presença Digital Local, por dentro
-Arquivos `presenca-por-dentro-01.png` a `presenca-por-dentro-07.png` · Instagram
+Arquivos `instagram/presenca-por-dentro-01.png` a `-07.png`
 
+**Instagram** (carrossel)
 ```
-Presença Digital Local, por dentro: os três pacotes, o que o Essencial entrega, a mensalidade opcional e o que fica de fora.
+Quanto custa o cliente achar seu negócio no Google?
 
-Para o cliente que procura a empresa e encontra a informação certa. Preço de referência a partir de R$ 790, com o valor fechado em proposta.
+Presença Digital Local, por dentro: os dois pacotes, o que o Essencial entrega, a mensalidade opcional e o que fica de fora.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+É para o cliente procurar o seu negócio e achar a informação certa, com o pedido de avaliação para quem comprou. A partir de R$ 790, com o valor fechado em proposta.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #presencadigital #googlemeunegocio #whatsappbusiness #negocioslocais #pequenasempresas
+#googlemeunegocio #negociolocal #pequenosnegocios #whatsappbusiness #v2o5
 ```
 
 ### 20:00 · Reel L1-17
-Arquivo `L1-17-v2.mp4` · Capa `capas/L1-17-v2.jpg`
+Arquivo `L1-17-v3.mp4` · Capa `capas/L1-17-v3.jpg`
 
+**Instagram** (reel)
 ```
 Orçamento escondido ou preço público?
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Presença Digital Local a partir de R$ 790, Sites & Integrações a partir de R$ 1.900 e Atendimento com IA a partir de R$ 3.900.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #gestaodenegocios #automacaodeprocessos #crm #produtividade #pme
+#pequenosnegocios #negociolocal #empreendedorismo #comerciolocal #v2o5
 ```
 
-## Quarta 02/12
+## Sábado 28/11
 
-### 08:30 · Reel L1-11 (também no Facebook)
-Arquivo `L1-11-v2.mp4` · Capa `capas/L1-11-v2.jpg`
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D2`
 
+### 09:00 · Reel L1-11
+Arquivo `L1-11-v3.mp4` · Capa `capas/L1-11-v3.jpg`
+
+**Instagram** (reel)
 ```
-Seu site está no ar. Quem entrou nele?
+Seu site está no ar. O cliente acha o seu WhatsApp?
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #marketingdigital #rastreamento #sitesprofissionais #vendasonline #empreendedorismo
+#sitesprofissionais #whatsappbusiness #pequenosnegocios #negociolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+Seu site está no ar. O cliente acha o seu WhatsApp?
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-11
 ```
 
 ### 11:30 · Carrossel: Sites & Integrações, por dentro
-Arquivos `sites-por-dentro-01.png` a `sites-por-dentro-07.png` · Instagram
+Arquivos `instagram/sites-por-dentro-01.png` a `-07.png`
 
+**Instagram** (carrossel)
 ```
+Quanto custa um site que leva o cliente até o WhatsApp?
+
 Sites & Integrações, por dentro: Landing Page, Site Personalizado e Site Conectado.
 
-Site próprio, rápido e medido, ligado ao CRM, ao estoque ou ao sistema de gestão quando o escopo pede. A partir de R$ 2.900, com o valor fechado em proposta.
+Site próprio, rápido no celular, que leva o cliente até o WhatsApp e se liga à agenda, ao estoque ou ao sistema que você já usa quando o escopo pede. A partir de R$ 1.900, com o valor fechado em proposta.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #sitesprofissionais #landingpage #integracaodesistemas #crm #pequenasempresas
+#sitesprofissionais #whatsappbusiness #pequenosnegocios #negociolocal #v2o5
 ```
+**Facebook** (várias fotos, 11:30; arquivos `facebook/sites-por-dentro-01.png` a `-07.png`)
+```
+Quanto custa um site que leva o cliente até o WhatsApp?
 
-Facebook (álbum, às 11:30; arquivos `facebook/sites-por-dentro-01.png` a `-07.png`):
-```
 Sites & Integrações, por dentro: Landing Page, Site Personalizado e Site Conectado.
 
-Site próprio, rápido e medido, ligado ao CRM, ao estoque ou ao sistema de gestão quando o escopo pede. A partir de R$ 2.900, com o valor fechado em proposta.
+Site próprio, rápido no celular, que leva o cliente até o WhatsApp e se liga à agenda, ao estoque ou ao sistema que você já usa quando o escopo pede. A partir de R$ 1.900, com o valor fechado em proposta.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=sites-por-dentro
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=sites-por-dentro
 ```
-
-### 10:00 · LinkedIn: Sites & Integrações, por dentro
-Documento `linkedin/sites-por-dentro.pdf` (título do documento: "V2O5: sites & integrações, por dentro")
-
-```
-Sites & Integrações, por dentro.
-
-Três pacotes: Landing Page (R$ 2.900), Site Personalizado (R$ 5.900) e Site Conectado (a partir de R$ 9.900), este ligado a um sistema que a empresa já usa. Integração só entra na proposta depois de verificar documentação, credenciais, limites e custos do sistema. O site se liga ao que a empresa já usa e não substitui o CRM.
-
-#Sites #Integração #CRM
-```
-Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=sites-por-dentro`
-
-### 12:00 · LinkedIn: Reel L1-13
-Arquivo `L1-13-v2.mp4` (vertical, o mesmo do Instagram) · Capa `capas/L1-13-v2.jpg`
-
-```
-O cliente preencheu o formulário. Quem viu?
-Cena de exemplo.
-
-Muito site recebe o pedido e deixa ele parado numa caixa de entrada. O cliente esperou, ninguém respondeu e ele procurou outro. O caminho do formulário até uma pessoa precisa estar desenhado. É um dos pontos que olhamos no diagnóstico gratuito de 45 minutos.
-
-Link do diagnóstico gratuito no primeiro comentário.
-
-#Vendas #Atendimento #Sites
-```
-Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-13`
 
 ### 14:00 · Reel L1-08
-Arquivo `L1-08-v2.mp4` · Capa `capas/L1-08-v2.jpg`
+Arquivo `L1-08-v3.mp4` · Capa `capas/L1-08-v3.jpg`
 
+**Instagram** (reel)
 ```
-O visitante preencheu o formulário. Onde o dado foi parar?
+Pedido no site, resposta no WhatsApp.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #automacao #inteligenciaartificial #crm #whatsappbusiness #tecnologiaparanegocios
+#sitesprofissionais #whatsappbusiness #pequenosnegocios #negociolocal #v2o5
 ```
 
-### 17:30 · Carrossel: Lead que esfria no WhatsApp
-Arquivos `dor-lead-esfria-01.png` a `dor-lead-esfria-07.png` · Instagram
+### 17:30 · Carrossel: Cliente que espera no WhatsApp
+Arquivos `instagram/dor-lead-esfria-01.png` a `-07.png`
 
+**Instagram** (carrossel)
 ```
-Lead que esfria no WhatsApp: onde a conversa trava? Cinco sinais para conferir na sua empresa.
+O cliente perguntou o preço às 19h. Quando você respondeu? Cinco sinais para conferir no seu negócio.
 
-Marcou dois ou mais? Vale um diagnóstico. A solução para esse tipo de gargalo é o Sprint de Eficiência, a partir de R$ 3.900.
+Marcou dois ou mais? Vale um diagnóstico. O Atendimento com IA organiza o WhatsApp e responde na hora, a partir de R$ 3.900.
 
 Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #atendimentoaocliente #whatsappbusiness #vendas #leads #pequenasempresas
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
 ```
 
 ### 20:00 · Reel L1-07
-Arquivo `L1-07-v2.mp4` · Capa `capas/L1-07-v2.jpg`
+Arquivo `L1-07-v3.mp4` · Capa `capas/L1-07-v3.jpg`
 
+**Instagram** (reel)
 ```
 O cliente pediu desconto. Quem respondeu?
 Cena de exemplo.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #automacao #inteligenciaartificial #crm #whatsappbusiness #tecnologiaparanegocios
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
 ```
 
-## Quinta 03/12
+## Domingo 29/11
 
-### 08:30 · Reel L1-22 (também no Facebook)
-Arquivo `L1-22-v2.mp4` · Capa `capas/L1-22-v2.jpg`
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D3`
 
+### 09:00 · Reel L1-22
+Arquivo `L1-22-v3.mp4` · Capa `capas/L1-22-v3.jpg`
+
+**Instagram** (reel)
 ```
-O que a V2O5 olha primeiro numa empresa.
+Onde olhar primeiro no seu negócio?
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #consultoriaempresarial #diagnosticoempresarial #pequenasempresas #empreendedorismo #eficiencia
+#pequenosnegocios #negociolocal #empreendedorismo #comerciolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+Onde olhar primeiro no seu negócio?
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-22
 ```
 
-### 11:30 · Carrossel: Sprint de Eficiência, por dentro
-Arquivos `sprint-por-dentro-01.png` a `sprint-por-dentro-07.png` · Instagram
+### 11:30 · Carrossel: Atendimento com IA, por dentro
+Arquivos `instagram/atendimento-por-dentro-01.png` a `-07.png`
 
+**Instagram** (carrossel)
 ```
-Sprint de Eficiência, por dentro: um gargalo, um projeto fechado, preço em proposta.
+Quanto custa um agente de IA no seu WhatsApp?
 
-Três níveis, com duração de referência (nunca promessa): Essencial, Integrado e Avançado. A partir de R$ 3.900.
+Atendimento com IA, por dentro: os dois pacotes, o que o Essencial entrega, as regras do agente e o que fica de fora.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+WhatsApp organizado e um agente de IA que responde só com o que a empresa aprovou e passa a conversa para a pessoa certa quando precisa. A partir de R$ 3.900, com o valor fechado em proposta. IA e mensagens ficam pelo valor do provedor.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #automacaodeprocessos #produtividade #eficienciaoperacional #crm #pequenasempresas
+#whatsappbusiness #atendimentoaocliente #inteligenciaartificial #pequenosnegocios #v2o5
 ```
-
-Facebook (álbum, às 11:30; arquivos `facebook/sprint-por-dentro-01.png` a `-07.png`):
+**Facebook** (várias fotos, 11:30; arquivos `facebook/atendimento-por-dentro-01.png` a `-07.png`)
 ```
-Sprint de Eficiência, por dentro: um gargalo, um projeto fechado, preço em proposta.
+Quanto custa um agente de IA no seu WhatsApp?
 
-Três níveis, com duração de referência (nunca promessa): Essencial, Integrado e Avançado. A partir de R$ 3.900.
+Atendimento com IA, por dentro: os dois pacotes, o que o Essencial entrega, as regras do agente e o que fica de fora.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=sprint-por-dentro
+WhatsApp organizado e um agente de IA que responde só com o que a empresa aprovou e passa a conversa para a pessoa certa quando precisa. A partir de R$ 3.900, com o valor fechado em proposta. IA e mensagens ficam pelo valor do provedor.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=atendimento-por-dentro
 ```
-
-### 10:00 · LinkedIn: Sprint de Eficiência, por dentro
-Documento `linkedin/sprint-por-dentro.pdf` (título do documento: "V2O5: sprint de eficiência, por dentro")
-
-```
-Sprint de Eficiência, por dentro.
-
-Um gargalo resolvido, com a solução implantada e os indicadores comparados antes e depois. Três níveis: Essencial (R$ 3.900), Integrado (R$ 6.900) e Avançado (a partir de R$ 12.900). A duração é referência, não promessa, e o preço é feito de execução, complexidade e custos diretos, discriminados na proposta. Sem percentual, ROI nem garantia de resultado.
-
-#Eficiência #Automação #Processos
-```
-Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=sprint-por-dentro`
-
-### 12:00 · LinkedIn: Reel L1-20
-Arquivo `L1-20-v2.mp4` (vertical, o mesmo do Instagram) · Capa `capas/L1-20-v2.jpg`
-
-```
-Você digitou a mesma venda três vezes.
-Cena de exemplo.
-
-Cada dado digitado à mão em mais de um lugar é um erro esperando para acontecer. Integrar o sistema que você já usa com o site e o WhatsApp tira esse trabalho. Isso entra no desenho de uma solução em Sites & Integrações.
-
-Link do diagnóstico gratuito no primeiro comentário.
-
-#Automação #Integração #Processos
-```
-Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-20`
 
 ### 14:00 · Reel L1-02
-Arquivo `L1-02-v2.mp4` · Capa `capas/L1-02-v2.jpg`
+Arquivo `L1-02-v3.mp4` · Capa `capas/L1-02-v3.jpg`
 
+**Instagram** (reel)
 ```
-Você investe em mais anúncio. Quem já chegou foi respondido?
+Você posta todo dia. Quem chamou teve resposta?
 Cena de exemplo.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #atendimentoaocliente #whatsappbusiness #vendas #pequenasempresas #gestaoempresarial
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
 ```
 
-### 17:30 · Carrossel: O site está no ar, mas ninguém sabe quem entrou
-Arquivos `dor-site-sem-medicao-01.png` a `dor-site-sem-medicao-07.png` · Instagram
+### 17:30 · Carrossel: Site que não leva ao WhatsApp
+Arquivos `instagram/dor-site-sem-whatsapp-01.png` a `-07.png`
 
+**Instagram** (carrossel)
 ```
-O seu site está no ar. Você sabe quem entrou nele? Cinco sinais de site sem medição.
+Seu site está no ar. O cliente acha como chamar você? Cinco sinais para conferir.
 
-Site sem medição é uma vitrine sem câmera: sem esse dado, decidir onde investir vira palpite. Sites & Integrações, a partir de R$ 2.900, com o rastreamento de onde veio cada contato.
+Site bonito que esconde o WhatsApp é vitrine fechada. Sites & Integrações, a partir de R$ 1.900: site próprio, rápido no celular, com o WhatsApp à vista.
 
 Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #marketingdigital #analytics #rastreamento #sitesprofissionais #pequenasempresas
+#sitesprofissionais #whatsappbusiness #pequenosnegocios #negociolocal #v2o5
 ```
 
 ### 20:00 · Reel L1-13
-Arquivo `L1-13-v2.mp4` · Capa `capas/L1-13-v2.jpg`
+Arquivo `L1-13-v3.mp4` · Capa `capas/L1-13-v3.jpg`
+
+**Instagram** (reel)
+```
+O cliente preencheu o formulário. Quem viu?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#sitesprofissionais #whatsappbusiness #pequenosnegocios #negociolocal #v2o5
+```
+
+## Segunda 30/11
+
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D4`
+
+### 09:00 · Reel L1-10
+Arquivo `L1-10-v3.mp4` · Capa `capas/L1-10-v3.jpg`
+
+**Instagram** (reel)
+```
+Como são os 45 minutos do diagnóstico gratuito?
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#pequenosnegocios #negociolocal #empreendedorismo #comerciolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+Como são os 45 minutos do diagnóstico gratuito?
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-10
+```
+
+### 10:00 · LinkedIn: Atendimento com IA, por dentro
+Documento `linkedin/atendimento-por-dentro.pdf` (do pacote dos carrosséis; título do documento: "V2O5: atendimento com ia, por dentro")
+
+```
+Quanto custa um agente de IA no seu WhatsApp?
+
+Atendimento com IA, por dentro: para o negócio que atende pelo WhatsApp e perde cliente na demora ou na confusão das conversas. Dois pacotes: Atendimento Essencial (a partir de R$ 3.900), com a caixa organizada e um agente que responde às dúvidas frequentes, e Atendimento Integrado (a partir de R$ 6.900), que faz as perguntas do seu negócio, agenda ou encaminha e leva o contato ao sistema que a empresa já usa. O agente responde só com o que a empresa aprovou e chama uma pessoa quando não sabe. IA e mensagens vêm pelo valor do provedor, com teto mensal combinado.
+
+Link do diagnóstico gratuito no primeiro comentário.
+
+#Atendimento #WhatsAppBusiness #InteligênciaArtificial
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=atendimento-por-dentro`
+
+### 11:30 · Carrossel: Para onde vai o contato que chega pelo site
+Arquivos `instagram/dor-formulario-01.png` a `-07.png`
+
+**Instagram** (carrossel)
+```
+Para onde vai o contato que chega pelo seu site? Cinco sinais para conferir no seu negócio.
+
+O caminho do formulário até uma pessoa precisa estar desenhado. Na Landing Page, o contato do formulário chega a quem atende, com a origem gravada. A partir de R$ 1.900.
+
+Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#sitesprofissionais #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
+```
+**Facebook** (várias fotos, 11:30; arquivos `facebook/dor-formulario-01.png` a `-07.png`)
+```
+Para onde vai o contato que chega pelo seu site? Cinco sinais para conferir no seu negócio.
+
+O caminho do formulário até uma pessoa precisa estar desenhado. Na Landing Page, o contato do formulário chega a quem atende, com a origem gravada. A partir de R$ 1.900.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=dor-formulario
+```
+
+### 12:00 · LinkedIn: Reel L1-13
+Arquivo `L1-13-v3.mp4` (vertical, o mesmo do Instagram)
 
 ```
 O cliente preencheu o formulário. Quem viu?
 Cena de exemplo.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
-Link na bio.
+Muito site recebe o pedido e o deixa parado numa caixa de entrada. O cliente esperou, ninguém respondeu e ele procurou outro. O caminho do formulário até uma pessoa precisa estar desenhado. É um dos pontos que olhamos no diagnóstico gratuito de 45 minutos.
 
-#v2o5 #marketingdigital #rastreamento #sitesprofissionais #vendasonline #empreendedorismo
+Link do diagnóstico gratuito no primeiro comentário.
+
+#Atendimento #Sites #PequenosNegócios
 ```
-
-## Sexta 04/12
-
-### 08:30 · Reel L1-10 (também no Facebook)
-Arquivo `L1-10-v2.mp4` · Capa `capas/L1-10-v2.jpg`
-
-```
-Você sabe o que acontece nos 45 minutos?
-
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
-Link na bio.
-
-#v2o5 #automacao #inteligenciaartificial #crm #whatsappbusiness #tecnologiaparanegocios
-```
-
-### 11:30 · Carrossel: Para onde vai o contato que chega pelo site
-Arquivos `dor-formulario-01.png` a `dor-formulario-07.png` · Instagram
-
-```
-Para onde vai o contato que chega pelo seu site? Cinco sinais para conferir na sua empresa.
-
-O caminho do formulário até uma pessoa precisa estar desenhado. No Site Conectado, os contatos são medidos até o sistema, com a origem gravada e aviso quando a integração falha. A partir de R$ 9.900.
-
-Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
-
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
-Link na bio.
-
-#v2o5 #leads #sitesprofissionais #atendimentoaocliente #crm #vendas
-```
-
-Facebook (álbum, às 11:30; arquivos `facebook/dor-formulario-01.png` a `-07.png`):
-```
-Para onde vai o contato que chega pelo seu site? Cinco sinais para conferir na sua empresa.
-
-O caminho do formulário até uma pessoa precisa estar desenhado. No Site Conectado, os contatos são medidos até o sistema, com a origem gravada e aviso quando a integração falha. A partir de R$ 9.900.
-
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=dor-formulario
-```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-13`
 
 ### 14:00 · Reel L1-14
-Arquivo `L1-14-v2.mp4` · Capa `capas/L1-14-v2.jpg`
+Arquivo `L1-14-v3.mp4` · Capa `capas/L1-14-v3.jpg`
 
+**Instagram** (reel)
 ```
 Todo mundo pode responder. Ninguém respondeu.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #marketingdigital #rastreamento #sitesprofissionais #vendasonline #empreendedorismo
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
 ```
 
 ### 17:30 · Carrossel: Sistemas que não conversam
-Arquivos `dor-sistemas-separados-01.png` a `dor-sistemas-separados-07.png` · Instagram
+Arquivos `instagram/dor-sistemas-separados-01.png` a `-07.png`
 
+**Instagram** (carrossel)
 ```
-Sistemas que não conversam: onde você digita duas vezes? Cinco sinais para conferir na sua empresa.
+Quantas vezes você anotou a mesma venda esta semana? Cinco sinais para conferir no seu negócio.
 
-Cada dado digitado à mão em mais de um lugar é um erro esperando para acontecer. Integrar o sistema que você já usa com o site e o WhatsApp tira esse trabalho. Sprint de Eficiência, a partir de R$ 3.900.
+Cada dado digitado à mão em mais de um lugar é uma chance de erro. No Atendimento Integrado, o contato que chega pelo WhatsApp vai direto para o sistema que você já usa. A partir de R$ 6.900.
 
 Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #automacao #integracaodesistemas #processos #produtividade #pme
+#whatsappbusiness #integracao #pequenosnegocios #negociolocal #v2o5
 ```
 
 ### 20:00 · Reel L1-20
-Arquivo `L1-20-v2.mp4` · Capa `capas/L1-20-v2.jpg`
+Arquivo `L1-20-v3.mp4` · Capa `capas/L1-20-v3.jpg`
+
+**Instagram** (reel)
+```
+Você digitou a mesma venda três vezes.
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#whatsappbusiness #integracao #pequenosnegocios #negociolocal #v2o5
+```
+
+## Terça 01/12
+
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D5`
+
+### 09:00 · Reel L1-09
+Arquivo `L1-09-v3.mp4` · Capa `capas/L1-09-v3.jpg`
+
+**Instagram** (reel)
+```
+Pesquise o nome do seu negócio. O horário está certo?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#googlemeunegocio #negociolocal #pequenosnegocios #comerciolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+Pesquise o nome do seu negócio. O horário está certo?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-09
+```
+
+### 10:00 · LinkedIn: Fixo 2: Como trabalhamos
+Documento `linkedin/fixo-2-como-trabalhamos.pdf` (do pacote dos fixos; título do documento: "V2O5: como trabalhamos")
+
+```
+Pedir o diagnóstico não obriga você a nada. Veja o que vem depois.
+
+Primeiro, 45 minutos gratuitos com o fundador. A pergunta é o que pesa mais hoje no negócio: ser achado, responder ou fazer o cliente voltar. O diagnóstico não inclui implantação nem acompanhamento de resultados. Se fizer sentido seguir, a proposta vem por escrito, com escopo, prazo e investimento; se não fizer, a conversa termina ali.
+
+O combinado vale antes de qualquer projeto: escopo fechado, preço de referência público, nenhum escopo ilimitado, nenhuma solução que obrigue a seguinte e nenhuma promessa de percentual de resultado. Um projeto anda em quatro passos: diagnóstico, proposta, implantação e acompanhamento.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link do diagnóstico gratuito no primeiro comentário.
+
+#PequenosNegócios #Atendimento #Diagnóstico
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post-fixo&utm_campaign=posts-fixos&utm_content=fixo-2`
+
+### 11:30 · Carrossel: O que o cliente encontra no Google
+Arquivos `instagram/dor-google-01.png` a `-07.png`
+
+**Instagram** (carrossel)
+```
+O seu cliente procura o seu negócio no Google. O que ele encontra? Cinco sinais para conferir.
+
+Horário errado, telefone antigo, fotos velhas, perfil sem verificação e nenhum botão de WhatsApp. A Presença Digital Local organiza o perfil, uma rede e o WhatsApp Business, com o pedido de avaliação, a partir de R$ 790.
+
+Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#googlemeunegocio #negociolocal #pequenosnegocios #comerciolocal #v2o5
+```
+**Facebook** (várias fotos, 11:30; arquivos `facebook/dor-google-01.png` a `-07.png`)
+```
+O seu cliente procura o seu negócio no Google. O que ele encontra? Cinco sinais para conferir.
+
+Horário errado, telefone antigo, fotos velhas, perfil sem verificação e nenhum botão de WhatsApp. A Presença Digital Local organiza o perfil, uma rede e o WhatsApp Business, com o pedido de avaliação, a partir de R$ 790.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=dor-google
+```
+
+### 12:00 · LinkedIn: Reel L1-20
+Arquivo `L1-20-v3.mp4` (vertical, o mesmo do Instagram)
 
 ```
 Você digitou a mesma venda três vezes.
 Cena de exemplo.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Cada dado digitado à mão em mais de um lugar é uma chance de erro. No Atendimento Integrado, o contato que chega pelo WhatsApp vai direto para o sistema que você já usa.
+
+Link do diagnóstico gratuito no primeiro comentário.
+
+#Integração #WhatsAppBusiness #PequenosNegócios
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-20`
+
+### 14:00 · Reel L1-12
+Arquivo `L1-12-v3.mp4` · Capa `capas/L1-12-v3.jpg`
+
+**Instagram** (reel)
+```
+Quem comprou e gostou avaliou você no Google?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #gestaodenegocios #automacaodeprocessos #crm #produtividade #pme
+#googlemeunegocio #negociolocal #pequenosnegocios #comerciolocal #v2o5
+```
+
+### 17:30 · Carrossel: Avaliações no Google
+Arquivos `instagram/dor-avaliacoes-01.png` a `-07.png`
+
+**Instagram** (carrossel)
+```
+Quantas avaliações você pediu este mês? Cinco sinais para conferir no seu negócio.
+
+Cliente satisfeito quase nunca avalia sozinho. Na Presença Essencial, o pedido de avaliação vem pronto: link direto e mensagem para mandar a quem comprou. A partir de R$ 790.
+
+Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#googlemeunegocio #avaliacoes #negociolocal #pequenosnegocios #v2o5
+```
+
+### 20:00 · Reel L1-23
+Arquivo `L1-23-v3.mp4` · Capa `capas/L1-23-v3.jpg`
+
+**Instagram** (reel)
+```
+Ele comprou em março. Alguém chamou de novo?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#fidelizacao #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
+```
+
+## Quarta 02/12
+
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D6`
+
+### 09:00 · Reel L1-18
+Arquivo `L1-18-v3.mp4` · Capa `capas/L1-18-v3.jpg`
+
+**Instagram** (reel)
+```
+Sua lista de clientes ainda é um caderno?
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#fidelizacao #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+Sua lista de clientes ainda é um caderno?
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-18
+```
+
+### 10:00 · LinkedIn: O diagnóstico como diferencial
+Documento `linkedin/diagnostico-diferencial.pdf` (do pacote dos carrosséis; título do documento: "V2O5: o diagnóstico como diferencial")
+
+```
+Antes de gastar com tecnologia, saiba onde você perde cliente.
+
+O diagnóstico gratuito de 45 minutos é a nossa porta de entrada: vemos como o cliente acha o negócio e como ele é atendido no WhatsApp, o que pesa mais hoje (ser achado, responder ou fazer o cliente voltar) e por onde começar. O diagnóstico não inclui implantação nem acompanhamento de resultados. Se fizer sentido seguir, a proposta vem por escrito; se não fizer, a conversa termina ali.
+
+Link do diagnóstico gratuito no primeiro comentário.
+
+#Diagnóstico #PequenosNegócios #Atendimento
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=diagnostico-diferencial`
+
+### 11:30 · Carrossel: Cliente que não volta
+Arquivos `instagram/dor-recompra-01.png` a `-07.png`
+
+**Instagram** (carrossel)
+```
+Quem comprou em março voltou a comprar? Cinco sinais para conferir no seu negócio.
+
+Cliente que ninguém chama compra de outro. No Atendimento Integrado, entra o contato de volta com quem já comprou, só para quem consentiu e dentro das regras do WhatsApp. A partir de R$ 6.900.
+
+Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#fidelizacao #atendimentoaocliente #whatsappbusiness #pequenosnegocios #v2o5
+```
+**Facebook** (várias fotos, 11:30; arquivos `facebook/dor-recompra-01.png` a `-07.png`)
+```
+Quem comprou em março voltou a comprar? Cinco sinais para conferir no seu negócio.
+
+Cliente que ninguém chama compra de outro. No Atendimento Integrado, entra o contato de volta com quem já comprou, só para quem consentiu e dentro das regras do WhatsApp. A partir de R$ 6.900.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=dor-recompra
+```
+
+### 20:00 · Reel L1-16
+Arquivo `L1-16-v3.mp4` · Capa `capas/L1-16-v3.jpg`
+
+**Instagram** (reel)
+```
+Planilha e WhatsApp manual: até quando?
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#fidelizacao #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
+```
+
+## Quinta 03/12
+
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D7`
+
+### 09:00 · Reel L1-03
+Arquivo `L1-03-v3.mp4` · Capa `capas/L1-03-v3.jpg`
+
+**Instagram** (reel)
+```
+93 de 100 conversas com a primeira resposta em até 1 minuto.
+Fonte do número: Motors Store, de 21/10 a 17/11/2026.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+93 de 100 conversas com a primeira resposta em até 1 minuto.
+Fonte do número: Motors Store, de 21/10 a 17/11/2026.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-03
+```
+
+### 10:00 · LinkedIn: O que o cliente encontra no Google
+Documento `linkedin/dor-google.pdf` (do pacote dos carrosséis; título do documento: "V2O5: o que o cliente encontra no google")
+
+```
+O seu cliente procura o seu negócio no Google. O que ele encontra?
+
+Horário errado, telefone ou endereço desatualizados, fotos antigas, perfil nunca verificado e nenhum botão de WhatsApp: cinco sinais de presença local a corrigir. A Presença Digital Local começa a partir de R$ 790, com o valor fechado em proposta.
+
+Link do diagnóstico gratuito no primeiro comentário.
+
+#PresençaDigital #NegóciosLocais #PequenosNegócios
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=dor-google`
+
+### 20:00 · Reel L1-19
+Arquivo `L1-19-v3.mp4` · Capa `capas/L1-19-v3.jpg`
+
+**Instagram** (reel)
+```
+Você respondeu à mesma pergunta de novo hoje?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
+```
+
+## Sexta 04/12
+
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D8`
+
+### 09:00 · Reel L1-06
+Arquivo `L1-06-v3.mp4` · Capa `capas/L1-06-v3.jpg`
+
+**Instagram** (reel)
+```
+Como o último cliente achou você?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#googlemeunegocio #negociolocal #pequenosnegocios #comerciolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+Como o último cliente achou você?
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-06
+```
+
+### 10:00 · LinkedIn: Avaliações no Google
+Documento `linkedin/dor-avaliacoes.pdf` (do pacote dos carrosséis; título do documento: "V2O5: avaliações no google")
+
+```
+Quantas avaliações você pediu este mês?
+
+Nunca pedir avaliação a quem comprou, não ter o link direto, ter só avaliações antigas, deixar avaliação ruim sem resposta e não saber a própria nota: cinco sinais de que o Google não mostra o que o cliente acha do seu negócio. A Presença Essencial traz o pedido de avaliação pronto.
+
+Link do diagnóstico gratuito no primeiro comentário.
+
+#Avaliações #NegóciosLocais #PequenosNegócios
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=dor-avaliacoes`
+
+### 11:30 · Carrossel: Perfil parado
+Arquivos `instagram/dor-perfil-parado-01.png` a `-07.png`
+
+**Instagram** (carrossel)
+```
+Perfil parado: o cliente acha que o seu negócio fechou? Cinco sinais para conferir.
+
+Um perfil organizado e atualizado é o primeiro passo para o cliente chamar. Na Presença Estruturada: até duas redes, oito modelos de posts e stories, calendário de três meses e uma campanha de lançamento. R$ 1.490.
+
+Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#redessociais #negociolocal #pequenosnegocios #comerciolocal #v2o5
+```
+**Facebook** (várias fotos, 11:30; arquivos `facebook/dor-perfil-parado-01.png` a `-07.png`)
+```
+Perfil parado: o cliente acha que o seu negócio fechou? Cinco sinais para conferir.
+
+Um perfil organizado e atualizado é o primeiro passo para o cliente chamar. Na Presença Estruturada: até duas redes, oito modelos de posts e stories, calendário de três meses e uma campanha de lançamento. R$ 1.490.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=dor-perfil-parado
+```
+
+### 20:00 · Reel L1-15
+Arquivo `L1-15-v3.mp4` · Capa `capas/L1-15-v3.jpg`
+
+**Instagram** (reel)
+```
+Você pagou por um site novo. O problema era outro.
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#sitesprofissionais #whatsappbusiness #pequenosnegocios #negociolocal #v2o5
 ```
 
 ## Sábado 05/12
 
-### 08:30 · Reel L1-23 (também no Facebook)
-Arquivo `L1-23-v2.mp4` · Capa `capas/L1-23-v2.jpg`
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D9`
 
-```
-Mapear a empresa inteira? Um problema por vez.
-Cena de exemplo.
+### 09:00 · Reel L1-04
+Arquivo `L1-04-v3.mp4` · Capa `capas/L1-04-v3.jpg`
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
-Link na bio.
-
-#v2o5 #consultoriaempresarial #diagnosticoempresarial #pequenasempresas #empreendedorismo #eficiencia
-```
-
-### 11:30 · Carrossel: O que o cliente encontra no Google
-Arquivos `dor-google-01.png` a `dor-google-07.png` · Instagram
-
-```
-O seu cliente procura a empresa no Google. O que ele encontra? Cinco sinais para conferir.
-
-Horário errado, telefone antigo, fotos velhas, perfil sem verificação e nenhum botão de WhatsApp. A Presença Digital Local organiza o perfil, uma rede e o WhatsApp Business, a partir de R$ 790.
-
-Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
-
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
-Link na bio.
-
-#v2o5 #googlemeunegocio #presencadigital #seolocal #negocioslocais #pequenasempresas
-```
-
-Facebook (álbum, às 11:30; arquivos `facebook/dor-google-01.png` a `-07.png`):
-```
-O seu cliente procura a empresa no Google. O que ele encontra? Cinco sinais para conferir.
-
-Horário errado, telefone antigo, fotos velhas, perfil sem verificação e nenhum botão de WhatsApp. A Presença Digital Local organiza o perfil, uma rede e o WhatsApp Business, a partir de R$ 790.
-
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=post&utm_campaign=semana-1&utm_content=dor-google
-```
-
-### 14:00 · Reel L1-04
-Arquivo `L1-04-v2.mp4` · Capa `capas/L1-04-v2.jpg`
-
+**Instagram** (reel)
 ```
 Seu cliente esperou. Você nem percebeu.
 Cena de exemplo.
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #atendimentoaocliente #whatsappbusiness #vendas #pequenasempresas #gestaoempresarial
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
+```
+**Facebook** (reel, 09:00)
+```
+Seu cliente esperou. Você nem percebeu.
+Cena de exemplo.
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-04
 ```
 
-### 17:30 · Carrossel: Perfil parado
-Arquivos `dor-perfil-parado-01.png` a `dor-perfil-parado-07.png` · Instagram
+### 20:00 · Reel L1-05
+Arquivo `L1-05-v3.mp4` · Capa `capas/L1-05-v3.jpg`
 
+**Instagram** (reel)
 ```
-Perfil parado: o cliente acha que a empresa fechou? Cinco sinais para conferir.
+Quantas conversas ficaram sem resposta esta semana?
+Cena de exemplo.
 
-Um perfil organizado e atualizado é o primeiro passo para o cliente chamar. No pacote Estruturada da Presença Digital Local: até duas redes, oito modelos de posts e stories, calendário de três meses e uma campanha de lançamento. R$ 1.490.
-
-Salve este carrossel para conferir com a equipe e envie para quem cuida disso.
-
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #redessociais #presencadigital #marketingdigital #negocioslocais #pequenasempresas
+#whatsappbusiness #atendimentoaocliente #pequenosnegocios #negociolocal #v2o5
 ```
 
-### 20:00 · Reel L1-24
-Arquivo `L1-24-v2.mp4` · Capa `capas/L1-24-v2.jpg`
+## Domingo 06/12
 
+Link da bio do dia (trocar antes das 09:00): `https://www.v2o5.com.br/diagnostico?utm_source=instagram&utm_medium=reel-bio&utm_campaign=100-reels&utm_content=L1-D10`
+
+### 09:00 · Reel L1-24
+Arquivo `L1-24-v3.mp4` · Capa `capas/L1-24-v3.jpg`
+
+**Instagram** (reel)
 ```
-Por onde começar? A V2O5 escolhe com você.
+Google ou WhatsApp? Por onde começar?
 
-Descubra onde sua empresa pode funcionar melhor. Gratuitamente.
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
 Link na bio.
 
-#v2o5 #consultoriaempresarial #diagnosticoempresarial #pequenasempresas #empreendedorismo #eficiencia
+#pequenosnegocios #negociolocal #empreendedorismo #comerciolocal #v2o5
 ```
+**Facebook** (reel, 09:00)
+```
+Google ou WhatsApp? Por onde começar?
+
+Diagnóstico de 45 minutos com o fundador.
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Peça pelo link: https://www.v2o5.com.br/diagnostico?utm_source=facebook&utm_medium=reel&utm_campaign=semana-1&utm_content=L1-24
+```
+
+### 20:00 · Reel L1-25
+Arquivo `L1-25-v3.mp4` · Capa `capas/L1-25-v3.jpg`
+
+**Instagram** (reel)
+```
+Em 45 minutos, você descobre por onde começar.
+
+Descubra onde seu negócio perde cliente. Gratuitamente.
+Link na bio.
+
+#pequenosnegocios #negociolocal #empreendedorismo #comerciolocal #v2o5
+```
+
+## Segunda 07/12
+
+### 10:00 · LinkedIn: Para onde vai o contato que chega pelo site
+Documento `linkedin/dor-formulario.pdf` (do pacote dos carrosséis; título do documento: "V2O5: para onde vai o contato que chega pelo site")
+
+```
+Para onde vai o contato que chega pelo seu site?
+
+O formulário que envia para um e-mail que ninguém olha, a falta de dono para o contato e a pergunta repetida ao cliente são sinais de que o caminho até uma pessoa não está desenhado. Na Landing Page, o contato do formulário chega a quem atende, com a origem gravada.
+
+Link do diagnóstico gratuito no primeiro comentário.
+
+#Sites #Atendimento #PequenosNegócios
+```
+Primeiro comentário: `https://www.v2o5.com.br/diagnostico?utm_source=linkedin&utm_medium=post&utm_campaign=semana-1&utm_content=dor-formulario`
 

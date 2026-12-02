@@ -19,63 +19,55 @@ export interface Pagina {
   pronta: boolean;
 }
 
-export const TITULO_PADRAO = "V2O5 Vendas e Tecnologia | Menos atrito entre problema e resultado";
+export const TITULO_PADRAO = "V2O5 Vendas e Tecnologia | Digitalização para pequenos negócios";
 
 export const PAGINAS: Pagina[] = [
   {
     rota: "/",
     titulo: TITULO_PADRAO,
     descricao:
-      "Presença digital local, sites com integração e o Sprint de Eficiência: a V2O5 melhora a presença e a operação, com preço de referência.",
-    atualizadaEm: "2026-10-27",
+      "Digitalização para pequenos negócios: presença no Google, sites com integração e atendimento com IA no WhatsApp, com preço de referência.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/agente-de-ia-para-whatsapp",
     titulo: "Chatbot com IA para WhatsApp: agente que atende",
     descricao:
-      "Chatbot com IA no WhatsApp: um agente que responde na hora com as informações do negócio, qualifica, agenda e chama a equipe. Entra num Sprint de Eficiência.",
-    atualizadaEm: "2026-11-12",
+      "Chatbot com IA no WhatsApp: um agente que responde na hora com as informações do seu negócio e chama a pessoa certa da equipe. Pacotes com preço de referência.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/automacao-com-ia",
-    titulo: "Automação de processos com IA e n8n",
+    titulo: "Automação com IA para pequenos negócios",
     descricao:
-      "Fluxos no n8n que ligam os sistemas que a sua empresa já usa, com IA validada contra invenção de dado e registro de cada execução. Entra num Sprint.",
-    atualizadaEm: "2026-10-25",
+      "O aviso e o pedido de avaliação que alguém manda à mão passam a sair sozinhos, ligados ao WhatsApp e ao sistema que você já usa. Recurso do Atendimento com IA.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/criacao-de-sites",
     titulo: "Criação de sites profissionais e integrações",
     descricao:
-      "Landing page, site personalizado e site conectado ao sistema que você já usa. Rápido no celular, achado no Google e medido.",
-    atualizadaEm: "2026-11-17",
+      "Site próprio para pequeno negócio, achado no Google e com o WhatsApp a um toque. Da landing page ao site ligado ao sistema que você já usa.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/crm-com-whatsapp",
     titulo: "CRM com WhatsApp integrado",
     descricao:
-      "CRM sob medida com WhatsApp dentro do funil: cada contato com origem, etapa e próximo passo. Intervenção de um Sprint de Eficiência.",
-    atualizadaEm: "2026-10-25",
-    pronta: true,
-  },
-  {
-    rota: "/rastreamento-de-conversoes",
-    titulo: "Rastreamento de conversões até a venda",
-    descricao:
-      "GA4, API de Conversões da Meta e conversões offline do Google Ads: cada lead e cada venda ligados ao anúncio que trouxe o cliente. Entra num Sprint.",
-    atualizadaEm: "2026-10-25",
+      "CRM simples com o WhatsApp dentro: cada cliente com a conversa e a origem num lugar só, e o aviso de quem chamar de volta. Recurso do Atendimento com IA.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/segmentos/revendas-de-veiculos",
-    titulo: "Sistema de vendas para revendas de veículos",
+    titulo: "Site e atendimento com IA para revendas de veículos",
     descricao:
-      "Site ligado ao estoque do sistema da loja (Revenda Mais, Autoconf e outros), agente de IA no WhatsApp, CRM e rastreamento até a venda, como na Motors Store.",
-    atualizadaEm: "2026-11-17",
+      "Site ligado ao estoque do sistema da loja (Revenda Mais, Autoconf e outros) e agente de IA no WhatsApp que atende e passa o cliente ao CRM da loja.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
@@ -83,7 +75,7 @@ export const PAGINAS: Pagina[] = [
     titulo: "Case Motors Store",
     descricao:
       "O que a V2O5 montou para a Motors Store, revenda de seminovos em Curitiba, e os números do sistema rodando, lidos no banco de dados da loja.",
-    atualizadaEm: "2026-10-25",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
@@ -91,55 +83,47 @@ export const PAGINAS: Pagina[] = [
     titulo: "Case 16ª Vara Cível",
     descricao:
       "A triagem automatizada do WhatsApp da serventia da 16ª Vara Cível de Curitiba: cada pedido separado por assunto e setor, com os dados preenchidos.",
-    atualizadaEm: "2026-11-17",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/presenca-digital-local",
     titulo: "Presença digital para negócios locais",
     descricao:
-      "Perfil da Empresa no Google, redes sociais e WhatsApp Business organizados, com modelos de conteúdo, calendário e rotina mensal opcional.",
-    atualizadaEm: "2026-10-27",
-    pronta: true,
-  },
-  {
-    rota: "/sprint-de-eficiencia",
-    titulo: "Sprint de Eficiência: um gargalo resolvido e medido",
-    descricao:
-      "Projeto fechado para um gargalo da operação: mapear, simplificar, implementar e comparar os indicadores antes e depois. Três Sprints com preço de referência.",
-    atualizadaEm: "2026-10-27",
+      "Perfil da Empresa no Google, redes sociais e WhatsApp Business organizados, com pedido de avaliação, modelos de conteúdo e rotina mensal opcional.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/continuidade",
-    titulo: "Continuidade: manutenção, conteúdo e monitoramento",
+    titulo: "Continuidade: manutenção e monitoramento",
     descricao:
-      "Planos opcionais para manter e evoluir o que foi entregue: Cuidado Técnico, Integrações Monitoradas e Evolução Contínua, com horas e prazos escritos.",
-    atualizadaEm: "2026-10-27",
+      "Planos opcionais para manter e melhorar o que foi entregue: Cuidado Técnico, Integrações Monitoradas e Evolução Contínua, com horas e prazos escritos.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/precos",
     titulo: "Preços: três soluções e a continuidade",
     descricao:
-      "Preços de referência de Presença Digital Local, Sites & Integrações, Sprint de Eficiência e dos planos de continuidade. Diagnóstico gratuito.",
-    atualizadaEm: "2026-11-17",
+      "Preços de referência de Presença Digital Local, Sites & Integrações, Atendimento com IA e dos planos de continuidade. Diagnóstico gratuito.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/sobre",
-    titulo: "Sobre a V2O5: quem faz, o método e a promessa de saída",
+    titulo: "Sobre a V2O5: quem faz e como trabalha",
     descricao:
-      "Quem é a V2O5 Vendas e Tecnologia, o método em cinco perguntas, o fundador que conduz o diagnóstico, de onde vem o nome e a relação com a Motors Store.",
-    atualizadaEm: "2026-10-26",
+      "Dyones Oliveira, fundador da V2O5, ajuda pequenos negócios a serem achados no Google e a atenderem bem no WhatsApp. Como ele trabalha e os dois cases.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
     rota: "/diagnostico",
     titulo: "Diagnóstico gratuito",
     descricao:
-      "Sessão inicial gratuita de 45 minutos com o fundador para identificar e priorizar um gargalo. Sem mapeamento completo, implementação ou acompanhamento.",
-    atualizadaEm: "2026-10-25",
+      "Diagnóstico gratuito de 45 minutos com o fundador para ver onde o seu negócio perde cliente: no Google, no site ou no WhatsApp.",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
   {
@@ -152,8 +136,8 @@ export const PAGINAS: Pagina[] = [
   {
     rota: "/guias",
     titulo: "Guias",
-    descricao: "Guias com dados de operação real para quem vende pelo WhatsApp e pela internet.",
-    atualizadaEm: "2026-10-09",
+    descricao: "Guias práticos para quem vende pelo WhatsApp: como aparecer no Google e atender bem quem chega.",
+    atualizadaEm: "2026-11-27",
     pronta: false,
   },
   {
@@ -161,10 +145,26 @@ export const PAGINAS: Pagina[] = [
     titulo: "Política de privacidade",
     descricao:
       "Quais dados a V2O5 Vendas e Tecnologia coleta neste site, para quê, com quem compartilha, por quanto tempo guarda e como pedir acesso, correção ou exclusão.",
-    atualizadaEm: "2026-10-13",
+    atualizadaEm: "2026-11-27",
     pronta: true,
   },
 ];
+
+/** O modelo do `<title>` das páginas internas (`app/layout.tsx`); a home usa o título inteiro. */
+export const SUFIXO_DO_TITULO = " | V2O5 Vendas e Tecnologia";
+
+/**
+ * O título que o navegador mostra na rota, montado como o `metadataDa` e o
+ * modelo do layout montam. A medição usa no `page_view` das trocas de rota,
+ * que às vezes sai antes de o Next trocar o `<title>` (17/11/2026). Fora do
+ * mapa de páginas, `null`.
+ */
+export function tituloDaRota(rota: string): string | null {
+  const limpa = rota.length > 1 ? rota.replace(/\/+$/, "") : rota;
+  const pagina = PAGINAS.find((p) => p.rota === limpa);
+  if (!pagina) return null;
+  return limpa === "/" ? pagina.titulo : `${pagina.titulo}${SUFIXO_DO_TITULO}`;
+}
 
 export function paginaDa(rota: string): Pagina {
   const pagina = PAGINAS.find((p) => p.rota === rota);

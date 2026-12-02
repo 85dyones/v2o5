@@ -109,7 +109,7 @@ const reais = (n: number) => `${n.toLocaleString("pt-BR")} reais`;
 const ofertaDoPacote = (o: Oferta, p: Pacote): No => ({
   "@type": "Offer",
   name: p.nome,
-  description: `${p.para} ${p.preco.aPartirDe ? `A partir de ${reais(p.preco.valor)}` : `Preço de referência: ${reais(p.preco.valor)}`}${p.duracao ? `. Duração de referência: ${p.duracao}` : ""}. O valor fechado sai em proposta.`,
+  description: `${p.para} ${p.preco.aPartirDe ? `A partir de ${reais(p.preco.valor)}` : `Preço de referência: ${reais(p.preco.valor)}`}. O valor fechado sai em proposta.`,
   priceSpecification: {
     "@type": "PriceSpecification",
     ...(p.preco.aPartirDe ? { minPrice: p.preco.valor } : { price: p.preco.valor }),
@@ -144,7 +144,7 @@ const ofertaDoPlano = (p: PlanoDeContinuidade): No =>
 
 /**
  * O catálogo de `/precos` desde 27/10/2026: os pacotes das soluções
- * (`ofertas.ts` e `sprint.ts`) e os planos de continuidade, com os mesmos
+ * (`ofertas.ts`) e os planos de continuidade, com os mesmos
  * valores da página.
  */
 export function catalogo(): No {
@@ -242,11 +242,12 @@ export function servicoAutomotivo(): No {
   return {
     "@type": "Service",
     "@id": `${SITE_URL}${rota}#servico`,
-    name: "Site Conectado e Operação com IA para revendas de veículos",
+    // Os dois pacotes da página (26/11/2026; antes, "Operação com IA" e "rastreamento até a venda").
+    name: `${HUB_AUTOMOTIVO.planos.itens.map((i) => i.nome).join(" e ")} para revendas de veículos`,
     description: HUB_AUTOMOTIVO.resumo,
     url: `${SITE_URL}${rota}`,
     provider: ref(ID_DA_ORGANIZACAO),
-    serviceType: "Site de estoque, agente de IA no WhatsApp, CRM e rastreamento até a venda",
+    serviceType: "Site ligado ao estoque, agente de IA no WhatsApp e integração com o CRM da loja",
     audience: { "@type": "BusinessAudience", name: "Revendas de veículos" },
     areaServed: { "@type": "Country", name: "Brasil" },
   };

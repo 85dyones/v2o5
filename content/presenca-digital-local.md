@@ -3,17 +3,17 @@ rota: "/presenca-digital-local"
 url: "https://www.v2o5.com.br/presenca-digital-local"
 status: 200
 title: "Presença digital para negócios locais | V2O5 Vendas e Tecnologia"
-description: "Perfil da Empresa no Google, redes sociais e WhatsApp Business organizados, com modelos de conteúdo, calendário e rotina mensal opcional."
+description: "Perfil da Empresa no Google, redes sociais e WhatsApp Business organizados, com pedido de avaliação, modelos de conteúdo e rotina mensal opcional."
 canonical: "https://www.v2o5.com.br/presenca-digital-local"
 robots: null
-h1: "Presença digital para negócios locais: Google, redes e WhatsApp."
-extraido_em: "2026-10-27T18:10:55.133Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/10/2026 (mensalidades de entrada da tarde de 27/10), antes da publicação"
+h1: "Presença digital para negócios locais: o cliente acha você no Google e chama no WhatsApp."
+extraido_em: "2026-11-27T15:35:39.615Z"
+fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
-# Presença digital para negócios locais: Google, redes e WhatsApp.
+# Presença digital para negócios locais: o cliente acha você no Google e chama no WhatsApp.
 
-Perfil no Google, redes e WhatsApp organizados, com modelos de conteúdo e, se quiser, a rotina mensal de publicações.
+Perfil no Google, redes e WhatsApp organizados, com pedido de avaliação, modelos de conteúdo e, se quiser, a rotina mensal de publicações.
 
 [Pedir diagnóstico gratuito](/diagnostico)
 
@@ -21,7 +21,7 @@ Perfil no Google, redes e WhatsApp organizados, com modelos de conteúdo e, se q
 
 Resolve
 
-Quando o cliente procura e encontra informação errada, perfil parado ou nenhum jeito fácil de chamar.
+Quando o cliente procura o seu negócio e acha informação errada, perfil parado ou não acha como chamar.
 
 Preço de entrada
 
@@ -29,15 +29,15 @@ a partir de R$ 790, com mensalidade opcional a partir de R$ 390/mês
 
 Para quem
 
-Padaria, oficina, distribuidora, comércio de bairro e outros negócios locais
+Loja de bairro, pet shop, salão, clínica, oficina e outros negócios locais
 
 ## O cliente procura e encontra o horário errado.
 
-Perfil no Google sem foto nem horário, rede social parada há meses e um WhatsApp que ninguém sabe se atende. Quem procura desiste antes de chamar, e a empresa nem fica sabendo.
+Perfil no Google com o horário antigo e sem foto, rede social parada há meses e um WhatsApp que ninguém sabe se atende. Quem procura desiste antes de chamar, e você nem fica sabendo.
 
-Atendimento
+Ser achado
 
-## O que a V2O5 entrega nesta linha.
+## O que você recebe.
 
 ### Perfil da Empresa no Google
 
@@ -51,17 +51,21 @@ Uma ou duas redes organizadas, com descrição, destaques e link de contato.
 
 Perfil, horário e mensagens de saudação e ausência, para quem chama saber que vai ser atendido.
 
+### Avaliações no Google
+
+Link direto e mensagem pronta para pedir a avaliação a quem comprou. Avaliação recente pesa na busca do bairro.
+
 ### Modelos de conteúdo
 
 Modelos com a identidade da empresa, para publicar sem começar do zero.
 
 ### Calendário e campanhas
 
-As datas e as épocas do ramo, com campanhas prontas, na Presença Estruturada e na Assistida.
+As datas e as épocas do ramo, com campanhas prontas, na Presença Estruturada.
 
 ## Do diagnóstico ao ar.
 
-Começa pelo diagnóstico gratuito, com o escopo fechado antes da implantação. Sem fidelidade.
+Começa pelo diagnóstico gratuito. O que entra e o preço ficam por escrito antes de começar. Sem fidelidade.
 
 01
 
@@ -85,7 +89,7 @@ Os modelos de publicação e, conforme o pacote, o calendário e a campanha de l
 
 Rotina, se quiser
 
-A mensalidade opcional: atualizações, o kit mensal de conteúdo ou a operação assistida.
+A mensalidade opcional: atualizações nos canais ou o kit mensal de conteúdo.
 
 ## Os pacotes. Preço de referência, com o valor fechado em proposta.
 
@@ -103,6 +107,7 @@ Para o negócio local que precisa ser encontrado com as informações certas.
 - Uma rede social organizada: Instagram ou Facebook
 - WhatsApp Business com perfil, horário e mensagens de saudação e ausência
 - Informações, contatos e botões de chamada revisados em todos os canais
+- Pedido de avaliação no Google: link direto e mensagem pronta para mandar a quem comprou
 - Três modelos de publicação com a identidade da empresa
 - Uma rodada de revisão
 
@@ -134,27 +139,6 @@ R$ 490/mês
 
 Kit mensal com quatro peças de conteúdo e uma campanha, prontas para publicar.
 
-Presença Digital Local
-
-### Presença Assistida
-
-R$ 1.990
-
-Preço de referência da implantação.
-
-Para quem quer a rotina de conteúdo feita junto, com programação e acompanhamento.
-
-- Tudo da Presença Estruturada
-- Ferramenta de agendamento e fluxo de aprovação configurados
-- Calendário de três meses aprovado antes de começar
-- Orientação para a equipe sobre fotos, vídeos e o atendimento nos canais
-
-Continuidade opcional
-
-R$ 890/mês
-
-Operação assistida: calendário do mês, oito peças de referência, programação nas redes e uma campanha. O volume final sai na proposta.
-
 ### Fora dos pacotes
 
 - Verba de anúncios
@@ -169,19 +153,19 @@ Operação assistida: calendário do mês, oito peças de referência, programa�
 - Você envia fotos, informações e ofertas, aprova as peças no prazo combinado e dá acesso aos perfis.
 - Campanha por mensagem só para quem consentiu em receber, e toda campanha dentro das regras de cada plataforma.
 
-As mensalidades da Presença são a frente de conteúdo e campanhas recorrentes da continuidade. [Ver a continuidade](/continuidade).
+A mensalidade opcional da Presença é contratada com ela. Se a empresa tiver site, ele segue com o Cuidado Técnico. [Ver a continuidade](/continuidade).
 
 [Pedir diagnóstico gratuito](/diagnostico)
 
 [Ver todos os preços](/precos)
 
-## O que perguntam sobre Presença Digital Local antes de fechar.
+## O que perguntam sobre a Presença Digital Local antes de fechar.
 
 O que entra, quanto custa e o que fica de fora. O resto cabe no diagnóstico.
 
 Quanto custa?
 
-Os pacotes: Presença Essencial, R$ 790, com mensalidade opcional de R$ 390/mês; Presença Estruturada, R$ 1.490, com mensalidade opcional de R$ 490/mês; Presença Assistida, R$ 1.990, com mensalidade opcional de R$ 890/mês. São preços de referência: o valor fechado sai em proposta.
+Os pacotes: Presença Essencial, R$ 790, com mensalidade opcional de R$ 390/mês; Presença Estruturada, R$ 1.490, com mensalidade opcional de R$ 490/mês. São preços de referência: o valor fechado sai em proposta.
 
 A mensalidade é obrigatória?
 
@@ -189,11 +173,15 @@ Não. Dá para contratar só a implantação. A mensalidade entra quando você q
 
 Quantas publicações por mês?
 
-No kit da Presença Estruturada, quatro peças e uma campanha por mês. Na Assistida, oito peças de referência, com o volume final na proposta. Nenhum pacote tem publicação ilimitada.
+No kit da Presença Estruturada, quatro peças e uma campanha por mês. Nenhum pacote tem publicação ilimitada.
 
-Vocês respondem os comentários e as mensagens?
+Vocês respondem aos comentários e às mensagens?
 
-A resposta a comentários e mensagens fica com a sua equipe. A V2O5 organiza os canais e, na Presença Assistida, orienta o atendimento.
+A resposta a comentários e mensagens fica com a sua equipe. A V2O5 organiza os canais. Para o WhatsApp responder sozinho, existe o Atendimento com IA.
+
+Vocês pedem as avaliações por mim?
+
+A V2O5 prepara o link direto e a mensagem, e a sua equipe manda para quem comprou. Avaliação comprada ou trocada por brinde vai contra as regras do Google.
 
 A verba de anúncio está incluída?
 
@@ -205,17 +193,17 @@ A Presença cuida dos canais que já existem. O site próprio entra em Sites & I
 
 ## Recursos que combinam com esta solução.
 
-[Venda Avaliações no Google Depois da venda, o cliente recebe no WhatsApp o pedido de avaliação com o link certo, e o painel mostra quem respondeu.](/diagnostico)
+[Ser achado Sites & Integrações Site próprio, rápido no celular e achado no Google, que grava de onde veio cada contato e se liga ao sistema que você já usa.](/criacao-de-sites)
 
-[Atração Conteúdo e redes sociais Perfis organizados, modelos com a identidade da empresa e, se quiser, a rotina mensal de conteúdo e campanhas, na Presença Digital Local.](/presenca-digital-local)
+[Responder Agente de IA no WhatsApp Responde na hora, a qualquer hora, com as informações do seu negócio. Quando a conversa pede uma pessoa, chama alguém da equipe.](/agente-de-ia-para-whatsapp)
 
-[Atração Sites & Integrações Site próprio, rápido no celular e achado no Google, que grava de onde veio cada contato e se liga ao sistema que você já usa.](/criacao-de-sites)
+[Voltar a comprar Pós-venda e recorrência Contato de volta com quem já comprou, na hora da recompra ou do retorno, no Atendimento Integrado. Só para quem consentiu, dentro das regras do WhatsApp.](/agente-de-ia-para-whatsapp#titulo-pacotes)
 
-## Comece pelo diagnóstico, que é gratuito.
+## Descubra onde seu negócio perde cliente.
 
-Em 45 minutos de conversa com o fundador, a gente entende como a sua empresa vende hoje e identifica o gargalo que vale priorizar. A sessão é gratuita e sem compromisso.
+Em 45 minutos de conversa, o fundador vê com você como o cliente acha o seu negócio e como ele é atendido, e mostra por onde começar. Sem custo e sem compromisso.
 
-[Pedir diagnóstico](/diagnostico)
+[Pedir diagnóstico gratuito](/diagnostico)
 
 [Ver os preços](/precos)
 

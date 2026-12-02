@@ -3,7 +3,7 @@
  * de Sites & Integrações ou projeto que inclua um site (Dyones, 25/10/2026: "vamos padronizar a entrega do
  * site e desenvolver valor percebido"). Montada a partir do que o site da
  * V2O5 e o da Motors Store já entregam; sem número, só o que existe.
- * `tests/site-padrao.test.ts` confere. Revisada em 26/10/2026 (onze itens; privacidade para o cliente validar com o jurídico; código nos termos do contrato).
+ * `tests/site-padrao.test.ts` confere. Revisada em 26/10/2026 (onze itens; privacidade para o cliente validar com o jurídico; código nos termos do contrato; desde 01/12, o código é do cliente com o projeto pago).
  */
 export const SITE_PADRAO = {
   titulo: "O que todo site da V2O5 entrega.",
@@ -22,16 +22,16 @@ export const SITE_PADRAO = {
     },
     {
       titulo: "SEO técnico",
-      texto: "Mapa do site, redirecionamentos do endereço antigo, robots e arquivo para assistentes de IA, enviados ao Search Console.",
+      texto: "Mapa do site enviado ao Search Console, redirecionamentos do endereço antigo, robots e arquivo para assistentes de IA.",
     },
     {
       titulo: "Perfil da Empresa no Google",
-      texto: "O antigo Google Meu Negócio, criado ou ajustado e ligado ao site, para quem busca perto aparecer no Maps. A verificação depende do Google.",
+      texto: "O antigo Google Meu Negócio, criado ou ajustado e ligado ao site, para o seu negócio aparecer no Maps de quem procura perto. A verificação depende do Google.",
     },
     {
       titulo: "Origem de cada contato",
       texto:
-        "Cada botão de WhatsApp e cada formulário gravam a campanha, o anúncio e a página de entrada, com GA4, Pixel e API de Conversões prontos para ligar.",
+        "Cada botão de WhatsApp e cada formulário gravam de onde a pessoa veio (Google, Instagram, indicação) e a página de entrada, com o GA4 pronto para ligar.",
     },
     {
       titulo: "Contato que chega à equipe",
@@ -47,7 +47,7 @@ export const SITE_PADRAO = {
     },
     {
       titulo: "O código é seu",
-      texto: "Domínio, hospedagem e código ficam no nome da sua empresa, nos termos do contrato.",
+      texto: "Domínio e código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato.",
     },
     {
       titulo: "Segurança básica",

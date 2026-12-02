@@ -3,15 +3,16 @@
  * reposicionamento comercial, portfólio e política inicial de preços"):
  * soluções com preço de referência público e a continuidade, à parte e
  * opcional. Desde 12/11/2026 são três (Dyones: "vamos focar nos serviços
- * ainda mais"; Branding & Identidade e o tráfego pago saíram). Este arquivo
- * tem Presença, Sites e a continuidade; o Sprint mora em `sprint.ts` e entra
- * aqui pela mesma interface.
+ * ainda mais"; Branding & Identidade e o tráfego pago saíram). Desde
+ * 25/11/2026 o foco é o pequeno negócio (`docs/2026-11-25-foco-pequenos-negocios.md`):
+ * o Atendimento com IA substitui o Sprint de Eficiência, com os mesmos preços
+ * de entrada, e a Presença Assistida saiu.
  *
  * Regras que valem para tudo: preço de referência para testar
  * comercialmente, com o valor fechado em proposta para um escopo conhecido;
  * nenhum escopo ilimitado; cada pacote diz para quem é, o que inclui e o que
  * fica de fora; nenhuma solução obriga a comprar a seguinte. Todo "R$"
- * público sai daqui ou de `sprint.ts` (`tests/precos-publicos.test.ts`), e
+ * público sai daqui (`tests/precos-publicos.test.ts`), e
  * `memory/context/oferta.md` repete os mesmos números (`tests/ofertas.test.ts`).
  *
  * As quantidades de revisões, peças, canais, páginas, horas e prazos de
@@ -19,7 +20,6 @@
  * (`oferta.md`, "Quantidades redigidas em 27/10").
  */
 import { mensalEmTexto, type Preco } from "@/conteudo/precos";
-import { SPRINT_DE_PRECOS } from "@/conteudo/sprint";
 import type { Etapa } from "@/lib/tokens";
 
 export { mensalEmTexto, precoEmTexto, type Preco } from "@/conteudo/precos";
@@ -29,15 +29,13 @@ export interface Pacote {
   preco: Preco;
   /** A mensalidade opcional que acompanha o pacote (Presença) e o que ela cobre. */
   mensal?: { valor: number; cobre: string };
-  /** Duração de referência (Sprint), nunca promessa. */
-  duracao?: string;
   para: string;
   inclui: string[];
-  /** O pacote em destaque no cartão (só o Sprint Integrado, a oferta principal do Sprint). */
+  /** O pacote em destaque no cartão (só o Atendimento Integrado, a oferta principal do Atendimento com IA). */
   principal?: boolean;
 }
 
-export type IdOferta = "presenca" | "sites" | "sprint";
+export type IdOferta = "presenca" | "sites" | "atendimento";
 
 export interface Oferta {
   id: IdOferta;
@@ -63,8 +61,8 @@ const PRESENCA: Oferta = {
   nome: "Presença Digital Local",
   rota: "/presenca-digital-local",
   etapa: "verde",
-  resolve: "Quando o cliente procura e encontra informação errada, perfil parado ou nenhum jeito fácil de chamar.",
-  recebe: "Perfil no Google, redes e WhatsApp organizados, com modelos de conteúdo e, se quiser, a rotina mensal.",
+  resolve: "Quando o cliente procura o seu negócio e acha informação errada, perfil parado ou não acha como chamar.",
+  recebe: "Perfil no Google, redes e WhatsApp organizados, com pedido de avaliação, modelos de conteúdo e, se quiser, a rotina mensal.",
   pacotes: [
     {
       nome: "Presença Essencial",
@@ -76,6 +74,7 @@ const PRESENCA: Oferta = {
         "Uma rede social organizada: Instagram ou Facebook",
         "WhatsApp Business com perfil, horário e mensagens de saudação e ausência",
         "Informações, contatos e botões de chamada revisados em todos os canais",
+        "Pedido de avaliação no Google: link direto e mensagem pronta para mandar a quem comprou",
         "Três modelos de publicação com a identidade da empresa",
         "Uma rodada de revisão",
       ],
@@ -93,21 +92,6 @@ const PRESENCA: Oferta = {
         "Uma rodada de revisão por entrega",
       ],
     },
-    {
-      nome: "Presença Assistida",
-      preco: { valor: 1990 },
-      mensal: {
-        valor: 890,
-        cobre: "Operação assistida: calendário do mês, oito peças de referência, programação nas redes e uma campanha. O volume final sai na proposta.",
-      },
-      para: "Para quem quer a rotina de conteúdo feita junto, com programação e acompanhamento.",
-      inclui: [
-        "Tudo da Presença Estruturada",
-        "Ferramenta de agendamento e fluxo de aprovação configurados",
-        "Calendário de três meses aprovado antes de começar",
-        "Orientação para a equipe sobre fotos, vídeos e o atendimento nos canais",
-      ],
-    },
   ],
   fora: [
     "Verba de anúncios",
@@ -121,7 +105,7 @@ const PRESENCA: Oferta = {
     "Você envia fotos, informações e ofertas, aprova as peças no prazo combinado e dá acesso aos perfis.",
     "Campanha por mensagem só para quem consentiu em receber, e toda campanha dentro das regras de cada plataforma.",
   ],
-  continuidade: "As mensalidades da Presença são a frente de conteúdo e campanhas recorrentes da continuidade.",
+  continuidade: "A mensalidade opcional da Presença é contratada com ela. Se a empresa tiver site, ele segue com o Cuidado Técnico.",
 };
 
 const SITES: Oferta = {
@@ -129,25 +113,25 @@ const SITES: Oferta = {
   nome: "Sites & Integrações",
   rota: "/criacao-de-sites",
   etapa: "azul",
-  resolve: "Quando a empresa depende de perfil de terceiros, ou o site não conversa com o sistema que ela já usa.",
-  recebe: "Site próprio, rápido e medido, ligado ao CRM, ao estoque ou ao sistema de gestão quando o escopo pede.",
+  resolve: "Quando o negócio depende só de rede social ou de portal, ou tem um site que não leva quem chega até a conversa.",
+  recebe: "Site próprio, rápido no celular e achado no Google, que leva o cliente até o WhatsApp e, quando precisa, se liga ao sistema que você já usa.",
   pacotes: [
     {
       nome: "Landing Page",
-      preco: { valor: 2900 },
-      para: "Para uma oferta, campanha ou serviço que precisa de uma página que leve ao contato.",
+      preco: { valor: 1900 },
+      para: "Para um serviço ou uma oferta que precisa de uma página que leve o cliente até a conversa.",
       inclui: [
         "Uma página comercial com textos escritos pela V2O5",
         "Formulário ou botão de WhatsApp funcionando, com o contato chegando a quem atende",
-        "Rastreamento básico: de onde veio cada contato",
+        "A origem de cada contato gravada: Google, Instagram ou indicação",
         "SEO técnico da página e publicação no domínio da empresa",
         "Duas rodadas de revisão",
       ],
     },
     {
       nome: "Site Personalizado",
-      preco: { valor: 5900 },
-      para: "Para a empresa que precisa de um site próprio, com estrutura comercial.",
+      preco: { valor: 3900 },
+      para: "Para o negócio que precisa de um site próprio, com as páginas dos seus serviços e o WhatsApp à mão.",
       inclui: [
         "Site institucional personalizado, com até seis páginas",
         "A entrega-base de todo site da V2O5, descrita nesta página",
@@ -158,7 +142,7 @@ const SITES: Oferta = {
     },
     {
       nome: "Site Conectado",
-      preco: { valor: 9900, aPartirDe: true },
+      preco: { valor: 6900, aPartirDe: true },
       para: "Para quem precisa do site ligado ao sistema que já usa.",
       inclui: [
         "Tudo do Site Personalizado",
@@ -183,44 +167,73 @@ const SITES: Oferta = {
   continuidade: "Site e página costumam seguir com o Cuidado Técnico; site com integração, com as Integrações Monitoradas.",
 };
 
-/** O Sprint pela mesma interface, com os níveis e o método de `sprint.ts`. */
-const SPRINT: Oferta = {
-  id: "sprint",
-  nome: "Sprint de Eficiência",
-  rota: "/sprint-de-eficiencia",
+/**
+ * Atendimento com IA (25/11/2026): o que era recurso do Sprint vira solução,
+ * com os preços de entrada que eram do Sprint Essencial e do Integrado. Mora
+ * na página do agente (`/agente-de-ia-para-whatsapp`), que já trazia a busca.
+ */
+const ATENDIMENTO: Oferta = {
+  id: "atendimento",
+  nome: "Atendimento com IA",
+  rota: "/agente-de-ia-para-whatsapp",
   etapa: "ambar",
-  resolve: "Quando um processo trava a operação: retrabalho, contato perdido, sistemas que não conversam.",
-  recebe: "Um gargalo resolvido, com a solução implantada e os indicadores comparados antes e depois.",
-  pacotes: SPRINT_DE_PRECOS.niveis.map((n) => ({
-    nome: n.nome,
-    preco: n.preco,
-    duracao: n.duracao,
-    para: n.para,
-    inclui: [n.escopo, n.exemplos],
-    principal: "principal" in n ? n.principal : undefined,
-  })),
-  fora: [
-    "Desenvolvimento ilimitado",
-    "Novos gargalos, integrações ou produtos fora da proposta",
-    "Garantia de resultado comercial",
-    "Custos de terceiros: APIs, infraestrutura, licenças e mídia, discriminados na proposta",
+  resolve: "Quando o cliente chama no WhatsApp e fica esperando, ou a conversa se perde e ninguém chama de volta.",
+  recebe: "WhatsApp organizado e um agente de IA que responde na hora e passa a conversa à pessoa certa. No Integrado, entra também o contato de volta com quem já comprou.",
+  pacotes: [
+    {
+      nome: "Atendimento Essencial",
+      preco: { valor: 3900, aPartirDe: true },
+      para: "Para o negócio que atende pelo WhatsApp e perde cliente na demora ou na confusão das conversas.",
+      inclui: [
+        "WhatsApp organizado numa caixa de atendimento, com etiquetas e respostas prontas",
+        "Agente de IA que responde às dúvidas frequentes a qualquer hora, só com o que a empresa aprovou",
+        "Passagem para a pessoa certa da equipe, com o resumo da conversa",
+        "Lista de contatos com a origem de cada um",
+        "Treinamento da equipe e uma rodada de ajustes com as conversas reais",
+      ],
+    },
+    {
+      nome: "Atendimento Integrado",
+      preco: { valor: 6900, aPartirDe: true },
+      para: "Para quem quer o agente fazendo as perguntas do seu negócio e levando cada contato ao sistema que já usa.",
+      inclui: [
+        "Tudo do Atendimento Essencial",
+        "Agente de IA que faz as perguntas do seu negócio e agenda ou encaminha",
+        "Integração com um sistema que a empresa já usa (CRM, agenda, estoque ou catálogo), depois de verificar a documentação e o acesso",
+        "Contato de volta com quem parou de responder ou já comprou, só para quem consentiu e dentro das regras do WhatsApp",
+        "Aviso para quem cuida do cliente: conversa esperando resposta, horário marcado ou orçamento sem retorno",
+        "Mais uma rodada de ajustes, depois da integração",
+      ],
+      principal: true,
+    },
   ],
-  regras: [SPRINT_DE_PRECOS.texto, SPRINT_DE_PRECOS.revisao, SPRINT_DE_PRECOS.descoberta],
-  continuidade: "O que continua rodando depois do Sprint pode seguir com as Integrações Monitoradas ou a Evolução Contínua.",
+  fora: [
+    "Consumo de IA e mensagens do WhatsApp, pelo valor do provedor",
+    "Resposta da equipe: o agente passa a conversa, e a sua equipe atende",
+    "Respostas sobre o que a empresa não aprovou",
+    "Mensagem em massa para quem não consentiu",
+    "Integrações novas depois da entrega",
+  ],
+  regras: [
+    "O agente responde só com o que a empresa aprovou e chama uma pessoa quando não sabe ou quando o cliente pede.",
+    "Integração só entra na proposta depois de verificar documentação, credenciais, limites e custos do sistema.",
+    "IA e mensagens vêm pelo valor do provedor, discriminadas, com teto mensal combinado e aviso antes de ultrapassá-lo. A V2O5 cuida dessas contas.",
+  ],
+  continuidade: "O atendimento costuma seguir com as Integrações Monitoradas. Quem quer melhorar o agente mês a mês segue com a Evolução Contínua.",
 };
 
 /** As regras de preço que valem para as três soluções (`/precos`, `llms.txt`). */
 export const REGRAS_DE_PRECO = [
   "São preços de referência para começar a conversa. O valor fechado sai em proposta e vale para um escopo conhecido.",
   "Cada pacote diz o que inclui e o que fica de fora. Nenhum tem escopo ilimitado.",
-  "Custos de terceiros, como domínio, licenças, APIs, mídia paga, IA e mensagens, ficam por fora e aparecem discriminados na proposta.",
+  "Custos de terceiros, como domínio, licenças, APIs, IA e mensagens do WhatsApp, ficam por fora e aparecem discriminados na proposta.",
   "Nenhuma solução obriga a comprar outra, e a continuidade é opcional.",
   "Aumento de vendas não é prometido. O que se mede é combinado antes de começar, com uma linha de base.",
   "O diagnóstico inicial, de 45 minutos, é gratuito e serve para escolher a solução que cabe no problema.",
 ];
 
 /** A ordem da home, do menu e de `/precos`. */
-export const OFERTAS: Oferta[] = [PRESENCA, SITES, SPRINT];
+export const OFERTAS: Oferta[] = [PRESENCA, SITES, ATENDIMENTO];
 
 export function ofertaDa(id: IdOferta): Oferta {
   const o = OFERTAS.find((x) => x.id === id);
@@ -235,7 +248,7 @@ export const precoDeEntrada = (o: Oferta) => Math.min(...o.pacotes.map((p) => p.
 // Continuidade
 // ---------------------------------------------------------------------------
 
-export type IdFrente = "manutencao-tecnica" | "conteudo-e-campanhas" | "monitoramento-e-otimizacao";
+export type IdFrente = "manutencao-tecnica" | "monitoramento-e-otimizacao";
 
 export interface PlanoDeContinuidade {
   nome: string;
@@ -263,11 +276,12 @@ export const PLANOS_DE_CONTINUIDADE: PlanoDeContinuidade[] = [
     nome: "Integrações Monitoradas",
     mensal: 590,
     frente: "monitoramento-e-otimizacao",
-    para: "Para site ou fluxo ligado a outros sistemas.",
+    para: "Para o atendimento com IA ou o site ligado a outros sistemas.",
     inclui: [
       "Tudo do Cuidado Técnico",
       "Monitoramento das integrações entregues: estoque, envio de contatos e automações",
       "Registro de erros e aviso quando algo para",
+      "Backup diário do banco de dados dos contatos e das conversas",
       "Correção de falhas nas integrações entregues",
       "Até 2 horas de suporte técnico por mês, com resposta a falha de integração em até 1 dia útil",
     ],
@@ -276,11 +290,11 @@ export const PLANOS_DE_CONTINUIDADE: PlanoDeContinuidade[] = [
     nome: "Evolução Contínua",
     mensal: 990,
     frente: "monitoramento-e-otimizacao",
-    para: "Para quem quer melhorar o que foi entregue, mês a mês.",
+    para: "Para quem quer melhorar o que foi entregue mês a mês, como as respostas do agente de IA.",
     inclui: [
       "Tudo das Integrações Monitoradas",
       "Uma conversa mensal de 30 minutos para priorizar as melhorias",
-      "Até 2 horas por mês reservadas para pequenas intervenções, além do suporte",
+      "Até 2 horas por mês reservadas para pequenas melhorias, além do suporte",
       "Registro do que mudou e da próxima prioridade",
     ],
   },
@@ -289,19 +303,14 @@ export const PLANOS_DE_CONTINUIDADE: PlanoDeContinuidade[] = [
 export const CONTINUIDADE = {
   titulo: "Continuidade: o que segue depois da entrega.",
   resumo:
-    "Planos opcionais para manter funcionando e evoluindo o que foi entregue, com horas e prazo de resposta escritos.",
+    "Planos opcionais para manter funcionando e melhorar o que foi entregue, com horas e prazo de resposta escritos.",
   texto:
-    "A implantação termina na entrega. Se o que foi entregue continua rodando, a continuidade cuida dele, com limites que cabem no contrato. Nenhum plano é obrigatório: a necessidade e o escopo decidem.",
+    "A implantação termina na entrega. Se o que foi entregue continua rodando, a continuidade cuida dele, com limites escritos no contrato. Nenhum plano é obrigatório: a necessidade e o escopo decidem.",
   frentes: [
     {
       id: "manutencao-tecnica" as IdFrente,
       nome: "Manutenção técnica",
-      texto: "Hospedagem, segurança, backup e suporte para o site ou a página continuarem no ar.",
-    },
-    {
-      id: "conteudo-e-campanhas" as IdFrente,
-      nome: "Conteúdo e campanhas recorrentes",
-      texto: "As mensalidades da Presença Digital Local: atualizações, kit mensal de conteúdo ou a rotina assistida.",
+      texto: "Hospedagem, segurança, backup e suporte para o site ou a página continuar no ar.",
     },
     {
       id: "monitoramento-e-otimizacao" as IdFrente,
@@ -317,7 +326,7 @@ export const CONTINUIDADE = {
     {
       titulo: "Correção ou novidade",
       texto:
-        "Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo, e é orçada à parte.",
+        "Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo e é orçada à parte.",
     },
     {
       titulo: "Atendimento",
@@ -326,15 +335,15 @@ export const CONTINUIDADE = {
     {
       titulo: "Custos por fora",
       texto:
-        "Banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo. A V2O5 gerencia. Domínio e e-mail também ficam por fora.",
+        "Banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo. A V2O5 cuida dessas contas. Domínio e e-mail também ficam por fora.",
     },
     {
       titulo: "Sua parte",
-      texto: "Manter em dia os acessos e os pagamentos dos serviços de terceiros e avisar quando mudar o sistema que a solução usa.",
+      texto: "Manter em dia os acessos e os pagamentos dos serviços de terceiros e avisar a V2O5 antes de trocar o sistema que a solução usa.",
     },
     {
       titulo: "Saída",
-      texto: "Com aviso prévio, a V2O5 entrega o código, os dados e os acessos nos termos do contrato.",
+      texto: "Se quiser sair, é só avisar antes: a V2O5 entrega o código, os dados e os acessos, nos termos do contrato.",
     },
   ],
 };
@@ -355,7 +364,7 @@ export const PERGUNTAS_DA_CONTINUIDADE = [
   },
   {
     pergunta: "Quanto custa?",
-    resposta: `${PLANOS_DE_CONTINUIDADE.map((p) => `${p.nome}, ${mensalEmTexto(p.mensal)}`).join("; ")}. As mensalidades de conteúdo da Presença Digital Local vão de ${mensalEmTexto(Math.min(...mensaisDaPresenca()))} a ${mensalEmTexto(Math.max(...mensaisDaPresenca()))}.`,
+    resposta: `${PLANOS_DE_CONTINUIDADE.map((p) => `${p.nome}, ${mensalEmTexto(p.mensal)}`).join("; ")}. A mensalidade opcional da Presença Digital Local, de ${mensalEmTexto(Math.min(...mensaisDaPresenca()))} a ${mensalEmTexto(Math.max(...mensaisDaPresenca()))}, é contratada com ela.`,
   },
   {
     pergunta: "O que acontece se eu usar mais horas do que o plano tem?",
@@ -365,12 +374,12 @@ export const PERGUNTAS_DA_CONTINUIDADE = [
   {
     pergunta: "O que é correção e o que é novidade?",
     resposta:
-      "Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo, e é orçada à parte.",
+      "Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo e é orçada à parte.",
   },
   {
     pergunta: "IA, mensagens e servidor estão incluídos?",
     resposta:
-      "A hospedagem do site entra no Cuidado Técnico. Banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo.",
+      "Não. A hospedagem do site entra no Cuidado Técnico, mas banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo.",
   },
 ];
 

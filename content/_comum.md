@@ -1,7 +1,7 @@
 ---
 conteudo: "Topo, rodapé e peças presentes em todas as rotas"
-extraido_em: "2026-11-17T14:48:14.330Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 17/11/2026 (case da 16ª Vara Cível, revenda como exemplo), antes da publicação"
+extraido_em: "2026-11-27T15:35:39.615Z"
+fonte: "build local da branch claude/kind-tesla-eefroe em 27/11/2026 (revisão de ganchos e conversão aprovada), antes da publicação"
 ---
 
 <!-- Topo e rodapé são idênticos nas 16 rotas extraídas (conferido no script). -->
@@ -20,21 +20,11 @@ Soluções
 
 [Sites & Integrações](/criacao-de-sites)
 
-[Sprint de Eficiência](/sprint-de-eficiencia)
-
-[Revendas de veículos](/segmentos/revendas-de-veiculos)
+[Atendimento com IA](/agente-de-ia-para-whatsapp)
 
 [Ver as três soluções](/#solucoes)
 
-Continuidade
-
-[Manutenção técnica](/continuidade#manutencao-tecnica)
-
-[Conteúdo e campanhas recorrentes](/continuidade#conteudo-e-campanhas)
-
-[Monitoramento e otimização](/continuidade#monitoramento-e-otimizacao)
-
-[Ver a continuidade](/continuidade)
+[Continuidade](/continuidade)
 
 [Preços](/precos)
 
@@ -46,7 +36,7 @@ Cases
 
 [Sobre](/sobre)
 
-[Pedir diagnóstico](/diagnostico)
+[Pedir diagnóstico gratuito](/diagnostico)
 
 Menu <!-- oculto no desktop 1440 -->
 
@@ -56,17 +46,9 @@ Menu <!-- oculto no desktop 1440 -->
 
 [Sites & Integrações](/criacao-de-sites) <!-- oculto no desktop 1440 -->
 
-[Sprint de Eficiência](/sprint-de-eficiencia) <!-- oculto no desktop 1440 -->
-
-[Revendas de veículos](/segmentos/revendas-de-veiculos) <!-- oculto no desktop 1440 -->
+[Atendimento com IA](/agente-de-ia-para-whatsapp) <!-- oculto no desktop 1440 -->
 
 [Continuidade](/continuidade) <!-- oculto no desktop 1440 -->
-
-[Manutenção técnica](/continuidade#manutencao-tecnica) <!-- oculto no desktop 1440 -->
-
-[Conteúdo e campanhas recorrentes](/continuidade#conteudo-e-campanhas) <!-- oculto no desktop 1440 -->
-
-[Monitoramento e otimização](/continuidade#monitoramento-e-otimizacao) <!-- oculto no desktop 1440 -->
 
 [Preços](/precos) <!-- oculto no desktop 1440 -->
 
@@ -84,23 +66,21 @@ Menu <!-- oculto no desktop 1440 -->
 
 V2O5 Vendas e Tecnologia
 
-V2O5 | Eficiência comercial e operacional com tecnologia.
+V2O5 | Digitalização para pequenos negócios.
 
-[Pedir diagnóstico](/diagnostico)
+[Pedir diagnóstico gratuito](/diagnostico)
 
 ## Soluções
 
 - [Presença Digital Local](/presenca-digital-local)
 - [Sites & Integrações](/criacao-de-sites)
-- [Sprint de Eficiência](/sprint-de-eficiencia)
+- [Atendimento com IA](/agente-de-ia-para-whatsapp)
 - [Continuidade](/continuidade)
 
 ### Recursos
 
-- [Agente de IA no WhatsApp](/agente-de-ia-para-whatsapp)
 - [CRM com WhatsApp](/crm-com-whatsapp)
 - [Automação com IA](/automacao-com-ia)
-- [Rastreamento até a venda](/rastreamento-de-conversoes)
 
 ## Empresa
 
@@ -113,7 +93,7 @@ V2O5 | Eficiência comercial e operacional com tecnologia.
 
 ## Canais
 
-- [Pedir diagnóstico](/diagnostico)
+- [Pedir diagnóstico gratuito](/diagnostico)
 - [WhatsApp (41) 99808-9550](https://wa.me/5541998089550?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20V2O5%20e%20quero%20pedir%20o%20diagn%C3%B3stico%20gratuito.)
 - [diagnostico@v2o5.com.br](mailto:diagnostico@v2o5.com.br?subject=Quero%20o%20diagn%C3%B3stico%20gratuito)
 

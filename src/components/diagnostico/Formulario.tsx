@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fragment, useId, useState, type FormEvent } from "react";
+import { Fragment, useId, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import Icone from "@/components/Icone";
 import { Parada } from "@/components/rota/Rota";
@@ -101,13 +101,15 @@ export default function Formulario() {
   const [objetivos, setObjetivos] = useState<string[]>([]);
   const [erros, setErros] = useState<Erros>({});
   const [estado, setEstado] = useState<"parado" | "enviando" | "erro" | "canal">("parado");
-  const [iniciado, setIniciado] = useState(false);
+  // Ref e não estado: uma tecla dispara onInput e onChange no mesmo instante, e o
+  // estado só muda depois, então os dois passavam e o form_start saía duas vezes (17/11/2026).
+  const iniciado = useRef(false);
 
   const campo = (nome: string) => `${id}-${nome}`;
 
   const aoTocar = () => {
-    if (iniciado) return;
-    setIniciado(true);
+    if (iniciado.current) return;
+    iniciado.current = true;
     formularioIniciado(FORM_ID);
   };
 
@@ -186,7 +188,7 @@ export default function Formulario() {
           aria-describedby={erros.nome ? `${campo("nome")}-erro` : undefined}
         />
       </Campo>
-      <Campo id={campo("empresa")} rotulo="Empresa" erro={erros.empresa}>
+      <Campo id={campo("empresa")} rotulo="Nome do negócio" erro={erros.empresa}>
         <input
           id={campo("empresa")}
           name="empresa"
@@ -225,7 +227,7 @@ export default function Formulario() {
           aria-describedby={erros.email ? `${campo("email")}-erro` : undefined}
         />
       </Campo>
-      <Campo id={campo("segmento")} rotulo="Segmento" erro={erros.segmento}>
+      <Campo id={campo("segmento")} rotulo="Ramo do negócio" erro={erros.segmento}>
         <select
           id={campo("segmento")}
           name="segmento"
@@ -244,7 +246,7 @@ export default function Formulario() {
           ))}
         </select>
       </Campo>
-      <Campo id={campo("porte")} rotulo="Quantas pessoas trabalham na empresa">
+      <Campo id={campo("porte")} rotulo="Quantas pessoas trabalham no negócio">
         <select id={campo("porte")} name="porte" className="campo" defaultValue="">
           <option value="">Prefiro não dizer</option>
           {PORTES.map((p) => (

@@ -3,17 +3,17 @@ rota: "/criacao-de-sites"
 url: "https://www.v2o5.com.br/criacao-de-sites"
 status: 200
 title: "Criação de sites profissionais e integrações | V2O5 Vendas e Tecnologia"
-description: "Landing page, site personalizado e site conectado ao sistema que você já usa. Rápido no celular, achado no Google e medido."
+description: "Site próprio para pequeno negócio, achado no Google e com o WhatsApp a um toque. Da landing page ao site ligado ao sistema que você já usa."
 canonical: "https://www.v2o5.com.br/criacao-de-sites"
 robots: null
-h1: "Criação de sites profissionais, ligados ao sistema que você já usa."
-extraido_em: "2026-11-17T15:24:58.492Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 17/11/2026 (case Motors com o Ney, números de 17/11), antes da publicação"
+h1: "Criação de sites profissionais que levam o cliente até o seu WhatsApp."
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
-# Criação de sites profissionais, ligados ao sistema que você já usa.
+# Criação de sites profissionais que levam o cliente até o seu WhatsApp.
 
-Site próprio que carrega rápido no celular, aparece no Google e grava a origem de cada contato. Com integração quando o escopo pede.
+Site próprio, achado no Google e rápido no celular, que mostra de onde veio cada cliente. Se precisar, ele se liga ao seu sistema.
 
 [Pedir diagnóstico gratuito](/diagnostico)
 
@@ -21,27 +21,27 @@ Site próprio que carrega rápido no celular, aparece no Google e grava a origem
 
 Resolve
 
-Quando a empresa depende de perfil de terceiros, ou o site não conversa com o sistema que ela já usa.
+Quando o negócio depende só de rede social ou de portal, ou tem um site que não leva quem chega até a conversa.
 
 Preço de entrada
 
-a partir de R$ 2.900, da landing page ao site conectado
+a partir de R$ 1.900, da landing page ao site conectado
 
 Entrega-base
 
 Onze itens iguais em todo site da V2O5, das páginas que o Google entende à entrega documentada
 
-Em produção
+Funcionando
 
 Motors Store: site de estoque com 148 veículos sincronizados e 26 guias
 
-## O site de template aparece bonito e some na busca.
+## Quem procura no Google acha o concorrente.
 
-Carrega devagar no celular, tem uma página só para todos os modelos ou serviços, e quem chega por um anúncio vira um contato sem origem. O Google só acha o que existe como página, e o contato que chega pelo site não aparece no sistema da empresa.
+O site de template carrega devagar no celular, junta todos os produtos ou serviços numa página só e deixa o WhatsApp escondido no rodapé. O Google só acha o que existe como página, e quem não encontra o botão desiste antes de chamar.
 
-Gestão
+Ser achado
 
-## O que a V2O5 entrega nesta linha.
+## O que você recebe.
 
 ### Páginas que o Google entende
 
@@ -53,15 +53,15 @@ Next.js com o mínimo de JavaScript, imagens no tamanho certo e o título carreg
 
 ### SEO técnico
 
-Mapa do site, redirecionamentos do endereço antigo, robots e arquivo para assistentes de IA, enviados ao Search Console.
+Mapa do site enviado ao Search Console, redirecionamentos do endereço antigo, robots e arquivo para assistentes de IA.
 
 ### Perfil da Empresa no Google
 
-O antigo Google Meu Negócio, criado ou ajustado e ligado ao site, para quem busca perto aparecer no Maps. A verificação depende do Google.
+O antigo Google Meu Negócio, criado ou ajustado e ligado ao site, para o seu negócio aparecer no Maps de quem procura perto. A verificação depende do Google.
 
 ### Origem de cada contato
 
-Cada botão de WhatsApp e cada formulário gravam a campanha, o anúncio e a página de entrada, com GA4, Pixel e API de Conversões prontos para ligar.
+Cada botão de WhatsApp e cada formulário gravam de onde a pessoa veio (Google, Instagram, indicação) e a página de entrada, com o GA4 pronto para ligar.
 
 ### Contato que chega à equipe
 
@@ -77,7 +77,7 @@ Entram na fundação do projeto. O registro do domínio e a caixa de e-mail são
 
 ### O código é seu
 
-Domínio, hospedagem e código ficam no nome da sua empresa, nos termos do contrato.
+Domínio e código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato.
 
 ### Segurança básica
 
@@ -89,7 +89,7 @@ O que foi feito, onde está e como mudar, em linguagem de quem vai operar.
 
 ## Do diagnóstico ao ar.
 
-Começa pelo diagnóstico gratuito, com o escopo fechado antes da implantação. Sem fidelidade.
+Começa pelo diagnóstico gratuito. O que entra e o preço ficam por escrito antes de começar. Sem fidelidade.
 
 01
 
@@ -107,7 +107,7 @@ O pacote, as páginas e as integrações fechados por escrito. O mapa de página
 
 Construção e medição
 
-O site fica num endereço de teste, com as integrações conferidas e medido no celular antes de publicar.
+O site fica num endereço de teste, é medido no celular e tem as integrações conferidas antes de publicar.
 
 04
 
@@ -131,7 +131,7 @@ guias publicados, assinados pelo fundador da V2O5
 
 motorsstore.com.br, capturado em 19/10/2026
 
-Banco de dados da Motors Store, lido em 17/11/2026. Leads contados de 05/09 a 17/11/2026.
+Banco de dados da Motors Store, lido em 17/11/2026.
 
 ### O site entregue, tela por tela.
 
@@ -173,15 +173,15 @@ Sites & Integrações
 
 ### Landing Page
 
-R$ 2.900
+R$ 1.900
 
 Preço de referência da implantação.
 
-Para uma oferta, campanha ou serviço que precisa de uma página que leve ao contato.
+Para um serviço ou uma oferta que precisa de uma página que leve o cliente até a conversa.
 
 - Uma página comercial com textos escritos pela V2O5
 - Formulário ou botão de WhatsApp funcionando, com o contato chegando a quem atende
-- Rastreamento básico: de onde veio cada contato
+- A origem de cada contato gravada: Google, Instagram ou indicação
 - SEO técnico da página e publicação no domínio da empresa
 - Duas rodadas de revisão
 
@@ -189,11 +189,11 @@ Sites & Integrações
 
 ### Site Personalizado
 
-R$ 5.900
+R$ 3.900
 
 Preço de referência da implantação.
 
-Para a empresa que precisa de um site próprio, com estrutura comercial.
+Para o negócio que precisa de um site próprio, com as páginas dos seus serviços e o WhatsApp à mão.
 
 - Site institucional personalizado, com até seis páginas
 - A entrega-base de todo site da V2O5, descrita nesta página
@@ -205,7 +205,7 @@ Sites & Integrações
 
 ### Site Conectado
 
-A partir de R$ 9.900
+A partir de R$ 6.900
 
 Preço de referência da implantação.
 
@@ -242,7 +242,7 @@ O que entra, quanto custa e o que fica de fora. O resto cabe no diagnóstico.
 
 Quanto custa um site profissional?
 
-Os pacotes: Landing Page, R$ 2.900; Site Personalizado, R$ 5.900; Site Conectado, a partir de R$ 9.900. São preços de referência: o valor fechado sai em proposta, depois de conhecer o escopo e o sistema que o site precisa ligar. O diagnóstico inicial, de 45 minutos, é gratuito.
+Os pacotes: Landing Page, R$ 1.900; Site Personalizado, R$ 3.900; Site Conectado, a partir de R$ 6.900. São preços de referência: o valor fechado sai em proposta, depois de conhecer o escopo e o sistema que o site precisa ligar. O diagnóstico inicial, de 45 minutos, é gratuito.
 
 Posso aproveitar o site que já tenho?
 
@@ -254,11 +254,11 @@ No Site Conectado, sim. A integração entra na proposta depois de verificar a d
 
 E depois que o site vai ao ar?
 
-A continuidade é opcional. O Cuidado Técnico (R$ 349/mês) cuida da hospedagem, do SSL, do backup e de até 1 hora de suporte por mês. Site com integração costuma seguir com as Integrações Monitoradas (R$ 590/mês).
+A continuidade é opcional. O Cuidado Técnico (R$ 349/mês) inclui hospedagem, SSL, backup e até 1 hora de suporte por mês. Site com integração costuma seguir com as Integrações Monitoradas (R$ 590/mês).
 
 O site fica no meu nome?
 
-O domínio fica no nome da sua empresa, e o código e os dados são entregues nos termos do contrato. Com o Cuidado Técnico, a V2O5 cuida da hospedagem.
+Sim. Domínio e código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato, e com o Cuidado Técnico a V2O5 cuida da hospedagem.
 
 Preciso ter fotos e textos prontos?
 
@@ -270,17 +270,17 @@ Não. Loja com pagamento fica fora dos pacotes. O site vende por WhatsApp, formu
 
 ## Recursos que combinam com esta solução.
 
-[Atração Rastreamento até a venda Cada venda com a origem: qual anúncio, qual busca, qual página. Sem isso, a verba vai para onde parece funcionar.](/rastreamento-de-conversoes)
+[Responder Agente de IA no WhatsApp Responde na hora, a qualquer hora, com as informações do seu negócio. Quando a conversa pede uma pessoa, chama alguém da equipe.](/agente-de-ia-para-whatsapp)
 
-[Gestão CRM e sistemas sob medida Nenhum contato esquecido numa conversa: cada um num funil, com a origem, a etapa e o próximo passo à vista.](/crm-com-whatsapp)
+[Ser achado Avaliações no Google Link direto e mensagem pronta para pedir a avaliação a quem comprou, na Presença Digital Local. Avaliação recente pesa na busca do bairro.](/presenca-digital-local)
 
-[Atendimento Agente de IA no WhatsApp Responde na hora, a qualquer hora, com as informações do seu negócio. Quando a conversa pede uma pessoa, chama alguém da equipe.](/agente-de-ia-para-whatsapp)
+[Organizar CRM com WhatsApp Nenhum cliente esquecido numa conversa: cada um com a origem e o histórico, e o aviso de quando chamar de novo.](/crm-com-whatsapp)
 
-## Comece pelo diagnóstico, que é gratuito.
+## Descubra onde seu negócio perde cliente.
 
-Em 45 minutos de conversa com o fundador, a gente entende como a sua empresa vende hoje e identifica o gargalo que vale priorizar. A sessão é gratuita e sem compromisso.
+Em 45 minutos de conversa, o fundador vê com você como o cliente acha o seu negócio e como ele é atendido, e mostra por onde começar. Sem custo e sem compromisso.
 
-[Pedir diagnóstico](/diagnostico)
+[Pedir diagnóstico gratuito](/diagnostico)
 
 [Ver os preços](/precos)
 

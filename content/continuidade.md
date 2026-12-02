@@ -2,34 +2,34 @@
 rota: "/continuidade"
 url: "https://www.v2o5.com.br/continuidade"
 status: 200
-title: "Continuidade: manutenção, conteúdo e monitoramento | V2O5 Vendas e Tecnologia"
-description: "Planos opcionais para manter e evoluir o que foi entregue: Cuidado Técnico, Integrações Monitoradas e Evolução Contínua, com horas e prazos escritos."
+title: "Continuidade: manutenção e monitoramento | V2O5 Vendas e Tecnologia"
+description: "Planos opcionais para manter e melhorar o que foi entregue: Cuidado Técnico, Integrações Monitoradas e Evolução Contínua, com horas e prazos escritos."
 canonical: "https://www.v2o5.com.br/continuidade"
 robots: null
 h1: "Continuidade: o que segue depois da entrega."
-extraido_em: "2026-10-27T18:10:55.133Z"
-fonte: "build local da branch claude/kind-tesla-eefroe em 27/10/2026 (mensalidades de entrada da tarde de 27/10), antes da publicação"
+extraido_em: "2026-12-01T17:47:26.897Z"
+fonte: "itens 32 a 36 (01/12/2026)"
 ---
 <!-- Texto do <main>, na ordem do DOM de produção. Topo e rodapé: content/_comum.md. -->
 # Continuidade: o que segue depois da entrega.
 
-Planos opcionais para manter funcionando e evoluindo o que foi entregue, com horas e prazo de resposta escritos.
+Planos opcionais para manter funcionando e melhorar o que foi entregue, com horas e prazo de resposta escritos.
 
 [Pedir diagnóstico gratuito](/diagnostico)
 
 [Ver os limites](#titulo-limites)
 
-A implantação termina na entrega. Se o que foi entregue continua rodando, a continuidade cuida dele, com limites que cabem no contrato. Nenhum plano é obrigatório: a necessidade e o escopo decidem.
+A implantação termina na entrega. Se o que foi entregue continua rodando, a continuidade cuida dele, com limites escritos no contrato. Nenhum plano é obrigatório: a necessidade e o escopo decidem.
 
 ## Manutenção técnica
 
-Hospedagem, segurança, backup e suporte para o site ou a página continuarem no ar.
+Hospedagem, segurança, backup e suporte para o site ou a página continuar no ar.
 
 ### Cuidado Técnico
 
 R$ 349/mês
 
-Preço de referência. Opcional, sem obrigação de contratar.
+Preço de referência. Opcional.
 
 Para manter no ar o site ou a página entregue.
 
@@ -39,30 +39,6 @@ Para manter no ar o site ou a página entregue.
 - Até 1 hora de suporte técnico por mês: correções e pequenas trocas de texto ou imagem
 - Resposta em até 2 dias úteis, por WhatsApp ou e-mail, em horário comercial
 
-## Conteúdo e campanhas recorrentes
-
-As mensalidades da Presença Digital Local: atualizações, kit mensal de conteúdo ou a rotina assistida.
-
-### Presença Essencial
-
-R$ 390/mês
-
-Suporte e até quatro pequenas atualizações por mês nos canais: horário, contato, foto ou informação.
-
-### Presença Estruturada
-
-R$ 490/mês
-
-Kit mensal com quatro peças de conteúdo e uma campanha, prontas para publicar.
-
-### Presença Assistida
-
-R$ 890/mês
-
-Operação assistida: calendário do mês, oito peças de referência, programação nas redes e uma campanha. O volume final sai na proposta.
-
-Cada mensalidade acompanha o pacote de implantação de mesmo nome. [Ver a Presença Digital Local](/presenca-digital-local).
-
 ## Monitoramento e otimização
 
 Integrações vigiadas, erros registrados e, se quiser, horas reservadas para melhorar o que roda.
@@ -71,13 +47,14 @@ Integrações vigiadas, erros registrados e, se quiser, horas reservadas para me
 
 R$ 590/mês
 
-Preço de referência. Opcional, sem obrigação de contratar.
+Preço de referência. Opcional.
 
-Para site ou fluxo ligado a outros sistemas.
+Para o atendimento com IA ou o site ligado a outros sistemas.
 
 - Tudo do Cuidado Técnico
 - Monitoramento das integrações entregues: estoque, envio de contatos e automações
 - Registro de erros e aviso quando algo para
+- Backup diário do banco de dados dos contatos e das conversas
 - Correção de falhas nas integrações entregues
 - Até 2 horas de suporte técnico por mês, com resposta a falha de integração em até 1 dia útil
 
@@ -85,13 +62,13 @@ Para site ou fluxo ligado a outros sistemas.
 
 R$ 990/mês
 
-Preço de referência. Opcional, sem obrigação de contratar.
+Preço de referência. Opcional.
 
-Para quem quer melhorar o que foi entregue, mês a mês.
+Para quem quer melhorar o que foi entregue mês a mês, como as respostas do agente de IA.
 
 - Tudo das Integrações Monitoradas
 - Uma conversa mensal de 30 minutos para priorizar as melhorias
-- Até 2 horas por mês reservadas para pequenas intervenções, além do suporte
+- Até 2 horas por mês reservadas para pequenas melhorias, além do suporte
 - Registro do que mudou e da próxima prioridade
 
 ## Os limites. Valem para todos os planos e vão no contrato.
@@ -102,7 +79,7 @@ As horas de cada plano valem no mês e não acumulam para o seguinte.
 
 Correção ou novidade
 
-Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo, e é orçada à parte.
+Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo e é orçada à parte.
 
 Atendimento
 
@@ -110,15 +87,15 @@ Por WhatsApp ou e-mail, em horário comercial, no prazo de resposta de cada plan
 
 Custos por fora
 
-Banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo. A V2O5 gerencia. Domínio e e-mail também ficam por fora.
+Banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo. A V2O5 cuida dessas contas. Domínio e e-mail também ficam por fora.
 
 Sua parte
 
-Manter em dia os acessos e os pagamentos dos serviços de terceiros e avisar quando mudar o sistema que a solução usa.
+Manter em dia os acessos e os pagamentos dos serviços de terceiros e avisar a V2O5 antes de trocar o sistema que a solução usa.
 
 Saída
 
-Com aviso prévio, a V2O5 entrega o código, os dados e os acessos nos termos do contrato.
+Se quiser sair, é só avisar antes: a V2O5 entrega o código, os dados e os acessos, nos termos do contrato.
 
 ## O que perguntam sobre a continuidade antes de fechar.
 
@@ -130,7 +107,7 @@ Não. Ela é contratada à parte, quando o que foi entregue continua rodando e p
 
 Quanto custa?
 
-Cuidado Técnico, R$ 349/mês; Integrações Monitoradas, R$ 590/mês; Evolução Contínua, R$ 990/mês. As mensalidades de conteúdo da Presença Digital Local vão de R$ 390/mês a R$ 890/mês.
+Cuidado Técnico, R$ 349/mês; Integrações Monitoradas, R$ 590/mês; Evolução Contínua, R$ 990/mês. A mensalidade opcional da Presença Digital Local, de R$ 390/mês a R$ 490/mês, é contratada com ela.
 
 O que acontece se eu usar mais horas do que o plano tem?
 
@@ -138,17 +115,17 @@ A V2O5 avisa antes de passar do limite. O que não cabe nas horas do mês vira o
 
 O que é correção e o que é novidade?
 
-Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo, e é orçada à parte.
+Correção é fazer voltar a funcionar o que foi entregue e parou. Nova funcionalidade muda ou acrescenta algo e é orçada à parte.
 
 IA, mensagens e servidor estão incluídos?
 
-A hospedagem do site entra no Cuidado Técnico. Banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo.
+Não. A hospedagem do site entra no Cuidado Técnico, mas banco de dados, servidor dedicado, consumo de IA e mensagens vêm pelo valor do provedor, discriminados, com teto mensal combinado e aviso antes de ultrapassá-lo.
 
-## Comece pelo diagnóstico, que é gratuito.
+## Descubra onde seu negócio perde cliente.
 
-Em 45 minutos de conversa com o fundador, a gente entende como a sua empresa vende hoje e identifica o gargalo que vale priorizar. A sessão é gratuita e sem compromisso.
+Em 45 minutos de conversa, o fundador vê com você como o cliente acha o seu negócio e como ele é atendido, e mostra por onde começar. Sem custo e sem compromisso.
 
-[Pedir diagnóstico](/diagnostico)
+[Pedir diagnóstico gratuito](/diagnostico)
 
 [Ver todos os preços](/precos)
 

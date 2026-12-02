@@ -10,15 +10,14 @@ import {
   planoDaFrente,
   precoDeEntrada,
 } from "@/conteudo/ofertas";
-import { SPRINT_DE_PRECOS } from "@/conteudo/sprint";
 import { ler } from "./fonte";
 
 /**
- * O portfólio de 27/10/2026: `ofertas.ts` e `sprint.ts` são a fonte, e
+ * O portfólio de 27/10/2026, com o foco de 25/11/2026 (Atendimento com IA no
+ * lugar do Sprint, sem a Presença Assistida): `ofertas.ts` é a fonte, e
  * `memory/context/oferta.md` repete os números. Aqui os dois lados são
- * comparados e as regras do handoff ficam travadas: quatro soluções na
- * ordem, preço de entrada, "a partir de" só no pacote de topo, continuidade
- * opcional com limites, nenhum escopo ilimitado.
+ * comparados e as regras ficam travadas: três soluções na ordem, preço de
+ * entrada, continuidade opcional com limites, nenhum escopo ilimitado.
  */
 
 const oferta = ler("memory/context/oferta.md");
@@ -37,17 +36,18 @@ describe("formato do preço", () => {
   });
 });
 
-describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026)", () => {
-  it("são Presença, Sites e Sprint, nessa ordem, cada uma com a sua rota", () => {
+describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026; Atendimento com IA no lugar do Sprint em 25/11/2026)", () => {
+  it("são Presença, Sites e Atendimento com IA, nessa ordem; o Atendimento mora na página do agente", () => {
     expect(OFERTAS.map((o) => [o.nome, o.rota])).toEqual([
       ["Presença Digital Local", "/presenca-digital-local"],
       ["Sites & Integrações", "/criacao-de-sites"],
-      ["Sprint de Eficiência", "/sprint-de-eficiencia"],
+      ["Atendimento com IA", "/agente-de-ia-para-whatsapp"],
     ]);
+    expect(JSON.stringify(OFERTAS)).not.toMatch(/Sprint|Assistida|12\.900/);
   });
 
   it("o preço de entrada é o da tabela do handoff", () => {
-    expect(OFERTAS.map(precoDeEntrada)).toEqual([790, 2900, 3900]);
+    expect(OFERTAS.map(precoDeEntrada)).toEqual([790, 1900, 3900]);
     expect(continuidadeAPartirDe()).toBe(349);
   });
 
@@ -57,20 +57,35 @@ describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026)", () => 
       presenca: [
         ["Presença Essencial", 790, false, 390],
         ["Presença Estruturada", 1490, false, 490],
-        ["Presença Assistida", 1990, false, 890],
       ],
       sites: [
-        ["Landing Page", 2900, false, null],
-        ["Site Personalizado", 5900, false, null],
-        ["Site Conectado", 9900, true, null],
+        ["Landing Page", 1900, false, null],
+        ["Site Personalizado", 3900, false, null],
+        ["Site Conectado", 6900, true, null],
       ],
-      sprint: [
-        ["Sprint Essencial", 3900, false, null],
-        ["Sprint Integrado", 6900, false, null],
-        ["Sprint Avançado", 12900, true, null],
+      atendimento: [
+        ["Atendimento Essencial", 3900, true, null],
+        ["Atendimento Integrado", 6900, true, null],
       ],
     });
-    expect(SPRINT_DE_PRECOS.niveis.filter((n) => "principal" in n && n.principal).map((n) => n.nome)).toEqual(["Sprint Integrado"]);
+    expect(OFERTAS.flatMap((o) => o.pacotes.filter((p) => p.principal).map((p) => p.nome))).toEqual(["Atendimento Integrado"]);
+  });
+
+  it("a Presença pede a avaliação no Google, e o Atendimento responde só com o aprovado e tem saída para uma pessoa (25/11/2026)", () => {
+    expect(ofertaDa("presenca").pacotes[0].inclui.join(" ")).toMatch(/avaliação no Google/);
+    const atendimento = ofertaDa("atendimento");
+    expect(atendimento.regras.join(" ")).toMatch(/só com o que a empresa aprovou/);
+    expect(atendimento.regras.join(" ")).toMatch(/chama uma pessoa/);
+    expect(atendimento.fora.join(" ")).toMatch(/valor do provedor/);
+    expect(atendimento.pacotes[1].inclui.join(" ")).toMatch(/só para quem consentiu/);
+  });
+
+  it("o Integrado tem o aviso e mais uma rodada de ajustes, e o backup diário do CRM é da continuidade (01/12/2026)", () => {
+    const integrado = ofertaDa("atendimento").pacotes[1].inclui.join(" ");
+    expect(integrado).toMatch(/Aviso para quem cuida do cliente/);
+    expect(integrado).toMatch(/Mais uma rodada de ajustes, depois da integração/);
+    expect(integrado).not.toMatch(/^Uma rodada de ajustes/m);
+    expect(PLANOS_DE_CONTINUIDADE[1].inclui.join(" ")).toMatch(/Backup diário do banco de dados/);
   });
 
   it("cada pacote diz para quem é e o que inclui, e cada solução diz o que fica de fora", () => {
@@ -96,7 +111,7 @@ describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026)", () => 
   it("revenda compra o Site Conectado: não há pacote automotivo, e a faixa interna fica em oferta.md (17/11/2026)", () => {
     expect(ofertaDa("sites").pacotes.map((p) => p.nome)).not.toContain("Site Automotivo Integrado");
     const conectado = ofertaDa("sites").pacotes.find((p) => p.nome === "Site Conectado")!;
-    expect(precoEmTexto(conectado.preco)).toBe("a partir de R$ 9.900");
+    expect(precoEmTexto(conectado.preco)).toBe("a partir de R$ 6.900");
     expect(conectado.inclui.join(" ")).toMatch(/estoque/);
     expect(vigente).toContain("R$ 11.900 a R$ 16.900");
     expect(JSON.stringify(OFERTAS)).not.toMatch(/11\.900|16\.900|Automotivo/);
@@ -104,13 +119,13 @@ describe("as três soluções (27/10/2026; Branding saiu em 12/11/2026)", () => 
 });
 
 describe("continuidade", () => {
-  it("três planos opcionais, nas três frentes do menu", () => {
+  it("três planos opcionais, nas duas frentes do menu (a de conteúdo saiu em 25/11/2026)", () => {
     expect(PLANOS_DE_CONTINUIDADE.map((p) => [p.nome, p.mensal])).toEqual([
       ["Cuidado Técnico", 349],
       ["Integrações Monitoradas", 590],
       ["Evolução Contínua", 990],
     ]);
-    expect(CONTINUIDADE.frentes.map((f) => f.id)).toEqual(["manutencao-tecnica", "conteudo-e-campanhas", "monitoramento-e-otimizacao"]);
+    expect(CONTINUIDADE.frentes.map((f) => f.id)).toEqual(["manutencao-tecnica", "monitoramento-e-otimizacao"]);
     expect(planoDaFrente("manutencao-tecnica").map((p) => p.nome)).toEqual(["Cuidado Técnico"]);
     expect(planoDaFrente("monitoramento-e-otimizacao").map((p) => p.nome)).toEqual(["Integrações Monitoradas", "Evolução Contínua"]);
     expect(CONTINUIDADE.texto).toMatch(/Nenhum plano é obrigatório/);
@@ -123,7 +138,7 @@ describe("continuidade", () => {
     expect(PLANOS_DE_CONTINUIDADE[0].inclui.join(" ")).toMatch(/2 dias úteis/);
     expect(PLANOS_DE_CONTINUIDADE[1].inclui.join(" ")).toMatch(/1 dia útil/);
     const limites = CONTINUIDADE.limites.map((l) => `${l.titulo}: ${l.texto}`).join(" ");
-    for (const exigido of [/não acumulam/, /Correção é/, /orçada à parte/, /horário comercial/, /valor do provedor/, /teto mensal/, /acessos e os pagamentos/, /aviso prévio/]) {
+    for (const exigido of [/não acumulam/, /Correção é/, /orçada à parte/, /horário comercial/, /valor do provedor/, /teto mensal/, /acessos e os pagamentos/, /avisar antes/]) {
       expect(limites).toMatch(exigido);
     }
     expect(JSON.stringify(PLANOS_DE_CONTINUIDADE)).not.toMatch(/ilimitad/i);

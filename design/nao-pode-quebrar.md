@@ -11,11 +11,11 @@ Já existem testes que travam boa parte disto (`npm test`): `paginas`, `schema`,
 | Rota | Status | Indexa | No sitemap | `page_type` na medição | Texto |
 |---|---|---|---|---|---|
 | `/` | 200 | sim | sim | `home` | `content/home.md` |
-| `/agente-de-ia-para-whatsapp` | 200 | sim | sim | `solucao · service_line=agente` | `content/agente-de-ia-para-whatsapp.md` |
+| `/agente-de-ia-para-whatsapp` | 200 | sim | sim | `solucao · service_line=atendimento` (era `agente` até 25/11/2026) | `content/agente-de-ia-para-whatsapp.md` |
 | `/automacao-com-ia` | 200 | sim | sim | `solucao · service_line=automacao` | `content/automacao-com-ia.md` |
 | `/criacao-de-sites` | 200 | sim | sim | `solucao · service_line=sites` | `content/criacao-de-sites.md` |
 | `/crm-com-whatsapp` | 200 | sim | sim | `solucao · service_line=crm` | `content/crm-com-whatsapp.md` |
-| `/rastreamento-de-conversoes` | 200 | sim | sim | `solucao · service_line=rastreamento` | `content/rastreamento-de-conversoes.md` |
+| `/rastreamento-de-conversoes` | 301 para `/criacao-de-sites` (25/11/2026) | · | não | · | · (o texto saiu de `content/`) |
 | `/gestao-de-trafego` | 307 para `/precos#titulo-trafego` (19/10, Dyones, até ganhar texto) | · | não | · | `content/gestao-de-trafego.md` (texto da versão provisória) |
 | `/segmentos/revendas-de-veiculos` | 200 | sim | sim | `segmento · segment=revendas-de-veiculos` | `content/segmentos/revendas-de-veiculos.md` |
 | `/cases/motors-store` | 200 | sim | sim | `case` | `content/cases/motors-store.md` |
@@ -71,34 +71,25 @@ Links com fragmento são `<a>` nativos (`LinkOuAncora`) e rolam sem suavidade; `
 
 | Âncora | Existe na rota | Linkada de |
 |---|---|---|
-| `/#como-se-liga` | sim | `/` |
-| `/#solucoes` | sim | 15 rotas (topo/rodapé) |
-| `/agente-de-ia-para-whatsapp#titulo-preco` | sim | `/agente-de-ia-para-whatsapp` |
-| `/automacao-com-ia#titulo-preco` | sim | `/automacao-com-ia` |
-| `/criacao-de-sites#titulo-preco` | sim | `/criacao-de-sites` |
-| `/crm-com-whatsapp#titulo-preco` | sim | `/crm-com-whatsapp` |
-| `/precos#perguntas` | sim | `/precos` |
-| `/precos#titulo-modulos` | sim | `/segmentos/revendas-de-veiculos` |
-| `/precos#titulo-trafego` | sim | `/segmentos/revendas-de-veiculos` |
-| `/privacidade#bases-legais` | sim | `/privacidade` |
-| `/privacidade#compartilhamento` | sim | `/privacidade` |
-| `/privacidade#contato` | sim | `/privacidade` |
-| `/privacidade#controlador` | sim | `/privacidade` |
-| `/privacidade#dados` | sim | `/privacidade` |
-| `/privacidade#direitos` | sim | `/privacidade` |
-| `/privacidade#finalidades` | sim | `/privacidade` |
-| `/privacidade#medicao` | sim | `/privacidade` |
-| `/privacidade#retencao` | sim | `/privacidade` |
-| `/privacidade#seguranca` | sim | `/privacidade` |
-| `/rastreamento-de-conversoes#titulo-preco` | sim | `/rastreamento-de-conversoes` |
-| `/segmentos/revendas-de-veiculos#titulo-pacote` | sim | `/segmentos/revendas-de-veiculos` |
-| `/sobre#autor` | sim | `/sobre` |
+| `/#solucoes` | sim | topo, rodapé, 404 e vitrine |
+| `/#case` | sim | topo (grupo Cases) |
+| `/agente-de-ia-para-whatsapp#titulo-pacotes` | sim | cartão Pós-venda e recorrência, nas páginas de solução (26/11/2026) |
+| `/continuidade#manutencao-tecnica` | sim | topo (grupo Continuidade) |
+| `/continuidade#monitoramento-e-otimizacao` | sim | topo (grupo Continuidade) |
+| `/privacidade#medicao` | sim | aviso de medição |
+| `#titulo-pacotes` | sim, nas três soluções | botão "Ver os pacotes" da abertura |
+| `#titulo-na-solucao` | sim, em CRM e automação | botão "Ver como entra no Atendimento com IA" |
+| `/segmentos/revendas-de-veiculos#titulo-pacote` | sim | botão "Ver como funciona" da abertura |
+| `/privacidade#bases-legais`, `#compartilhamento`, `#contato`, `#controlador`, `#dados`, `#direitos`, `#finalidades`, `#medicao`, `#retencao`, `#seguranca` | sim | índice de `/privacidade` |
+| `/sobre#autor` | sim | schema (autor dos cases) |
+
+Saíram com as rotas e seções do posicionamento anterior: `/#como-se-liga`, `#titulo-preco` das páginas de solução, `/precos#titulo-modulos`, `/precos#titulo-trafego` e `/precos#titulo-sprint`.
 
 Fora da tabela: `#conteudo`, alvo do link "Pular para o conteúdo" e `id` do `<main>`, presente nas 16 rotas.
 
 ### Quem aponta para o site de fora
 
-A vitrine de `diagnostico.v2o5.com.br` (`subdominios/diagnostico/`, publicada pelo projeto `v2o5-diagnosticos` na Vercel) linka para `/`, `/diagnostico`, `/precos`, `/sobre`, `/privacidade`, `/cases/motors-store`, `/gestao-de-trafego` (hoje 307 para `/precos#titulo-trafego`) e as cinco páginas de solução prontas, com `utm_source=diagnostico.v2o5.com.br`. Renomear ou tirar qualquer uma dessas rotas quebra links publicados; se precisar, entra um 301 em `next.config.ts`.
+A vitrine de `diagnostico.v2o5.com.br` (`subdominios/diagnostico/`, publicada pelo projeto `v2o5-diagnosticos` na Vercel) linka para `/`, `/diagnostico`, `/precos`, `/sobre`, `/privacidade`, `/cases/motors-store`, `/gestao-de-trafego` (hoje 301 para `/criacao-de-sites`) e as páginas de solução prontas, com `utm_source=diagnostico.v2o5.com.br`. Renomear ou tirar qualquer uma dessas rotas quebra links publicados; se precisar, entra um 301 em `next.config.ts`.
 
 ## 2. Title e description de cada rota
 
@@ -106,22 +97,22 @@ Como o site serve hoje. Saem de `PAGINAS` em `src/conteudo/paginas.ts` (`metadat
 
 | Rota | `<title>` | `meta description` |
 |---|---|---|
-| `/` | V2O5 Vendas e Tecnologia \| Catalisador de vendas com IA | Site, Perfil no Google, anúncios, agente de IA no WhatsApp e CRM montados por uma equipe só, num sistema que mostra de onde veio cada venda. Sem fidelidade. |
-| `/agente-de-ia-para-whatsapp` | Agente de IA para WhatsApp \| V2O5 Vendas e Tecnologia | Agente de IA no WhatsApp que responde na hora com as informações do seu negócio, qualifica, agenda e passa para a equipe. A partir de R$ 3.900 + R$ 790/mês. |
-| `/automacao-com-ia` | Automação de processos com IA e n8n \| V2O5 Vendas e Tecnologia | Fluxos no n8n que ligam os sistemas que a sua empresa já usa, com IA validada contra invenção de dado e registro de cada execução. R$ 1.900 por fluxo. |
-| `/criacao-de-sites` | Criação de site profissional com SEO \| V2O5 Vendas e Tecnologia | Site rápido no celular, achado no Google e nas respostas das IAs, que grava de onde veio cada contato. Hospedagem e manutenção na mensalidade de R$ 690. |
-| `/crm-com-whatsapp` | CRM com WhatsApp integrado \| V2O5 Vendas e Tecnologia | CRM sob medida com WhatsApp dentro do funil: cada contato com origem, etapa e próximo passo. 5 usuários inclusos, sem licença por pessoa, a partir de R$ 4.900. |
-| `/rastreamento-de-conversoes` | Rastreamento de conversões até a venda \| V2O5 Vendas e Tecnologia | GA4, API de Conversões da Meta e conversões offline do Google Ads: cada lead e cada venda ligados ao anúncio que trouxe o cliente. A partir de R$ 2.900. |
-| `/gestao-de-trafego` | Tráfego pago no Google e na Meta \| V2O5 Vendas e Tecnologia | Campanhas no Google Ads e na Meta (Instagram e Facebook), ajustadas pelo que virou venda. |
-| `/segmentos/revendas-de-veiculos` | Sistema de vendas para revendas de veículos \| V2O5 Vendas e Tecnologia | Site de estoque ligado ao sistema da loja (Revenda Mais, Autoconf e outros), agente de IA no WhatsApp, CRM e rastreamento até a venda, a partir de R$ 14.900. |
+| `/` | V2O5 Vendas e Tecnologia \| Digitalização para pequenos negócios | Digitalização para pequenos negócios: presença no Google, sites com integração e atendimento com IA no WhatsApp, com preço de referência. |
+| `/agente-de-ia-para-whatsapp` | Chatbot com IA para WhatsApp: agente que atende \| V2O5 Vendas e Tecnologia | Chatbot com IA no WhatsApp: um agente que responde na hora com as informações do seu negócio e chama a pessoa certa da equipe. Pacotes com preço de referência. |
+| `/automacao-com-ia` | Automação com IA para pequenos negócios \| V2O5 Vendas e Tecnologia | O aviso e o pedido de avaliação que alguém manda à mão passam a sair sozinhos, ligados ao WhatsApp e ao sistema que você já usa. Recurso do Atendimento com IA. |
+| `/criacao-de-sites` | Criação de sites profissionais e integrações \| V2O5 Vendas e Tecnologia | Site próprio para pequeno negócio, achado no Google e com o WhatsApp a um toque. Da landing page ao site ligado ao sistema que você já usa. |
+| `/crm-com-whatsapp` | CRM com WhatsApp integrado \| V2O5 Vendas e Tecnologia | CRM simples com o WhatsApp dentro: cada cliente com a conversa e a origem num lugar só, e o aviso de quem chamar de volta. Recurso do Atendimento com IA. |
+| `/segmentos/revendas-de-veiculos` | Site e atendimento com IA para revendas de veículos \| V2O5 Vendas e Tecnologia | Site ligado ao estoque do sistema da loja (Revenda Mais, Autoconf e outros) e agente de IA no WhatsApp que atende e passa o cliente ao CRM da loja. |
 | `/cases/motors-store` | Case Motors Store \| V2O5 Vendas e Tecnologia | O que a V2O5 montou para a Motors Store, revenda de seminovos em Curitiba, e os números do sistema rodando, lidos no banco de dados da loja. |
-| `/precos` | Preços e planos \| V2O5 Vendas e Tecnologia | Três planos com preço fechado: Presença a partir de R$ 8.900 + R$ 990/mês, Atendimento com agente de IA e CRM, e o Completo. Sem fidelidade. |
-| `/sobre` | Sobre a V2O5: quem faz e como trabalha \| V2O5 Vendas e Tecnologia | Quem é a V2O5 Vendas e Tecnologia, de onde vem o nome, o fundador que conduz o diagnóstico, a relação com a Motors Store e as regras de todo projeto. |
-| `/diagnostico` | Diagnóstico gratuito \| V2O5 Vendas e Tecnologia | 45 minutos de conversa com o fundador e, em até 24 horas, um mapa do que fazer primeiro na sua empresa, com custo e prazo. Sem compromisso. |
+| `/cases/16-vara-civel` | Case 16ª Vara Cível \| V2O5 Vendas e Tecnologia | A triagem automatizada do WhatsApp da serventia da 16ª Vara Cível de Curitiba: cada pedido separado por assunto e setor, com os dados preenchidos. |
+| `/presenca-digital-local` | Presença digital para negócios locais \| V2O5 Vendas e Tecnologia | Perfil da Empresa no Google, redes sociais e WhatsApp Business organizados, com pedido de avaliação, modelos de conteúdo e rotina mensal opcional. |
+| `/continuidade` | Continuidade: manutenção e monitoramento \| V2O5 Vendas e Tecnologia | Planos opcionais para manter e evoluir o que foi entregue: Cuidado Técnico, Integrações Monitoradas e Evolução Contínua, com horas e prazos escritos. |
+| `/precos` | Preços: três soluções e a continuidade \| V2O5 Vendas e Tecnologia | Preços de referência de Presença Digital Local, Sites & Integrações, Atendimento com IA e dos planos de continuidade. Diagnóstico gratuito. |
+| `/sobre` | Sobre a V2O5: quem faz e como trabalha \| V2O5 Vendas e Tecnologia | Dyones Oliveira, fundador da V2O5, ajuda pequenos negócios a serem achados no Google e a atenderem bem no WhatsApp. Como ele trabalha e os dois cases. |
+| `/diagnostico` | Diagnóstico gratuito \| V2O5 Vendas e Tecnologia | Diagnóstico gratuito de 45 minutos com o fundador para ver onde o seu negócio perde cliente: no Google, no site ou no WhatsApp. |
 | `/diagnostico/recebido` | Pedido recebido \| V2O5 Vendas e Tecnologia | Recebemos o seu pedido de diagnóstico. O que acontece agora e como a V2O5 entra em contato. |
-| `/guias` | Guias \| V2O5 Vendas e Tecnologia | Guias com dados de operação real para quem vende pelo WhatsApp e pela internet. |
+| `/guias` | Guias \| V2O5 Vendas e Tecnologia | Guias práticos para quem vende pelo WhatsApp: como aparecer no Google e atender bem quem chega. |
 | `/privacidade` | Política de privacidade \| V2O5 Vendas e Tecnologia | Quais dados a V2O5 Vendas e Tecnologia coleta neste site, para quê, com quem compartilha, por quanto tempo guarda e como pedir acesso, correção ou exclusão. |
-| 404 | Página não encontrada \| V2O5 Vendas e Tecnologia | Site, Perfil no Google, anúncios, agente de IA no WhatsApp e CRM montados por uma equipe só, num sistema que mostra de onde veio cada venda. Sem fidelidade. |
 
 Não há Open Graph nem Twitter Card em nenhuma rota hoje (nenhuma `og:*` ou `twitter:*` no HTML). Acrescentar não quebra nada; só registro para ninguém procurar o que não existe.
 
@@ -170,7 +161,7 @@ Os CTAs e os links de WhatsApp e e-mail não têm JavaScript próprio: levam `da
 
 | Evento GA4 | Parâmetros | Evento na Meta | Quando |
 |---|---|---|---|
-| `page_view` | `page_type`, e `service_line` ou `segment` quando houver (tabela da seção 1) | `PageView` | a cada rota, inclusive na navegação do App Router; o `gtag` é configurado com `send_page_view: false` |
+| `page_view` | `page_type`, e `service_line` ou `segment` quando houver (tabela da seção 1); desde 17/11/2026 também `page_title` e `page_location` | `PageView` | a cada troca de rota do App Router; o da carga completa a tag do GA4 manda sozinha (ela ignora o `send_page_view: false`), sem `page_type`, e o `PageView` da Meta sai em toda rota |
 | `cta_click` | `cta_location` (= `data-local`), `cta_label` (texto) | nenhum | clique em `[data-evento="cta_click"]` |
 | `click_whatsapp` | `whatsapp_location` (= `data-local`), `pos_lead: "nao"` | `Contact` (padrão), `content_name` = local | clique em link de WhatsApp sem lead nesta sessão |
 | `click_whatsapp_pos_lead` | `whatsapp_location`, `pos_lead: "sim"` | nenhum | o mesmo clique depois de um lead na sessão (não conta como conversão) |
@@ -404,10 +395,13 @@ Decisão do Dyones (`memory/decisoes.md`, 27/10; arquitetura em `docs/2026-10-27
 Decisão do Dyones (`memory/decisoes.md`, 17/11): não há produto para revenda, e o case da 16ª Vara Cível foi autorizado.
 
 - Rota nova: `/cases/16-vara-civel`, 200, indexável, no sitemap (`PAGINAS`), `page_type` `case` (o prefixo `/cases/` já mapeava), JSON-LD com `Article` assinado pelo fundador e `about` `GovernmentOrganization` sem URL (`grafoDoCase16`). Texto em `content/cases/16-vara-civel.md`; a rota entrou no extrator. `tests/case-16-vara-civel.test.ts` trava sem número, sem IA, sem dado pessoal e sem travessão.
-- Topo e menu do celular: "Case" vira o grupo "Cases" (Motors Store e 16ª Vara Cível), com `href` `/#case` e sem o link final "Ver todos" (`SubmenuDoTopo` só mostra o link final quando o grupo tem `todos`).
+- Topo e menu do celular: "Case" vira o grupo "Cases" (Motors Store e 16ª Vara Cível), com `href` `/#case` e sem o link final "Ver todos" (`SubmenuDoTopo` só mostra o link final quando o grupo tem `todos`). O grupo Soluções perde "Revendas de veículos" (noite de 17/11, apontado pelo Dyones): lista só as três soluções e "Ver as três soluções". A página `/segmentos/revendas-de-veiculos` segue no ar, ligada pelo rodapé (grupo Empresa); `tests/automotivo.test.ts` trava.
 - Rodapé: "Case 16ª Vara Cível" depois de "Case Motors Store". Home: a seção `#case` ganha, abaixo do botão do case Motors, a linha com o link para o case da 16ª; a seção Automotivo saiu da home (`Automotivo.tsx` apagado), e nenhuma âncora apontava para ela.
 - `/precos`, `/criacao-de-sites`, `llms.txt` e `OfferCatalog`: sem o Site Automotivo Integrado (R$ 11.900 entrou nos valores aposentados de `tests/precos-publicos.test.ts`). `/segmentos/revendas-de-veiculos` mantém rota, H1, âncoras e `page_type`; título, planos e o `Service` do schema falam do Site Conectado. O `llms.txt` troca "Segmento" por "Exemplo por segmento" e ganha "## Case 16ª Vara Cível".
 - Formulário, `/api/leads`, WhatsApp e eventos: sem mudança.
+- Noite de 17/11, case da 16ª, "Na prática": a conversa vira a janela fixa `components/case/Conversa*` (HTML do servidor com a conversa inteira; a versão animada carrega por `useCarregarPerto`, toca com a seção à vista e respeita `prefers-reduced-motion`). O texto visível da janela é `aria-hidden`, e a conversa inteira fica numa lista `sr-only`.
+- Noite de 17/11, case da 16ª: seção nova `titulo-numeros` (etapa azul, o mosaico do case da Motors) com três números e a fonte ao lado; o `llms.txt` ganha os mesmos números. Rota, H1 e âncoras anteriores sem mudança.
+- Fim da tarde de 17/11, case da 16ª: seções novas `titulo-desenho` e `titulo-conversa` (etapa verde, a conversa de exemplo rotulada) e a marca do TJPR na ficha do cliente (`src/assets/tjpr/marca-tjpr.png`, `next/image` de 224 px, abaixo do H1, que segue como LCP no desktop e no celular). Rota, H1, `titulo-case`, `titulo-antes`, `titulo-construido` e schema sem mudança.
 - Tarde de 17/11, case Motors: números relidos em 17/11 (home, `#case`, case, soluções, `llms.txt` e a raiz de diagnostico.v2o5.com.br); seção nova `titulo-atendimento` no case (etapa verde, entre o rastreio e a ficha técnica) com os passos do Ney, a ficha do lead no CRM e três números; `/agente-de-ia-para-whatsapp` ganha o bloco "O Ney, na Motors Store." com fonte própria (`naMotors.fonte`). Âncoras, H1 e rotas sem mudança.
 
 ## Atualização de 12/11/2026 (sem Branding e sem tráfego pago)
@@ -429,3 +423,20 @@ Decisão do Dyones (`memory/decisoes.md`, 12/11): saem a gestão de tráfego pag
 - Âncoras, formulário, `/api/leads`, WhatsApp e eventos: sem mudança. `/#solucoes` continua (agora também destino de `/branding-e-identidade`).
 - `content/` reextraído do build local da branch nas rotas que mudaram; o de `/agente-de-ia-para-whatsapp` traz também o título com "Chatbot com IA", que estava no ar desde 31/10 e ainda não tinha sido reextraído.
 - `/agente-de-ia-para-whatsapp`: o H1 volta a "Agente de IA para WhatsApp que responde, qualifica e agenda." (`<title>` e descrição seguem com "Chatbot com IA", para a busca); `atualizadaEm` 2026-11-12 no sitemap.
+
+## Atualização de 25/11/2026 (foco em pequenos negócios)
+
+Decisão do Dyones (`memory/decisoes.md` e `docs/2026-11-25-foco-pequenos-negocios.md`, 25/11): a V2O5 digitaliza pequenos negócios; o Atendimento com IA substitui o Sprint de Eficiência; saem a Presença Assistida, a frente de conteúdo da continuidade e o anúncio na fala da Motors.
+
+- Rotas: `/sprint-de-eficiencia` → 301 `/agente-de-ia-para-whatsapp`; `/rastreamento-de-conversoes` → 301 `/criacao-de-sites`; `/gestao-de-trafego` passa a ir direto para `/criacao-de-sites` (sem cadeia). As duas rotas saíram do sitemap, de `PAGINAS`, do extrator e de `content/` (`REDIRECIONAMENTOS_DO_PORTFOLIO`, `tests/redirecionamentos.test.ts`).
+- `/agente-de-ia-para-whatsapp` vira a página da solução Atendimento com IA: `oferta: "atendimento"`, `#titulo-pacotes` com Atendimento Essencial (a partir de R$ 3.900) e Atendimento Integrado (a partir de R$ 6.900), `Service` com `hasOfferCatalog`, `service_line=atendimento`. `<title>` e H1 seguem ("Chatbot com IA..." e "Agente de IA para WhatsApp..."). A mensagem do botão fixo passa a "Olá! Vi a página de Atendimento com IA no site da V2O5 e quero conversar sobre a minha empresa.". A demonstração (`Orquestrador`) troca a revenda com anúncio por um pet shop de exemplo; as abas são "Agente de IA", "Automação" e "Contato de volta".
+- `/crm-com-whatsapp` e `/automacao-com-ia`: a ficha "No Sprint" vira "Na solução" e a âncora `#titulo-no-sprint` vira `#titulo-na-solucao` (o botão da abertura aponta para ela); o botão da ficha leva a `/agente-de-ia-para-whatsapp#titulo-pacotes`. `/automacao-com-ia` perde o diagrama "Como se liga".
+- Home: H1 "Coloque seu negócio no mapa e cuide de cada cliente que chega."; `<title>` padrão "V2O5 Vendas e Tecnologia | Digitalização para pequenos negócios"; assinatura "V2O5 | Digitalização para pequenos negócios." (rodapé, `/sobre`, schema, `llms.txt`, vitrine). Saem a seção do método do Sprint e o diagrama `#como-se-liga` (e com eles `#metodo`); as dores, os indicadores e a seção `#case` (os dois cases em cartões iguais) foram reescritos; o FAQ troca "O que um Sprint entrega?" por "O que o Atendimento com IA entrega?".
+- Menu e rodapé: Soluções lista Presença, Sites e Atendimento com IA; Continuidade perde "Conteúdo e campanhas recorrentes" (a âncora `/continuidade#conteudo-e-campanhas` sai); o grupo Recursos do rodapé fica com CRM e Automação.
+- `/precos`: a âncora `#titulo-sprint` vira `#titulo-atendimento` (cada solução tem `#titulo-<id>`). `/continuidade`: duas frentes.
+- `/cases/motors-store`: sai a seção "Como a venda fica rastreável" (`#titulo-rastreio`) e o terminal de eventos; os números ficam 237, 113 de 131, 26 e 148 (saem 129 de 131 e 96 de 131, que eram de anúncio); a ficha do lead e a pilha de ferramentas perdem Meta e Google Ads.
+- `/segmentos/revendas-de-veiculos`: H1 "Site de estoque e atendimento com IA para revendas de veículos."; três peças (site, agente, integração com o sistema da loja); os caminhos são o Site Conectado e o Atendimento Integrado.
+- Medição: `LINHA_DA_ROTA` perde `sprint` e `rastreamento`, e o agente passa a `atendimento`. As regras de "Modificar evento" do GA4 ficam em 15 (`docs/handoff-ga4.md`).
+- Formulário, `/api/leads`, eventos e o trecho "site da V2O5" das mensagens: sem mudança.
+- `/sobre` (aprovado pelo Dyones no mesmo dia): H1 "Tecnologia que o pequeno negócio consegue usar."; propósito "O cliente bem atendido é o resultado."; o método passa a quatro passos (Diagnóstico, Proposta, Implantação, Acompanhamento); a visão tem rascunho novo (pendência 32); as tecnologias ficam em sete categorias (saem Branding e Dados); a seção da Motors vira "A relação com os dois cases" e cita a 16ª Vara Cível como cliente; `<title>` "Sobre a V2O5: quem faz e como trabalha". Âncoras (`#autor`, `#titulo-proposito`, `#titulo-metodo`, `#titulo-visao`, `#titulo-motors`) sem mudança.
+
