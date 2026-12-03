@@ -1,31 +1,15 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import LinkOuAncora from "@/components/LinkOuAncora";
+import CorpoDaSecao from "@/components/guias/CorpoDaSecao";
 import Fechamento from "@/components/home/Fechamento";
 import Entradas from "@/components/layout/Entradas";
 import Rodape from "@/components/layout/Rodape";
 import Topo from "@/components/layout/Topo";
 import { Parada, Trecho } from "@/components/rota/Rota";
-import { pedacosDo, type Guia } from "@/conteudo/guias";
+import type { Guia } from "@/conteudo/guias";
 import { dataBR } from "@/conteudo/precos";
 import { grafoDoGuia } from "@/lib/schema";
-
-/** Um parágrafo do guia, com os links internos `[texto](/rota)` virando links. */
-function Paragrafo({ texto }: { texto: string }) {
-  return (
-    <>
-      {pedacosDo(texto).map((p, i) =>
-        "href" in p ? (
-          <LinkOuAncora key={i} href={p.href} className="link-sublinhado text-texto">
-            {p.texto}
-          </LinkOuAncora>
-        ) : (
-          <span key={i}>{p.texto}</span>
-        ),
-      )}
-    </>
-  );
-}
 
 /**
  * O molde dos guias (01/12/2026): o H1 com a resposta direta logo abaixo e,
@@ -89,33 +73,7 @@ export default function PaginaDeGuia({ guia }: { guia: Guia }) {
                 <h2 id={s.id} className="titulo-secao">
                   {s.titulo}
                 </h2>
-                <div className="mt-6 grid gap-5">
-                  {s.paragrafos.map((p) => (
-                    <p key={p} className="texto-guia">
-                      <Paragrafo texto={p} />
-                    </p>
-                  ))}
-                  {s.lista ? (
-                    s.lista.numerada ? (
-                      <ol className="texto-guia grid list-decimal gap-3 pl-6">
-                        {s.lista.itens.map((item) => (
-                          <li key={item}>
-                            <Paragrafo texto={item} />
-                          </li>
-                        ))}
-                      </ol>
-                    ) : (
-                      <ul className="texto-guia grid list-disc gap-3 pl-6">
-                        {s.lista.itens.map((item) => (
-                          <li key={item}>
-                            <Paragrafo texto={item} />
-                          </li>
-                        ))}
-                      </ul>
-                    )
-                  ) : null}
-                  {s.fonte ? <p className="text-sm text-texto-secundario">Fonte: {s.fonte}</p> : null}
-                </div>
+                <CorpoDaSecao secao={s} />
               </div>
             </div>
           </Trecho>
