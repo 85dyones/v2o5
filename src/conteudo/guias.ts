@@ -112,15 +112,18 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
       id: "regra-do-whatsapp",
       titulo: "O que a regra do WhatsApp permite desde janeiro de 2026",
       paragrafos: [
-        "Em outubro de 2025, a Meta mudou os termos da API do WhatsApp Business. Desde 15/01/2026, a API não aceita assistentes de IA de uso geral, aqueles em que a IA é o próprio produto oferecido pelo WhatsApp.",
-        "Segundo o TechCrunch, a mudança não afeta empresas que usam IA para atender os próprios clientes no WhatsApp. É o caso do agente que responde sobre os produtos, os horários e os pedidos de um negócio.",
+        "Em outubro de 2025, a Meta mudou os termos da API do WhatsApp Business. Desde 15/01/2026, empresas de IA não podem usar a API quando a IA é a função principal do que oferecem, como um assistente de uso geral, com exceção dos números do Brasil e da Europa.",
+        "No agente que atende os clientes de um negócio, a IA serve ao atendimento sobre produtos, horários e pedidos. Pelos termos, a proibição vale só quando a IA é a função principal oferecida.",
       ],
-      fonte: "TechCrunch, 18/10/2025, consultado em 01/12/2026.",
+      fonte: "Termos da Solução Empresarial do WhatsApp, da Meta, modificados em 06/03/2026 e consultados em 02/12/2026.",
     },
     {
       id: "antes-de-contratar",
       titulo: "O que perguntar antes de contratar",
-      paragrafos: ["Cinco perguntas mostram se o atendimento vai ajudar o cliente ou travar a conversa:"],
+      paragrafos: [
+        "A conexão pode ser pela API oficial do WhatsApp, oferecida pela Meta, ou por ferramentas como a Evolution API, que a V2O5 usa nos dois cases. Vale saber qual é a sua, porque cada uma tem regras e custos diferentes.",
+        "Cinco perguntas mostram se o atendimento vai ajudar o cliente ou travar a conversa:",
+      ],
       lista: {
         numerada: true,
         itens: [
@@ -155,7 +158,7 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
     {
       pergunta: "Posso usar IA no WhatsApp da minha empresa depois da mudança de 2026?",
       resposta:
-        "Segundo o TechCrunch, a regra que vale desde 15/01/2026 barra os assistentes de IA de uso geral e não afeta empresas que usam IA para atender os próprios clientes.",
+        "Pelos termos da Meta, desde 15/01/2026 a API barra empresas de IA quando a IA é a função principal do que oferecem, com exceção dos números do Brasil e da Europa. Pela leitura dos termos, o agente que atende os clientes de um negócio fica fora da proibição, porque ali a IA serve ao atendimento.",
     },
     {
       pergunta: "Quanto custa um agente de IA para WhatsApp?",
@@ -164,15 +167,15 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
   ],
   fontes: [
     {
-      titulo: "TechCrunch, 18/10/2025: o WhatsApp muda os termos e barra chatbots de uso geral (em inglês)",
-      url: "https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform",
+      titulo: "Meta: Termos da Solução Empresarial do WhatsApp (em inglês)",
+      url: "https://www.whatsapp.com/legal/business-solution-terms",
     },
     { titulo: "Case Motors Store: o agente Ney e os números lidos no banco da loja", url: "/cases/motors-store" },
     { titulo: "Case 16ª Vara Cível: a triagem de menu e as contagens do sistema de atendimento", url: "/cases/16-vara-civel" },
   ],
   saida: { href: ATENDIMENTO.rota, texto: "Ver o Atendimento com IA" },
   publicadoEm: null,
-  atualizadoEm: "2026-12-01",
+  atualizadoEm: "2026-12-03",
   rascunho: true,
 };
 
