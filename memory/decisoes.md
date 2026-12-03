@@ -2,6 +2,10 @@
 
 Log datado. Decisão nova entra no topo do dia; decisão revogada fica riscada com a data da troca.
 
+## 03/12/2026 (guias. Dyones: "aprovado o texto", sobre a troca da regra do WhatsApp; depois "siga com os guias e blog")
+- **Regra do WhatsApp no guia de chatbot:** a seção e a pergunta frequente passam a seguir os termos da Meta (modificados em 06/03/2026), com a exceção dos números do Brasil e da Europa; a fonte do TechCrunch saiu. A seção sobre o que perguntar antes de contratar ganhou a frase sobre API oficial e Evolution API.
+- **Segundo rascunho: "Quanto custa criar um site em Curitiba"** (busca "quanto custa criar um site"), com os pacotes de Sites & Integrações, o Cuidado Técnico e o site de estoque da Motors como exemplo. Saída: Sites & Integrações. Rascunho, com o mesmo 404 em produção, até a revisão do Dyones.
+
 ## 01/12/2026, noite (rota dos guias e o primeiro rascunho. Dyones: "Pode montar o PR", em resposta a "Posso montar a rota dos guias e o rascunho do guia de chatbot num PR em rascunho, sem publicar nada?")
 - **Guias em `/guias/<slug>`:** o conteúdo mora em `src/conteudo/guias.ts` (dado em TypeScript, sem MDX), cada guia vira rota do mapa de páginas e ganha um `page.tsx` próprio com o molde `PaginaDeGuia`. Schema: artigo assinado pelo fundador, perguntas iguais às da página e trilha Início › Guias › guia. `tests/guias.test.ts` trava o brief (título até 60, descrição de 150 a 160, resposta em duas frases, três a seis seções, três a cinco perguntas), os números contra `case.ts` e os preços contra a tabela pública.
 - **Rascunho não vai ao ar:** `rascunho: true` deixa o guia com `noindex`, fora do sitemap e com 404 em produção (`VERCEL_ENV`); ele só aparece nas prévias da Vercel. Publicar é trocar para `rascunho: false` com `publicadoEm`, e só com o "sim" do Dyones. O hub `/guias` continua em construção até o primeiro guia publicado.

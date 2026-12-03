@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { CASE_16VC, CASE_MOTORS } from "@/conteudo/case";
 import { GUIAS, pedacosDo, textoDo, type Guia } from "@/conteudo/guias";
-import { VALORES_PUBLICOS } from "@/conteudo/ofertas";
+import { ofertaDa, PLANOS_DE_CONTINUIDADE, VALORES_PUBLICOS } from "@/conteudo/ofertas";
 import { metadataDa, PAGINAS, paginaDa } from "@/conteudo/paginas";
-import { BRL } from "@/conteudo/precos";
+import { BRL, mensalEmTexto, precoEmTexto } from "@/conteudo/precos";
 import { grafoDoGuia, ID_DO_FUNDADOR } from "@/lib/schema";
 import { ler, RAIZ, semComentarios } from "./fonte";
 
@@ -153,6 +153,35 @@ describe("guia de chatbot para WhatsApp", () => {
     expect(texto).toContain("950 conversas, 345 pedidos com os dados completos e 118 encaminhados direto a um de oito setores");
     expect(CASE_16VC.numeros.fonte).toMatch(/^Sistema de atendimento da serventia, lido em 14\/10\/2026\./);
     expect(texto).toContain("Sistema de atendimento da serventia, lido em 14/10/2026.");
+  });
+
+  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
+    expect(g.rascunho).toBe(true);
+    expect(paginaDa(g.rota).pronta).toBe(false);
+    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
+    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
+  });
+});
+
+describe("guia de quanto custa criar um site", () => {
+  const g = GUIAS.find((x) => x.slug === "quanto-custa-criar-um-site")!;
+  const texto = textoDoGuia(g);
+
+  it("os pacotes e o Cuidado Técnico têm os preços da tabela de ofertas", () => {
+    for (const p of ofertaDa("sites").pacotes) expect(texto).toContain(`${p.nome}, ${precoEmTexto(p.preco)}`);
+    const cuidado = PLANOS_DE_CONTINUIDADE.find((p) => p.nome === "Cuidado Técnico")!;
+    expect(texto).toContain(mensalEmTexto(cuidado.mensal));
+    expect(g.saida.href).toBe(ofertaDa("sites").rota);
+  });
+
+  it("os números do site da Motors são os do case", () => {
+    const itens = CASE_MOTORS.numeros.itens;
+    expect(itens.find((i) => i.valor === 148)?.texto).toContain("sincronizado com o Revenda Mais");
+    expect(itens.find((i) => i.valor === 26)?.texto).toContain("guias publicados");
+    expect(texto).toContain("148 veículos sincronizados");
+    expect(texto).toContain("26 guias publicados");
+    expect(CASE_MOTORS.numeros.fonte).toMatch(/^Banco de dados da Motors Store, lido em 17\/11\/2026\./);
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
   });
 
   it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {

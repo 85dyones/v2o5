@@ -1,5 +1,5 @@
-import { ofertaDa } from "@/conteudo/ofertas";
-import { precoEmTexto } from "@/conteudo/precos";
+import { ofertaDa, PLANOS_DE_CONTINUIDADE } from "@/conteudo/ofertas";
+import { mensalEmTexto, precoEmTexto } from "@/conteudo/precos";
 
 /**
  * Os guias da V2O5 (01/12/2026), no molde do brief de
@@ -179,7 +179,131 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
   rascunho: true,
 };
 
-export const GUIAS: Guia[] = [CHATBOT_PARA_WHATSAPP];
+const SITES = ofertaDa("sites");
+const [LANDING, PERSONALIZADO, CONECTADO] = SITES.pacotes;
+const CUIDADO_TECNICO = PLANOS_DE_CONTINUIDADE.find((p) => p.nome === "Cuidado Técnico")!;
+const PRECOS_DE_SITES = `a ${LANDING.nome} custa ${precoEmTexto(LANDING.preco)}, o ${PERSONALIZADO.nome}, ${precoEmTexto(PERSONALIZADO.preco)}, e o ${CONECTADO.nome}, ${precoEmTexto(CONECTADO.preco)}`;
+/** "Landing Page, R$ 1.900: para um serviço ou uma oferta que..." */
+const linhaDoPacote = (p: (typeof SITES.pacotes)[number]) =>
+  `${p.nome}, ${precoEmTexto(p.preco)}: ${p.para.charAt(0).toLowerCase()}${p.para.slice(1)}`;
+
+const QUANTO_CUSTA_UM_SITE: Guia = {
+  slug: "quanto-custa-criar-um-site",
+  rota: "/guias/quanto-custa-criar-um-site",
+  titulo: "Quanto custa criar um site em Curitiba: o que entra no preço",
+  descricao:
+    "Quanto custa criar um site para pequeno negócio em Curitiba: o que pesa no preço, os custos que ficam por fora, os preços da V2O5 e o que perguntar antes.",
+  h1: "Quanto custa criar um site em Curitiba",
+  palavraChave: "quanto custa criar um site",
+  resposta: `O preço de um site depende de quantas páginas ele tem, de quem escreve os textos e de ele precisar ou não se ligar a outro sistema. Na V2O5, ${PRECOS_DE_SITES}, com domínio, e-mail e manutenção cobrados à parte.`,
+  secoes: [
+    {
+      id: "o-que-pesa-no-preco",
+      titulo: "O que pesa no preço de um site",
+      paragrafos: [
+        "Dois sites com a mesma aparência podem custar valores bem diferentes, porque o preço sai do trabalho que fica por trás da tela. Quatro coisas pesam mais:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Quantidade de páginas: uma página só, para uma oferta, custa menos que um site com uma página para cada serviço.",
+          "Quem escreve os textos: o texto que o cliente manda pronto sai mais barato, e o texto escrito para a busca é o que faz o site aparecer no Google.",
+          "Integração: ligar o site a uma agenda, a um CRM ou a um estoque exige conferir a documentação e o acesso do sistema, e isso tem custo próprio.",
+          "Revisões e prazo: cada rodada de ajustes a mais e cada entrega com pressa entram na conta.",
+        ],
+      },
+    },
+    {
+      id: "precos-da-v2o5",
+      titulo: "Quanto custa na V2O5",
+      paragrafos: [
+        "A V2O5 publica os preços de referência de [Sites & Integrações](/criacao-de-sites). O valor fechado sai em proposta, depois do diagnóstico, para um escopo conhecido.",
+        "Na [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba, o site da V2O5 se liga ao sistema da loja: o estoque entra sozinho do Revenda Mais, com 148 veículos sincronizados, e o site tem 26 guias publicados.",
+      ],
+      lista: { numerada: false, itens: SITES.pacotes.map(linhaDoPacote) },
+      fonte: "Banco de dados da Motors Store, lido em 17/11/2026.",
+    },
+    {
+      id: "custos-por-fora",
+      titulo: "Os custos que ficam por fora do preço",
+      paragrafos: [
+        "O preço da criação cobre o projeto. Alguns custos são de terceiros ou se repetem todo mês, e vale saber deles antes de fechar:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Domínio: o endereço do site, registrado no nome da empresa e renovado todo ano.",
+          "E-mail com o nome da empresa, pago ao provedor escolhido.",
+          `Hospedagem, segurança e backup: na V2O5, entram no [Cuidado Técnico](/continuidade), por ${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com até 1 hora de suporte por mês.`,
+          "APIs pagas e licenças dos sistemas a que o site se liga, quando houver.",
+        ],
+      },
+    },
+    {
+      id: "construtor-ou-sob-medida",
+      titulo: "Construtor de sites, template ou site feito para o negócio",
+      paragrafos: [
+        "Os construtores de site com mensalidade deixam montar uma página sozinho numa tarde. Em troca, o site fica preso à plataforma, e mudar de lugar depois costuma significar refazer tudo.",
+        "O template comprado pronto sai barato, mas costuma carregar devagar no celular e juntar todos os serviços numa página só. O Google só acha o que existe como página, e quem não acha o botão do WhatsApp desiste antes de chamar.",
+        "O site feito para o negócio custa mais na entrada e entrega uma página por serviço, rápida no celular, com o domínio e o código no nome da empresa.",
+      ],
+    },
+    {
+      id: "antes-de-fechar",
+      titulo: "O que perguntar antes de fechar",
+      paragrafos: ["Cinco perguntas mostram se o orçamento cobre o que o seu negócio precisa:"],
+      lista: {
+        numerada: true,
+        itens: [
+          "O domínio e o código ficam no nome da minha empresa?",
+          "Quantas páginas entram, e quem escreve os textos?",
+          "O site é testado no celular e enviado ao Google Search Console antes de ir ao ar?",
+          "Quanto custa por mês para manter o site no ar, e o que essa mensalidade cobre?",
+          "Se eu quiser trocar de fornecedor, recebo o código, os dados e os acessos?",
+        ],
+      },
+    },
+    {
+      id: "sozinho-ou-com-ajuda",
+      titulo: "O que dá para fazer sozinho e quando chamar alguém",
+      paragrafos: [
+        "Sozinho, dá para começar pelo Perfil da Empresa no Google, que é gratuito e já põe o negócio no Maps com telefone, horário e endereço. Para quem ainda vende pelo boca a boca, ele pode vir antes do site, e a [Presença Digital Local](/presenca-digital-local) cuida dele junto com as redes e o WhatsApp.",
+        "Vale chamar alguém quando o cliente procura o seu serviço no Google e acha o concorrente, quando o negócio tem vários serviços que pedem página própria ou quando o site precisa se ligar à agenda, ao CRM ou ao estoque. O diagnóstico da V2O5 é gratuito, leva 45 minutos e serve para escolher o pacote que cabe.",
+      ],
+    },
+  ],
+  perguntas: [
+    {
+      pergunta: "Quanto custa um site simples para pequena empresa?",
+      resposta: `Na V2O5, a ${LANDING.nome}, com uma página comercial e o WhatsApp funcionando, custa ${precoEmTexto(LANDING.preco)}. O ${PERSONALIZADO.nome}, com até seis páginas, custa ${precoEmTexto(PERSONALIZADO.preco)}.`,
+    },
+    {
+      pergunta: "Quanto custa manter um site por mês?",
+      resposta: `Na V2O5, o ${CUIDADO_TECNICO.nome} custa ${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com hospedagem, SSL, backup e até 1 hora de suporte por mês. Domínio e e-mail são pagos à parte, ao provedor.`,
+    },
+    {
+      pergunta: "Site barato vale a pena?",
+      resposta:
+        "Vale quando entrega o básico: rápido no celular, com o WhatsApp à mão e o domínio no nome da empresa. Sai caro depois quando o site fica preso a uma plataforma ou some junto com quem fez.",
+    },
+    {
+      pergunta: "O site fica no meu nome?",
+      resposta:
+        "Na V2O5, o domínio e o código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato.",
+    },
+  ],
+  fontes: [
+    { titulo: "Sites & Integrações: os pacotes e o que fica de fora", url: "/criacao-de-sites" },
+    { titulo: "Continuidade: o Cuidado Técnico e os outros planos mensais", url: "/continuidade" },
+    { titulo: "Case Motors Store: o site de estoque e os números lidos no banco da loja", url: "/cases/motors-store" },
+  ],
+  saida: { href: SITES.rota, texto: "Ver Sites & Integrações" },
+  publicadoEm: null,
+  atualizadoEm: "2026-12-03",
+  rascunho: true,
+};
+
+export const GUIAS: Guia[] = [CHATBOT_PARA_WHATSAPP, QUANTO_CUSTA_UM_SITE];
 
 export function guiaDa(slug: string): Guia {
   const guia = GUIAS.find((g) => g.slug === slug);
