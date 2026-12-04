@@ -307,7 +307,7 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
   rota: "/guias/quanto-custa-criar-um-site",
   titulo: "Quanto custa criar um site em Curitiba: o que entra no preço",
   descricao:
-    "Quanto custa criar um site para pequeno negócio em Curitiba: as faixas do mercado, os custos de todo ano, como é a entrega e o que perguntar antes de fechar.",
+    "Quanto custa criar um site para pequeno negócio em Curitiba: as faixas do mercado, os custos de todo ano, quanto tempo leva e o que perguntar antes de fechar.",
   h1: "Quanto custa criar um site em Curitiba",
   palavraChave: "quanto custa criar um site",
   resposta: `No mercado brasileiro, um site simples feito por profissional sai de R$ 400 a R$ 2.000 e um site completo, de R$ 2.500 a R$ 10.000, e a diferença está nas páginas, nos textos e na ligação com outros sistemas. Na V2O5, ${PRECOS_DE_SITES}, com domínio, e-mail e manutenção pagos à parte.`,
@@ -376,21 +376,23 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
       id: "como-e-a-entrega",
       titulo: "Do orçamento ao site no ar: como é a entrega",
       paragrafos: [
-        "Um site institucional passa pelas mesmas etapas em qualquer fornecedor sério. Na V2O5, elas são estas, com o que depende de você em cada uma:",
+        "Um site institucional passa pelas mesmas etapas em qualquer fornecedor sério. Na V2O5, elas são estas, com o que depende de você em cada uma e o prazo típico de um Site Personalizado, em dias úteis:",
       ],
-      lista: {
-        numerada: true,
-        itens: [
-          "Diagnóstico, de 45 minutos e gratuito: o que a empresa vende, como o cliente procura e quais sistemas ela já usa.",
-          "Proposta por escrito: o pacote, a lista de páginas, o que fica de fora, o prazo e o valor. A lista de páginas sai das buscas reais do seu serviço.",
-          "Material e acessos: você manda logo, fotos, a descrição dos serviços e o acesso ao domínio. É a etapa que mais atrasa um site, porque depende da agenda do dono.",
-          "Textos e estrutura: os textos são escritos e passam pela sua aprovação antes do visual.",
-          "Construção num endereço de teste: o site é medido no celular, o formulário e o WhatsApp são testados, e você tem duas rodadas de revisão.",
-          "Publicação: o domínio passa a apontar para o site novo, o site é enviado ao Google Search Console e ligado ao Perfil da Empresa no Google.",
+      tabela: {
+        legenda: "Etapas da entrega de um site e prazo típico de cada uma, no Site Personalizado",
+        colunas: ["Etapa", "O que acontece", "Prazo típico"],
+        linhas: [
+          ["1. Diagnóstico", "Conversa gratuita de 45 minutos: o que a empresa vende, como o cliente procura e quais sistemas ela já usa", "Uma conversa"],
+          ["2. Proposta", "Por escrito: o pacote, a lista de páginas tirada das buscas reais do seu serviço, o que fica de fora, o prazo e o valor", "2 a 3 dias"],
+          ["3. Material e acessos", "Você manda logo, fotos, a descrição dos serviços e o acesso ao domínio", "Depende de você, e o prazo da entrega conta a partir daqui"],
+          ["4. Textos e estrutura", "Os textos são escritos e passam pela sua aprovação antes do visual", "5 a 7 dias"],
+          ["5. Construção e revisões", "O site é montado num endereço de teste, medido no celular, com formulário e WhatsApp testados e duas rodadas de revisão", "7 a 10 dias"],
+          ["6. Publicação", "O domínio passa a apontar para o site novo, que é enviado ao Google Search Console e ligado ao Perfil da Empresa no Google", "1 a 2 dias"],
         ],
       },
       fechamento: [
-        "O prazo da proposta conta a partir do material completo. Depois da publicação, o Google ainda precisa rastrear as páginas novas antes de mostrá-las na busca, e pela documentação dele isso pode levar de alguns dias a algumas semanas.",
+        "Somando, um Site Personalizado costuma ir ao ar de três a quatro semanas depois do material completo. A Landing Page, com uma página, leva de uma a duas semanas, e o Site Conectado, de seis a oito, porque a integração depende do acesso e da documentação do outro sistema. O material da terceira etapa é o que mais atrasa um site, e o prazo fechado vai escrito na proposta.",
+        "Depois da publicação, o Google ainda precisa rastrear as páginas novas antes de mostrá-las na busca, e pela documentação dele isso pode levar de alguns dias a algumas semanas.",
       ],
       fonte: "Google Search Central, \"Pedir ao Google para rastrear novamente\", atualizada em 31/12/2025 e consultada em 04/12/2026.",
     },
@@ -443,7 +445,7 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
     {
       pergunta: "Quanto tempo leva para criar um site?",
       resposta:
-        "O prazo vai escrito na proposta e conta a partir do material completo: textos aprovados, fotos e acesso ao domínio. Depois da publicação, o Google pode levar de alguns dias a algumas semanas para rastrear as páginas novas.",
+        "Na V2O5, a Landing Page costuma levar de uma a duas semanas, o Site Personalizado de três a quatro e o Site Conectado de seis a oito, contados a partir do material completo: fotos, descrição dos serviços e acesso ao domínio. Depois da publicação, o Google pode levar de alguns dias a algumas semanas para rastrear as páginas novas.",
     },
     {
       pergunta: "Preciso de site se já vendo pelo WhatsApp e pelo Instagram?",
