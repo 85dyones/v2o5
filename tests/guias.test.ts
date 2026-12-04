@@ -199,11 +199,16 @@ describe("guia de quanto custa criar um site", () => {
   const g = GUIAS.find((x) => x.slug === "quanto-custa-criar-um-site")!;
   const texto = textoDoGuia(g);
 
-  it("os pacotes e o Cuidado Técnico têm os preços da tabela de ofertas", () => {
-    for (const p of ofertaDa("sites").pacotes) expect(texto).toContain(`${p.nome}, ${precoEmTexto(p.preco)}`);
+  // 04/12/2026: o Dyones pediu um guia que explique o custo de um site sem a
+  // tabela de pacotes da V2O5. Os preços dela ficam na página da saída.
+  it("explica o custo sem os preços dos pacotes da V2O5, e a saída é a página dos pacotes", () => {
+    for (const p of ofertaDa("sites").pacotes) expect(texto).not.toContain(precoEmTexto(p.preco));
     const cuidado = PLANOS_DE_CONTINUIDADE.find((p) => p.nome === "Cuidado Técnico")!;
-    expect(texto).toContain(mensalEmTexto(cuidado.mensal));
+    expect(texto).not.toContain(mensalEmTexto(cuidado.mensal));
     expect(g.saida.href).toBe(ofertaDa("sites").rota);
+    for (const id of ["o-que-envolve", "complexidade", "qualidade-do-codigo", "seguranca", "custos-depois-do-ar"]) {
+      expect(g.secoes.map((s) => s.id)).toContain(id);
+    }
   });
 
   it("os números do site da Motors são os do case", () => {
