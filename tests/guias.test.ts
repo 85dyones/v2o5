@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { CASE_16VC, CASE_MOTORS } from "@/conteudo/case";
 import { GUIAS, pedacosDo, textoDo, type Guia } from "@/conteudo/guias";
-import { VALORES_PUBLICOS } from "@/conteudo/ofertas";
+import { ofertaDa, PLANOS_DE_CONTINUIDADE, VALORES_PUBLICOS } from "@/conteudo/ofertas";
 import { metadataDa, PAGINAS, paginaDa } from "@/conteudo/paginas";
-import { BRL } from "@/conteudo/precos";
+import { BRL, mensalEmTexto, precoEmTexto } from "@/conteudo/precos";
 import { grafoDoGuia, ID_DO_FUNDADOR } from "@/lib/schema";
 import { ler, RAIZ, semComentarios } from "./fonte";
 
@@ -117,8 +117,8 @@ describe("guias", () => {
       const noTexto = textoDoGuia(g).match(/R\$ ?\d{1,3}(?:\.\d{3})*(?:,\d{2})?/g) ?? [];
       for (const v of noTexto) expect(aceitos.has(v), `${g.slug}: ${v}`).toBe(true);
       for (const v of deFora) expect(noTexto, `${g.slug}: ${v} citado`).toContain(v);
-      // Preço de terceiro fica no corpo: título, descrição e resposta só falam da V2O5.
-      for (const curto of [g.titulo, g.descricao, g.resposta]) for (const v of deFora) expect(curto.includes(v), `${g.slug}: ${v}`).toBe(false);
+      // Título e descrição (que vão para o mapa de páginas) só falam de preço da V2O5.
+      for (const curto of [g.titulo, g.descricao]) for (const v of deFora) expect(curto.includes(v), `${g.slug}: ${v}`).toBe(false);
     }
   });
 
@@ -185,6 +185,40 @@ describe("guia de chatbot para WhatsApp", () => {
     expect(texto).toContain("950 conversas, 345 pedidos com os dados completos e 118 encaminhados direto a um de oito setores");
     expect(CASE_16VC.numeros.fonte).toMatch(/^Sistema de atendimento da serventia, lido em 14\/10\/2026\./);
     expect(texto).toContain("Sistema de atendimento da serventia, lido em 14/10/2026.");
+  });
+
+  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
+    expect(g.rascunho).toBe(true);
+    expect(paginaDa(g.rota).pronta).toBe(false);
+    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
+    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
+  });
+});
+
+describe("guia de quanto custa criar um site", () => {
+  const g = GUIAS.find((x) => x.slug === "quanto-custa-criar-um-site")!;
+  const texto = textoDoGuia(g);
+
+  // 04/12/2026: o Dyones pediu um guia que explique o custo de um site sem a
+  // tabela de pacotes da V2O5. Os preços dela ficam na página da saída.
+  it("explica o custo sem os preços dos pacotes da V2O5, e a saída é a página dos pacotes", () => {
+    for (const p of ofertaDa("sites").pacotes) expect(texto).not.toContain(precoEmTexto(p.preco));
+    const cuidado = PLANOS_DE_CONTINUIDADE.find((p) => p.nome === "Cuidado Técnico")!;
+    expect(texto).not.toContain(mensalEmTexto(cuidado.mensal));
+    expect(g.saida.href).toBe(ofertaDa("sites").rota);
+    for (const id of ["o-que-envolve", "complexidade", "qualidade-do-codigo", "seguranca", "custos-depois-do-ar"]) {
+      expect(g.secoes.map((s) => s.id)).toContain(id);
+    }
+  });
+
+  it("os números do site da Motors são os do case", () => {
+    const itens = CASE_MOTORS.numeros.itens;
+    expect(itens.find((i) => i.valor === 148)?.texto).toContain("sincronizado com o Revenda Mais");
+    expect(itens.find((i) => i.valor === 26)?.texto).toContain("guias publicados");
+    expect(texto).toContain("148 veículos sincronizados");
+    expect(texto).toContain("26 guias publicados");
+    expect(CASE_MOTORS.numeros.fonte).toMatch(/^Banco de dados da Motors Store, lido em 17\/11\/2026\./);
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
   });
 
   it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
