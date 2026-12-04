@@ -228,3 +228,25 @@ describe("guia de quanto custa criar um site", () => {
     expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
   });
 });
+
+describe("guia de como aparecer no Google Maps", () => {
+  const g = GUIAS.find((x) => x.slug === "como-aparecer-no-google-maps")!;
+  const texto = textoDoGuia(g);
+
+  // 04/12/2026: tudo o que o Google faz ou exige vem da Central de Ajuda do
+  // Perfil da Empresa; sem número medido de cliente, o exemplo é ilustrativo.
+  it("explica os três critérios do Google, sem preço, e a saída é a Presença Digital Local", () => {
+    for (const criterio of ["Relevância", "Distância", "Destaque"]) expect(texto).toContain(criterio);
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("exemplo ilustrativo");
+    expect(g.saida.href).toBe(ofertaDa("presenca").rota);
+    for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
+  });
+
+  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
+    expect(g.rascunho).toBe(true);
+    expect(paginaDa(g.rota).pronta).toBe(false);
+    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
+    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
+  });
+});
