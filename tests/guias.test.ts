@@ -26,7 +26,14 @@ const textoDoGuia = (g: Guia) =>
     g.descricao,
     g.h1,
     g.resposta,
-    ...g.secoes.flatMap((s) => [s.titulo, ...s.paragrafos, ...(s.lista?.itens ?? []), s.fonte ?? ""]),
+    ...g.secoes.flatMap((s) => [
+      s.titulo,
+      ...s.paragrafos,
+      ...(s.lista?.itens ?? []),
+      ...(s.tabela ? [s.tabela.legenda, ...s.tabela.colunas, ...s.tabela.linhas.flat()] : []),
+      ...(s.fechamento ?? []),
+      s.fonte ?? "",
+    ]),
     ...g.perguntas.flatMap((p) => [p.pergunta, p.resposta]),
     ...g.fontes.map((f) => f.titulo),
     g.saida.texto,
@@ -97,10 +104,32 @@ describe("guias", () => {
     }
   });
 
-  it("todo preço é da tabela pública", () => {
-    const aceitos = new Set(VALORES_PUBLICOS.map(BRL));
+  it("todo preço é da tabela pública ou de um terceiro com a página de onde saiu", () => {
     for (const g of GUIAS) {
-      for (const v of textoDoGuia(g).match(/R\$ ?\d{1,3}(?:\.\d{3})*(?:,\d{2})?/g) ?? []) expect(aceitos.has(v), `${g.slug}: ${v}`).toBe(true);
+      const deFora = new Set(g.precosDeTerceiros.map((p) => p.valor));
+      const aceitos = new Set([...VALORES_PUBLICOS.map(BRL), ...deFora]);
+      const lidas = new Set(g.fontes.map((f) => f.url));
+      for (const p of g.precosDeTerceiros) {
+        expect(p.url, `${g.slug}: ${p.valor}`).toMatch(/^https:\/\//);
+        expect(lidas.has(p.url), `${g.slug}: a fonte de ${p.valor} está nas fontes`).toBe(true);
+        expect(VALORES_PUBLICOS.map(BRL), `${g.slug}: ${p.valor} é preço da V2O5`).not.toContain(p.valor);
+      }
+      const noTexto = textoDoGuia(g).match(/R\$ ?\d{1,3}(?:\.\d{3})*(?:,\d{2})?/g) ?? [];
+      for (const v of noTexto) expect(aceitos.has(v), `${g.slug}: ${v}`).toBe(true);
+      for (const v of deFora) expect(noTexto, `${g.slug}: ${v} citado`).toContain(v);
+      // Título e descrição (que vão para o mapa de páginas) só falam de preço da V2O5.
+      for (const curto of [g.titulo, g.descricao]) for (const v of deFora) expect(curto.includes(v), `${g.slug}: ${v}`).toBe(false);
+    }
+  });
+
+  it("toda tabela tem cabeçalho e linhas do mesmo tamanho", () => {
+    for (const g of GUIAS) {
+      for (const s of g.secoes.filter((x) => x.tabela)) {
+        const t = s.tabela!;
+        expect(t.colunas.length, `${g.slug}#${s.id}`).toBeGreaterThanOrEqual(2);
+        expect(t.linhas.length, `${g.slug}#${s.id}`).toBeGreaterThanOrEqual(2);
+        for (const l of t.linhas) expect(l, `${g.slug}#${s.id}`).toHaveLength(t.colunas.length);
+      }
     }
   });
 
@@ -108,7 +137,10 @@ describe("guias", () => {
     const rotas = new Set(PAGINAS.map((p) => p.rota));
     for (const g of GUIAS) {
       const internos = [
-        ...g.secoes.flatMap((s) => [...s.paragrafos, ...(s.lista?.itens ?? [])]).flatMap(pedacosDo).flatMap((p) => ("href" in p ? [p.href] : [])),
+        ...g.secoes
+          .flatMap((s) => [...s.paragrafos, ...(s.lista?.itens ?? []), ...(s.tabela?.linhas.flat() ?? []), ...(s.fechamento ?? [])])
+          .flatMap(pedacosDo)
+          .flatMap((p) => ("href" in p ? [p.href] : [])),
         ...g.fontes.filter((f) => f.url.startsWith("/")).map((f) => f.url),
       ];
       for (const href of internos) expect(rotas.has(href.split("#")[0]), `${g.slug}: ${href}`).toBe(true);

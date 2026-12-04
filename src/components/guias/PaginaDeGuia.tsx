@@ -1,12 +1,12 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import LinkOuAncora from "@/components/LinkOuAncora";
-import CorpoDaSecao from "@/components/guias/CorpoDaSecao";
 import Fechamento from "@/components/home/Fechamento";
 import Entradas from "@/components/layout/Entradas";
 import Rodape from "@/components/layout/Rodape";
 import Topo from "@/components/layout/Topo";
 import { Parada, Trecho } from "@/components/rota/Rota";
+import CorpoDaSecao from "@/components/guias/CorpoDaSecao";
 import type { Guia } from "@/conteudo/guias";
 import { dataBR } from "@/conteudo/precos";
 import { grafoDoGuia } from "@/lib/schema";

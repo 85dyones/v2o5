@@ -22,7 +22,19 @@ type No = Record<string, unknown>;
 
 /** O texto corrido do post, que é o que conta nas palavras. */
 const corpoDo = (p: PostDoBlog) =>
-  [p.abertura, ...p.secoes.flatMap((s) => [s.titulo, ...s.paragrafos, ...(s.lista?.itens ?? []), s.fonte ?? ""])].map(textoDo).join("\n");
+  [
+    p.abertura,
+    ...p.secoes.flatMap((s) => [
+      s.titulo,
+      ...s.paragrafos,
+      ...(s.lista?.itens ?? []),
+      ...(s.tabela ? [...s.tabela.colunas, ...s.tabela.linhas.flat()] : []),
+      ...(s.fechamento ?? []),
+      s.fonte ?? "",
+    ]),
+  ]
+    .map(textoDo)
+    .join("\n");
 
 /** Todo o texto que o leitor vê no post, sem a marcação dos links. */
 const textoDoPost = (p: PostDoBlog) => [p.titulo, p.descricao, p.h1, corpoDo(p), ...p.fontes.map((f) => f.titulo), p.saida.texto].join("\n");
@@ -101,7 +113,7 @@ describe("blog", () => {
     for (const p of POSTS) {
       const internos = [
         p.abertura,
-        ...p.secoes.flatMap((s) => [...s.paragrafos, ...(s.lista?.itens ?? [])]),
+        ...p.secoes.flatMap((s) => [...s.paragrafos, ...(s.lista?.itens ?? []), ...(s.tabela?.linhas.flat() ?? []), ...(s.fechamento ?? [])]),
       ]
         .flatMap(pedacosDo)
         .flatMap((x) => ("href" in x ? [x.href] : []));

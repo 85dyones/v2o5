@@ -25,8 +25,27 @@ export interface SecaoDoGuia {
   titulo: string;
   paragrafos: string[];
   lista?: { numerada: boolean; itens: string[] };
+  /**
+   * Uma tabela de comparação ou de custos. A primeira coluna nomeia a linha.
+   * A legenda é lida pelo leitor de tela.
+   */
+  tabela?: { legenda: string; colunas: string[]; linhas: string[][] };
+  /** Os parágrafos que fecham a seção, depois da lista ou da tabela. */
+  fechamento?: string[];
   /** De onde vêm os números ou a regra da seção, com a data da leitura. */
   fonte?: string;
+}
+
+/**
+ * Um preço de terceiro citado no guia (domínio, hospedagem, mensagens do
+ * WhatsApp): o valor como aparece no texto, de quem é e a página lida, que
+ * também entra nas fontes do guia. É o único "R$" de fora da tabela da V2O5.
+ */
+export interface PrecoDeTerceiro {
+  /** Como aparece no texto: "R$ 40". */
+  valor: string;
+  deQuem: string;
+  url: string;
 }
 
 export interface PerguntaDoGuia {
@@ -54,6 +73,8 @@ export interface Guia {
   secoes: SecaoDoGuia[];
   perguntas: PerguntaDoGuia[];
   fontes: FonteDoGuia[];
+  /** Os preços de terceiros citados, cada um com a página de onde saiu. */
+  precosDeTerceiros: PrecoDeTerceiro[];
   /** A saída comercial: a solução que resolve o assunto do guia. */
   saida: { href: string; texto: string };
   /** Data de publicação; `null` enquanto é rascunho. */
@@ -65,48 +86,90 @@ export interface Guia {
 const ATENDIMENTO = ofertaDa("atendimento");
 const [ESSENCIAL, INTEGRADO] = ATENDIMENTO.pacotes;
 const PRECOS_DO_ATENDIMENTO = `o ${ESSENCIAL.nome} sai ${precoEmTexto(ESSENCIAL.preco)} e o ${INTEGRADO.nome}, ${precoEmTexto(INTEGRADO.preco)}`;
+const [, MONITORADAS, EVOLUCAO] = PLANOS_DE_CONTINUIDADE;
+
+const META_PRECOS = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing";
+const META_PRECOS_SEM_MODELO = "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages/";
+const META_NUMEROS = "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/";
+const META_LIMITES = "https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits";
+const WHATSAPP_APP = "https://www.whatsappbusiness.com/products/business-app-features/";
+const WHATSAPP_APARELHOS = "https://faq.whatsapp.com/395911122612120/?cms_platform=android";
+const OPENAI_PRECOS = "https://developers.openai.com/api/docs/pricing.md";
+const ANTHROPIC_PRECOS = "https://platform.claude.com/docs/en/about-claude/pricing";
+const OPINION_BOX = "https://blog.opinionbox.com/pesquisa-whatsapp-no-brasil/";
 
 const CHATBOT_PARA_WHATSAPP: Guia = {
   slug: "chatbot-para-whatsapp",
   rota: "/guias/chatbot-para-whatsapp",
   titulo: "Chatbot para WhatsApp ou agente de IA: o que muda",
   descricao:
-    "Chatbot de menu ou agente de IA no WhatsApp: como cada um funciona, quando o menu basta, o que a regra de 2026 permite e o que perguntar antes de contratar.",
+    "Chatbot de menu ou agente de IA no WhatsApp: quando cada um resolve, quanto custa por mês, como é a implantação e o que a regra de 2026 permite no seu número.",
   h1: "Chatbot para WhatsApp ou agente de IA: o que muda para o seu negócio",
   palavraChave: "chatbot whatsapp",
   resposta:
     "Um chatbot de menu segue botões e números fixos, enquanto um agente de IA entende o que o cliente escreve e responde com as informações que a empresa aprovou. O menu basta quando os pedidos cabem em poucas opções, e o agente vale a pena quando o cliente pergunta de tudo, a qualquer hora, e espera resposta na hora.",
   secoes: [
     {
-      id: "chatbot-de-menu",
-      titulo: "Como funciona o chatbot de menu",
+      id: "menu-ou-agente",
+      titulo: "Menu, agente de IA ou os dois: qual resolve o seu caso",
       paragrafos: [
-        "O chatbot de menu mostra uma lista de opções e leva a pessoa pelo caminho que ela escolhe: digite 1 para orçamento, 2 para horários, 3 para falar com alguém. Ele não interpreta texto livre. Quando a mensagem foge das opções, o menu repete a pergunta ou passa a conversa para uma pessoa.",
-        "Funciona bem quando o assunto é previsível. Na [16ª Vara Cível de Curitiba](/cases/16-vara-civel), a V2O5 montou uma triagem de menu, sem IA: quem chama escolhe o assunto, preenche os dados pedidos e o pedido chega ao setor certo. De 07/01 a 13/10/2026 foram 950 conversas, 345 pedidos com os dados completos e 118 encaminhados direto a um de oito setores.",
+        "O WhatsApp já é onde o cliente fala com as empresas: numa pesquisa da Opinion Box de julho de 2026, 77% dos usuários disseram já se comunicar com marcas pelo aplicativo. A dúvida é quem responde do outro lado.",
+        "O chatbot de menu mostra opções e leva a pessoa pelo caminho que ela escolhe: digite 1 para orçamento, 2 para horários, 3 para falar com alguém. Ele não interpreta texto livre. Na [16ª Vara Cível de Curitiba](/cases/16-vara-civel), a V2O5 montou uma triagem assim, sem IA: de 07/01 a 13/10/2026 foram 950 conversas, 345 pedidos com os dados completos e 118 encaminhados direto a um de oito setores.",
+        "O agente de IA lê a mensagem como ela chega, com erro de digitação e tudo, e responde com base no que a empresa ensinou: preços, horários, regras, estoque ou catálogo. Na [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba, o agente se chama Ney. Desde 21/10, ele atendeu 125 clientes no WhatsApp e respondeu em até um minuto 93 de 100 primeiras mensagens, com mediana de 38 segundos. Desde 04/11, entregou 37 contatos já qualificados ao CRM da loja.",
       ],
-      fonte: "Sistema de atendimento da serventia, lido em 14/10/2026.",
-    },
-    {
-      id: "agente-de-ia",
-      titulo: "Como funciona o agente de IA",
-      paragrafos: [
-        "O agente de IA lê a mensagem como ela chega, com erro de digitação e tudo, e responde com base no que a empresa ensinou: preços, horários, regras, estoque ou catálogo. Um agente bem montado só fala do que está nessa base, diz quando não sabe e chama uma pessoa da equipe com o resumo da conversa.",
-        "Na [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba, o agente se chama Ney. Desde 21/10, ele atendeu 125 clientes no WhatsApp e respondeu em até um minuto 93 de 100 primeiras mensagens, com mediana de 38 segundos. Desde 04/11, entregou 37 contatos já qualificados ao CRM da loja.",
-      ],
-      fonte: "Banco de dados da Motors Store, lido em 17/11/2026.",
-    },
-    {
-      id: "quando-usar",
-      titulo: "Quando o menu basta e quando o agente vale a pena",
-      paragrafos: ["O que decide é o tipo de pergunta que chega ao seu WhatsApp."],
-      lista: {
-        numerada: false,
-        itens: [
-          "O menu basta quando os pedidos cabem em poucas opções, como marcar horário, pedir segunda via ou escolher um setor, e alguém da equipe responde no horário comercial.",
-          "O agente vale a pena quando o cliente pergunta de tudo, em texto livre, inclusive à noite e no fim de semana, e quem demora a responder perde a venda.",
-          "Os dois juntos funcionam quando há pedidos comuns e perguntas soltas: botões para os primeiros e o agente para o resto.",
+      tabela: {
+        legenda: "Quando usar chatbot de menu, agente de IA ou os dois",
+        colunas: ["O que chega ao seu WhatsApp", "O que resolve"],
+        linhas: [
+          ["Pedidos que cabem em poucas opções: marcar horário, pedir segunda via, escolher um setor", "Menu, com a equipe respondendo no horário comercial"],
+          ["Perguntas em texto livre, inclusive à noite e no fim de semana, em que quem demora perde a venda", "Agente de IA, que chama uma pessoa quando não sabe"],
+          ["Os dois tipos no mesmo número", "Botões para os pedidos comuns e o agente para o resto"],
         ],
       },
+      fonte:
+        "Opinion Box, pesquisa WhatsApp no Brasil 2026, publicada em 05/10/2026; Sistema de atendimento da serventia, lido em 14/10/2026. Banco de dados da Motors Store, lido em 17/11/2026.",
+    },
+    {
+      id: "quanto-custa-por-mes",
+      titulo: "Quanto custa por mês, além da implantação",
+      paragrafos: [
+        "Pela API oficial do WhatsApp, a conta de todo mês tem duas partes que não dependem de quem monta o agente: as mensagens, cobradas pela Meta, e o uso da IA, cobrado pelo provedor do modelo. Os valores abaixo são os publicados por eles.",
+      ],
+      tabela: {
+        legenda: "Custos mensais de um agente de IA no WhatsApp, com valores consultados em 04/12/2026",
+        colunas: ["Item", "Quanto custa", "Quem cobra"],
+        linhas: [
+          ["Respostas às conversas que o cliente começa", "As primeiras 1.000 mensagens do mês são grátis em cada número; a partir da 1.001ª, US$ 0,0068 por mensagem para o Brasil", "Meta"],
+          ["Mensagens que a empresa envia por modelo aprovado: lembrete, confirmação, promoção", "Utilidade, US$ 0,0068 por mensagem; marketing tem tabela própria, por país", "Meta"],
+          ["Uso da IA", "Cerca de US$ 0,004 por conversa de dez trocas num modelo de baixo custo, ou US$ 3,75 a cada mil conversas", "Provedor do modelo de IA"],
+          ["Acompanhamento e ajustes do agente", `Opcional: ${MONITORADAS.nome}, ${mensalEmTexto(MONITORADAS.mensal)}, ou ${EVOLUCAO.nome}, ${mensalEmTexto(EVOLUCAO.mensal)}`, "V2O5"],
+        ],
+      },
+      fechamento: [
+        "Desde 01/10/2026, a Meta cobra também as respostas de atendimento depois das primeiras mil do mês, e desde julho de 2026 passou, aos poucos, a faturar em reais as contas do Brasil. Cada resposta do agente é uma mensagem: cem conversas de dez trocas já usam as mil mensagens grátis do mês, e daí em diante a mensagem pesa mais que a IA. Na V2O5, os dois custos aparecem discriminados na proposta, com um teto mensal combinado e aviso antes de ultrapassá-lo.",
+      ],
+      fonte:
+        "Meta, páginas de preços da plataforma do WhatsApp, atualizadas em 28 e 30/09/2026; páginas de preço da OpenAI e da Anthropic para os modelos de menor custo. Consultadas em 04/12/2026. A conta da IA usa 3.000 tokens de entrada e 150 de saída por troca, sem cache.",
+    },
+    {
+      id: "como-e-a-implantacao",
+      titulo: "Como é a implantação, passo a passo",
+      paragrafos: ["Um agente que responde bem depende mais da preparação que da tecnologia. Na V2O5, a implantação segue estas etapas:"],
+      lista: {
+        numerada: true,
+        itens: [
+          "Diagnóstico de 45 minutos, gratuito: o que a equipe responde hoje, quantas vezes por dia e em que ponto o cliente desiste.",
+          "Levantamento: você manda as perguntas que mais chegam, os preços, os horários e as regras do negócio e, se puder, conversas reais exportadas do WhatsApp. É daí que sai a base de conhecimento.",
+          "Conta e número na Meta: a empresa precisa de um portfólio empresarial e de um número com nome de exibição que não esteja em uso no aplicativo do WhatsApp, ou que saia dele antes. A conta nova começa podendo iniciar conversa com até 250 pessoas por dia, e a verificação da empresa ajuda a subir esse limite.",
+          "Base e roteiro: escritos no tom da empresa e aprovados por você, com o que o agente não responde e quando ele chama uma pessoa.",
+          "Teste com a equipe: o agente roda num número de teste da V2O5 até a equipe aprovar as respostas.",
+          "No ar: o agente entra no número oficial, a equipe é treinada e a primeira rodada de ajustes usa as conversas reais.",
+        ],
+      },
+      fechamento: [
+        "O que mais atrasa costuma ser o material da segunda etapa e a conta na Meta, que pede documentos da empresa. O prazo de cada etapa vai escrito na proposta.",
+      ],
+      fonte: "Meta, documentação de números e de limites de mensagens da API do WhatsApp, atualizada em 21/05/2026 e consultada em 04/12/2026.",
     },
     {
       id: "regra-do-whatsapp",
@@ -131,17 +194,29 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
           "De onde saem as respostas, e o que o agente faz quando não sabe?",
           "Como a conversa passa para uma pessoa da equipe, e ela recebe o histórico inteiro?",
           "Onde fica o registro de cada cliente: numa planilha, num CRM ou só no celular?",
-          "Quem ajusta o roteiro depois da entrega, e quanto custam o uso da IA e as mensagens do WhatsApp?",
+          "Quem ajusta o roteiro depois da entrega, e quanto custam por mês o uso da IA e as mensagens do WhatsApp?",
         ],
       },
     },
     {
       id: "sozinho-ou-com-ajuda",
       titulo: "O que dá para fazer sozinho e quando chamar alguém",
-      paragrafos: [
-        "Sozinho, dá para começar pelo aplicativo WhatsApp Business, que é gratuito: mensagem de saudação, mensagem de ausência, respostas rápidas e etiquetas já encurtam a espera de quem chama.",
-        `Vale chamar alguém quando as mesmas perguntas tomam horas do dia, quando a conversa precisa chegar a um sistema (agenda, estoque ou CRM) ou quando mais de uma pessoa atende o mesmo número. No [Atendimento com IA](/agente-de-ia-para-whatsapp) da V2O5, ${PRECOS_DO_ATENDIMENTO}. O uso da IA e as mensagens do WhatsApp vêm pelo valor do provedor, discriminados na proposta.`,
+      paragrafos: ["Antes de qualquer robô, o aplicativo WhatsApp Business, gratuito, já encurta a espera de quem chama:"],
+      lista: {
+        numerada: false,
+        itens: [
+          "Mensagem de saudação para quem chama pela primeira vez.",
+          "Mensagem de ausência fora do horário, dizendo quando a empresa responde.",
+          "Respostas rápidas para as perguntas que se repetem.",
+          "Etiquetas para separar orçamento, pedido e pós-venda.",
+          "Catálogo com os produtos ou serviços e os preços.",
+        ],
+      },
+      fechamento: [
+        "O aplicativo funciona em até quatro aparelhos ligados à mesma conta. Vale chamar alguém quando as mesmas perguntas tomam horas do dia, quando a conversa precisa chegar a um sistema (agenda, estoque ou CRM) ou quando mais gente atende o mesmo número.",
+        `No [Atendimento com IA](/agente-de-ia-para-whatsapp) da V2O5, ${PRECOS_DO_ATENDIMENTO}. O uso da IA e as mensagens do WhatsApp vêm pelo valor do provedor, discriminados na proposta.`,
       ],
+      fonte: "WhatsApp Business, páginas de recursos do aplicativo e de aparelhos conectados, consultadas em 04/12/2026.",
     },
   ],
   perguntas: [
@@ -162,20 +237,32 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
     },
     {
       pergunta: "Quanto custa um agente de IA para WhatsApp?",
-      resposta: `Na V2O5, ${PRECOS_DO_ATENDIMENTO}. O uso da IA e as mensagens do WhatsApp vêm pelo valor do provedor e aparecem discriminados na proposta.`,
+      resposta: `Na V2O5, ${PRECOS_DO_ATENDIMENTO}. Por mês, a Meta cobra as respostas a partir da milésima primeira mensagem de atendimento em cada número, e a IA de um modelo de baixo custo fica perto de US$ 4 a cada mil conversas.`,
+    },
+    {
+      pergunta: "Quanto tempo leva para colocar um agente no ar?",
+      resposta:
+        "Depende de duas coisas: o material do negócio (perguntas, preços e regras) e a conta na Meta, que pede documentos da empresa. O prazo vai na proposta, e o agente só entra no número oficial depois que a equipe aprova as respostas no número de teste.",
     },
   ],
   fontes: [
-    {
-      titulo: "Meta: Termos da Solução Empresarial do WhatsApp (em inglês)",
-      url: "https://www.whatsapp.com/legal/business-solution-terms",
-    },
+    { titulo: "Meta: Termos da Solução Empresarial do WhatsApp (em inglês)", url: "https://www.whatsapp.com/legal/business-solution-terms" },
+    { titulo: "Meta: preços da plataforma do WhatsApp (em inglês)", url: META_PRECOS },
+    { titulo: "Meta: preços das mensagens sem modelo e de atendimento (em inglês)", url: META_PRECOS_SEM_MODELO },
+    { titulo: "Meta: números de telefone na API do WhatsApp (em inglês)", url: META_NUMEROS },
+    { titulo: "Meta: limites de mensagens da API do WhatsApp (em inglês)", url: META_LIMITES },
+    { titulo: "WhatsApp Business: recursos do aplicativo (em inglês)", url: WHATSAPP_APP },
+    { titulo: "WhatsApp: aparelhos conectados no WhatsApp Business", url: WHATSAPP_APARELHOS },
+    { titulo: "OpenAI: preços da API (em inglês)", url: OPENAI_PRECOS },
+    { titulo: "Anthropic: preços da API (em inglês)", url: ANTHROPIC_PRECOS },
+    { titulo: "Opinion Box: pesquisa WhatsApp no Brasil 2026", url: OPINION_BOX },
     { titulo: "Case Motors Store: o agente Ney e os números lidos no banco da loja", url: "/cases/motors-store" },
     { titulo: "Case 16ª Vara Cível: a triagem de menu e as contagens do sistema de atendimento", url: "/cases/16-vara-civel" },
   ],
+  precosDeTerceiros: [],
   saida: { href: ATENDIMENTO.rota, texto: "Ver o Atendimento com IA" },
   publicadoEm: null,
-  atualizadoEm: "2026-12-03",
+  atualizadoEm: "2026-12-04",
   rascunho: true,
 };
 
@@ -183,70 +270,129 @@ const SITES = ofertaDa("sites");
 const [LANDING, PERSONALIZADO, CONECTADO] = SITES.pacotes;
 const CUIDADO_TECNICO = PLANOS_DE_CONTINUIDADE.find((p) => p.nome === "Cuidado Técnico")!;
 const PRECOS_DE_SITES = `a ${LANDING.nome} custa ${precoEmTexto(LANDING.preco)}, o ${PERSONALIZADO.nome}, ${precoEmTexto(PERSONALIZADO.preco)}, e o ${CONECTADO.nome}, ${precoEmTexto(CONECTADO.preco)}`;
-/** "Landing Page, R$ 1.900: para um serviço ou uma oferta que..." */
-const linhaDoPacote = (p: (typeof SITES.pacotes)[number]) =>
-  `${p.nome}, ${precoEmTexto(p.preco)}: ${p.para.charAt(0).toLowerCase()}${p.para.slice(1)}`;
+/** "Landing Page, R$ 1.900" */
+const pacoteEmTexto = (p: (typeof SITES.pacotes)[number]) => `${p.nome}, ${precoEmTexto(p.preco)}`;
+
+const CRONOSHARE = "https://www.cronoshare.com.br/quanto-custa/criar-site";
+const REGISTRO_BR = "https://registro.br/dominio/";
+const HOSTINGER = "https://www.hostinger.com/br/hospedagem-de-sites";
+const WORKSPACE = "https://knowledge.workspace.google.com/admin/billing/ai-features-and-pricing-updates-for-google-workspace-business-editions?hl=pt-br";
+const STATCOUNTER = "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/brazil";
+const GOOGLE_VELOCIDADE = "https://www.thinkwithgoogle.com/_qs/documents/2453/64237_mobile-page-speed-new-industry-benchmarks_D2QxHYw.pdf";
+const PERFIL_VERIFICACAO = "https://support.google.com/business/answer/7107242?hl=pt-BR";
+const GOOGLE_RASTREIO = "https://developers.google.com/search/docs/advanced/crawling/ask-google-to-recrawl?hl=pt-br";
+const TIC_SITE = "https://cetic.br/pt/tics/pesquisa/2025/empresas/B6/";
+const TIC_CANAL = "https://cetic.br/pt/tics/pesquisa/2025/empresas/E2C/";
 
 const QUANTO_CUSTA_UM_SITE: Guia = {
   slug: "quanto-custa-criar-um-site",
   rota: "/guias/quanto-custa-criar-um-site",
   titulo: "Quanto custa criar um site em Curitiba: o que entra no preço",
   descricao:
-    "Quanto custa criar um site para pequeno negócio em Curitiba: o que pesa no preço, os custos que ficam por fora, os preços da V2O5 e o que perguntar antes.",
+    "Quanto custa criar um site para pequeno negócio em Curitiba: as faixas do mercado, os custos de todo ano, como é a entrega e o que perguntar antes de fechar.",
   h1: "Quanto custa criar um site em Curitiba",
   palavraChave: "quanto custa criar um site",
-  resposta: `O preço de um site depende de quantas páginas ele tem, de quem escreve os textos e de ele precisar ou não se ligar a outro sistema. Na V2O5, ${PRECOS_DE_SITES}, com domínio, e-mail e manutenção cobrados à parte.`,
+  resposta: `No mercado brasileiro, um site simples feito por profissional sai de R$ 400 a R$ 2.000 e um site completo, de R$ 2.500 a R$ 10.000, e a diferença está nas páginas, nos textos e na ligação com outros sistemas. Na V2O5, ${PRECOS_DE_SITES}, com domínio, e-mail e manutenção pagos à parte.`,
   secoes: [
+    {
+      id: "faixas-de-preco",
+      titulo: "Quanto custa no mercado e na V2O5",
+      paragrafos: [
+        "Os preços de site no Brasil variam muito porque \"site\" serve para nomear coisas diferentes: uma página única para uma oferta, um site institucional com uma página por serviço ou um site que puxa dados de outro sistema. A tabela compara as faixas que profissionais cobram no país com os pacotes da V2O5.",
+      ],
+      tabela: {
+        legenda: "Faixas de preço de criação de site no Brasil e os pacotes da V2O5",
+        colunas: ["Tipo de site", "Faixa no mercado", "Na V2O5"],
+        linhas: [
+          ["Landing page: uma página para um serviço ou uma oferta", "R$ 800 a R$ 2.000", pacoteEmTexto(LANDING)],
+          ["Site simples: poucas páginas, texto do cliente", "R$ 400 a R$ 2.000", "Sem pacote equivalente"],
+          ["Site completo: uma página por serviço, textos escritos para a busca", "R$ 2.500 a R$ 10.000", `${pacoteEmTexto(PERSONALIZADO)}, até seis páginas`],
+          ["Site ligado a um sistema: agenda, CRM, estoque ou catálogo", "Orçado caso a caso", pacoteEmTexto(CONECTADO)],
+        ],
+      },
+      fechamento: [
+        "A faixa de baixo serve quando o negócio precisa de um endereço com telefone e WhatsApp e o próprio dono escreve os textos. O site começa a custar mais quando cada serviço ganha página própria, com texto pensado para o que o cliente digita no Google, e quando o site passa a gravar de onde veio cada contato.",
+        "O Site Conectado é o caso da [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba: o estoque entra sozinho do Revenda Mais, com 148 veículos sincronizados, e o site tem 26 guias publicados.",
+      ],
+      fonte:
+        "Guia de preços da Cronoshare, de 30/01/2026, feito com orçamentos enviados por profissionais na plataforma, consultado em 04/12/2026; Banco de dados da Motors Store, lido em 17/11/2026.",
+    },
     {
       id: "o-que-pesa-no-preco",
       titulo: "O que pesa no preço de um site",
       paragrafos: [
-        "Dois sites com a mesma aparência podem custar valores bem diferentes, porque o preço sai do trabalho que fica por trás da tela. Quatro coisas pesam mais:",
+        "Dois orçamentos para \"um site\" raramente cobrem o mesmo trabalho. Antes de comparar valores, compare estas quatro coisas:",
       ],
       lista: {
         numerada: false,
         itens: [
-          "Quantidade de páginas: uma página só, para uma oferta, custa menos que um site com uma página para cada serviço.",
-          "Quem escreve os textos: o texto que o cliente manda pronto sai mais barato, e o texto escrito para a busca é o que faz o site aparecer no Google.",
-          "Integração: ligar o site a uma agenda, a um CRM ou a um estoque exige conferir a documentação e o acesso do sistema, e isso tem custo próprio.",
-          "Revisões e prazo: cada rodada de ajustes a mais e cada entrega com pressa entram na conta.",
+          "Quantidade de páginas: uma página para cada serviço custa mais que uma página única, e é ela que aparece quando alguém procura aquele serviço no Google.",
+          "Quem escreve os textos: o texto que você manda pronto sai mais barato; o texto escrito a partir das buscas reais do seu serviço dá mais trabalho e traz mais visitas.",
+          "Integração: ligar o site a uma agenda, a um CRM ou a um estoque exige ler a documentação do sistema, conseguir o acesso e testar, e cada sistema tem as suas regras.",
+          "Revisões, prazo e medição: cada rodada de ajustes, cada entrega com pressa e a configuração para saber de onde vem cada contato entram na conta.",
         ],
       },
-    },
-    {
-      id: "precos-da-v2o5",
-      titulo: "Quanto custa na V2O5",
-      paragrafos: [
-        "A V2O5 publica os preços de referência de [Sites & Integrações](/criacao-de-sites). O valor fechado sai em proposta, depois do diagnóstico, para um escopo conhecido.",
-        "Na [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba, o site da V2O5 se liga ao sistema da loja: o estoque entra sozinho do Revenda Mais, com 148 veículos sincronizados, e o site tem 26 guias publicados.",
-      ],
-      lista: { numerada: false, itens: SITES.pacotes.map(linhaDoPacote) },
-      fonte: "Banco de dados da Motors Store, lido em 17/11/2026.",
     },
     {
       id: "custos-por-fora",
-      titulo: "Os custos que ficam por fora do preço",
+      titulo: "Os custos de todo ano e de todo mês",
       paragrafos: [
-        "O preço da criação cobre o projeto. Alguns custos são de terceiros ou se repetem todo mês, e vale saber deles antes de fechar:",
+        "O preço da criação paga o projeto. Depois que o site vai ao ar, alguns custos se repetem, e vale somá-los antes de fechar:",
       ],
-      lista: {
-        numerada: false,
-        itens: [
-          "Domínio: o endereço do site, registrado no nome da empresa e renovado todo ano.",
-          "E-mail com o nome da empresa, pago ao provedor escolhido.",
-          `Hospedagem, segurança e backup: na V2O5, entram no [Cuidado Técnico](/continuidade), por ${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com até 1 hora de suporte por mês.`,
-          "APIs pagas e licenças dos sistemas a que o site se liga, quando houver.",
+      tabela: {
+        legenda: "Custos recorrentes de um site, com valores consultados em 04/12/2026",
+        colunas: ["Item", "Quanto custa", "Quem cobra"],
+        linhas: [
+          ["Domínio .com.br", "R$ 40 por ano", "Registro.br, no CNPJ da sua empresa"],
+          ["Hospedagem compartilhada", "R$ 5,99/mês na promoção com 48 meses pagos adiantado, renovando a R$ 23,99/mês", "Hostinger, plano de entrada"],
+          ["E-mail com o nome da empresa", "R$ 40,90 por usuário/mês no plano anual, ou R$ 49 no plano flexível", "Google Workspace, plano Business Starter"],
+          ["Hospedagem, backup, monitoramento e suporte", `${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com até 1 hora de suporte por mês`, "V2O5, Cuidado Técnico, opcional"],
         ],
       },
+      fechamento: [
+        "Promoção de hospedagem costuma pedir o pagamento de vários anos adiantado, então compare pelo valor da renovação. E confira se o domínio fica registrado no CNPJ da sua empresa: quem tem o domínio controla o endereço do site e do e-mail.",
+      ],
+      fonte: "Páginas de preço do Registro.br, da Hostinger e do Google Workspace, consultadas em 04/12/2026. Preço de hospedagem em promoção muda com frequência.",
+    },
+    {
+      id: "como-e-a-entrega",
+      titulo: "Do orçamento ao site no ar: como é a entrega",
+      paragrafos: [
+        "Um site institucional passa pelas mesmas etapas em qualquer fornecedor sério. Na V2O5, elas são estas, com o que depende de você em cada uma:",
+      ],
+      lista: {
+        numerada: true,
+        itens: [
+          "Diagnóstico, de 45 minutos e gratuito: o que a empresa vende, como o cliente procura e quais sistemas ela já usa.",
+          "Proposta por escrito: o pacote, a lista de páginas, o que fica de fora, o prazo e o valor. A lista de páginas sai das buscas reais do seu serviço.",
+          "Material e acessos: você manda logo, fotos, a descrição dos serviços e o acesso ao domínio. É a etapa que mais atrasa um site, porque depende da agenda do dono.",
+          "Textos e estrutura: os textos são escritos e passam pela sua aprovação antes do visual.",
+          "Construção num endereço de teste: o site é medido no celular, o formulário e o WhatsApp são testados, e você tem duas rodadas de revisão.",
+          "Publicação: o domínio passa a apontar para o site novo, o site é enviado ao Google Search Console e ligado ao Perfil da Empresa no Google.",
+        ],
+      },
+      fechamento: [
+        "O prazo da proposta conta a partir do material completo. Depois da publicação, o Google ainda precisa rastrear as páginas novas antes de mostrá-las na busca, e pela documentação dele isso pode levar de alguns dias a algumas semanas.",
+      ],
+      fonte: "Google Search Central, \"Pedir ao Google para rastrear novamente\", atualizada em 31/12/2025 e consultada em 04/12/2026.",
     },
     {
       id: "construtor-ou-sob-medida",
       titulo: "Construtor de sites, template ou site feito para o negócio",
-      paragrafos: [
-        "Os construtores de site com mensalidade deixam montar uma página sozinho numa tarde. Em troca, o site fica preso à plataforma, e mudar de lugar depois costuma significar refazer tudo.",
-        "O template comprado pronto sai barato, mas costuma carregar devagar no celular e juntar todos os serviços numa página só. O Google só acha o que existe como página, e quem não acha o botão do WhatsApp desiste antes de chamar.",
-        "O site feito para o negócio custa mais na entrada e entrega uma página por serviço, rápida no celular, com o domínio e o código no nome da empresa.",
+      paragrafos: ["Os três caminhos funcionam para negócios diferentes:"],
+      tabela: {
+        legenda: "Comparação entre construtor de sites, template e site feito para o negócio",
+        colunas: ["Caminho", "Quando faz sentido", "O que observar"],
+        linhas: [
+          ["Construtor com mensalidade", "Começar sozinho, com poucas páginas e pouco orçamento", "A mensalidade dura enquanto o site existir, e mudar de plataforma costuma significar refazer o site"],
+          ["Template pronto", "Orçamento curto e alguém que saiba instalar e manter", "Velocidade no celular e atualizações de segurança ficam por sua conta"],
+          ["Site feito para o negócio", "Vários serviços que pedem página própria, ou site ligado a agenda, CRM ou estoque", "Custa mais na entrada; confira se o domínio e o código ficam no nome da empresa"],
+        ],
+      },
+      fechamento: [
+        "Seja qual for o caminho, teste no celular. Em novembro de 2026, 50,24% do acesso à internet no Brasil veio do celular, e num estudo do Google a chance de quem visita pelo celular ir embora sobe 113% quando a página passa de um para sete segundos para carregar.",
       ],
+      fonte: "StatCounter, Brasil, novembro de 2026; Google e SOASTA, estudo de velocidade no celular de fevereiro de 2017. Consultados em 04/12/2026.",
     },
     {
       id: "antes-de-fechar",
@@ -262,29 +408,29 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
           "Se eu quiser trocar de fornecedor, recebo o código, os dados e os acessos?",
         ],
       },
-    },
-    {
-      id: "sozinho-ou-com-ajuda",
-      titulo: "O que dá para fazer sozinho e quando chamar alguém",
-      paragrafos: [
-        "Sozinho, dá para começar pelo Perfil da Empresa no Google, que é gratuito e já põe o negócio no Maps com telefone, horário e endereço. Para quem ainda vende pelo boca a boca, ele pode vir antes do site, e a [Presença Digital Local](/presenca-digital-local) cuida dele junto com as redes e o WhatsApp.",
-        "Vale chamar alguém quando o cliente procura o seu serviço no Google e acha o concorrente, quando o negócio tem vários serviços que pedem página própria ou quando o site precisa se ligar à agenda, ao CRM ou ao estoque. O diagnóstico da V2O5 é gratuito, leva 45 minutos e serve para escolher o pacote que cabe.",
+      fechamento: [
+        "Se você ainda não sabe qual pacote cabe, o [diagnóstico](/diagnostico) da V2O5 é gratuito, leva 45 minutos e termina com a recomendação por escrito.",
       ],
     },
   ],
   perguntas: [
     {
       pergunta: "Quanto custa um site simples para pequena empresa?",
-      resposta: `Na V2O5, a ${LANDING.nome}, com uma página comercial e o WhatsApp funcionando, custa ${precoEmTexto(LANDING.preco)}. O ${PERSONALIZADO.nome}, com até seis páginas, custa ${precoEmTexto(PERSONALIZADO.preco)}.`,
+      resposta: `Feito por profissional, um site simples custa de R$ 400 a R$ 2.000 no Brasil, pelo guia de preços da Cronoshare de janeiro de 2026. Na V2O5, a ${LANDING.nome} custa ${precoEmTexto(LANDING.preco)} e o ${PERSONALIZADO.nome}, com até seis páginas, ${precoEmTexto(PERSONALIZADO.preco)}.`,
     },
     {
       pergunta: "Quanto custa manter um site por mês?",
-      resposta: `Na V2O5, o ${CUIDADO_TECNICO.nome} custa ${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com hospedagem, SSL, backup e até 1 hora de suporte por mês. Domínio e e-mail são pagos à parte, ao provedor.`,
+      resposta: `O domínio .com.br custa R$ 40 por ano no Registro.br, e a hospedagem de entrada renova na faixa de R$ 23,99 por mês. Na V2O5, o ${CUIDADO_TECNICO.nome} custa ${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com hospedagem, SSL, backup e até 1 hora de suporte por mês.`,
     },
     {
-      pergunta: "Site barato vale a pena?",
+      pergunta: "Quanto tempo leva para criar um site?",
       resposta:
-        "Vale quando entrega o básico: rápido no celular, com o WhatsApp à mão e o domínio no nome da empresa. Sai caro depois quando o site fica preso a uma plataforma ou some junto com quem fez.",
+        "O prazo vai escrito na proposta e conta a partir do material completo: textos aprovados, fotos e acesso ao domínio. Depois da publicação, o Google pode levar de alguns dias a algumas semanas para rastrear as páginas novas.",
+    },
+    {
+      pergunta: "Preciso de site se já vendo pelo WhatsApp e pelo Instagram?",
+      resposta:
+        "Pela pesquisa TIC Empresas 2025, do Cetic.br, 53% das empresas de 10 a 49 pessoas têm site, e, entre as que venderam pela internet, 81% usaram o WhatsApp ou outro chat e 30% usaram o próprio site. O site entra quando o cliente procura o seu serviço no Google e precisa achar uma página sua com o botão do WhatsApp.",
     },
     {
       pergunta: "O site fica no meu nome?",
@@ -293,13 +439,34 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
     },
   ],
   fontes: [
+    { titulo: "Cronoshare: quanto custa criar um site (guia de preços de 30/01/2026)", url: CRONOSHARE },
+    { titulo: "Registro.br: preço do domínio .br", url: REGISTRO_BR },
+    { titulo: "Hostinger: planos de hospedagem de sites", url: HOSTINGER },
+    { titulo: "Google Workspace: preços das edições Business no Brasil", url: WORKSPACE },
+    { titulo: "Google Search Central: pedir ao Google para rastrear novamente", url: GOOGLE_RASTREIO },
+    { titulo: "Cetic.br, TIC Empresas 2025: canais de venda pela internet", url: TIC_CANAL },
+    { titulo: "Cetic.br, TIC Empresas 2025: empresas com website", url: TIC_SITE },
+    { titulo: "StatCounter: acesso por celular, computador e tablet no Brasil (em inglês)", url: STATCOUNTER },
+    { titulo: "Google e SOASTA: velocidade de página no celular, 2017 (em inglês)", url: GOOGLE_VELOCIDADE },
     { titulo: "Sites & Integrações: os pacotes e o que fica de fora", url: "/criacao-de-sites" },
     { titulo: "Continuidade: o Cuidado Técnico e os outros planos mensais", url: "/continuidade" },
     { titulo: "Case Motors Store: o site de estoque e os números lidos no banco da loja", url: "/cases/motors-store" },
   ],
+  precosDeTerceiros: [
+    { valor: "R$ 400", deQuem: "Cronoshare, faixa de site simples", url: CRONOSHARE },
+    { valor: "R$ 2.000", deQuem: "Cronoshare, teto de site simples e de landing page", url: CRONOSHARE },
+    { valor: "R$ 800", deQuem: "Cronoshare, piso de landing page", url: CRONOSHARE },
+    { valor: "R$ 2.500", deQuem: "Cronoshare, piso de site completo", url: CRONOSHARE },
+    { valor: "R$ 10.000", deQuem: "Cronoshare, teto de site completo", url: CRONOSHARE },
+    { valor: "R$ 40", deQuem: "Registro.br, domínio .br por ano", url: REGISTRO_BR },
+    { valor: "R$ 5,99", deQuem: "Hostinger, plano Single em promoção de 48 meses", url: HOSTINGER },
+    { valor: "R$ 23,99", deQuem: "Hostinger, renovação do plano Single", url: HOSTINGER },
+    { valor: "R$ 40,90", deQuem: "Google Workspace Business Starter, plano anual", url: WORKSPACE },
+    { valor: "R$ 49", deQuem: "Google Workspace Business Starter, plano flexível", url: WORKSPACE },
+  ],
   saida: { href: SITES.rota, texto: "Ver Sites & Integrações" },
   publicadoEm: null,
-  atualizadoEm: "2026-12-03",
+  atualizadoEm: "2026-12-04",
   rascunho: true,
 };
 
