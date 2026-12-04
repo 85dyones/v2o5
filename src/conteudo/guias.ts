@@ -97,13 +97,16 @@ const WHATSAPP_APARELHOS = "https://faq.whatsapp.com/395911122612120/?cms_platfo
 const OPENAI_PRECOS = "https://developers.openai.com/api/docs/pricing.md";
 const ANTHROPIC_PRECOS = "https://platform.claude.com/docs/en/about-claude/pricing";
 const OPINION_BOX = "https://blog.opinionbox.com/pesquisa-whatsapp-no-brasil/";
+const WHATSAPP_TERMOS = "https://www.whatsapp.com/legal/terms-of-service?lang=pt_br";
+const EVOLUTION_API = "https://raw.githubusercontent.com/evolution-foundation/evolution-api/main/README.md";
+const KLAVIYO_VERIFICACAO = "https://help.klaviyo.com/hc/en-us/articles/40116148219163";
 
 const CHATBOT_PARA_WHATSAPP: Guia = {
   slug: "chatbot-para-whatsapp",
   rota: "/guias/chatbot-para-whatsapp",
   titulo: "Chatbot para WhatsApp ou agente de IA: o que muda",
   descricao:
-    "Chatbot de menu ou agente de IA no WhatsApp: quando cada um resolve, quanto custa por mês, como é a implantação e o que a regra de 2026 permite no seu número.",
+    "Chatbot de menu ou agente de IA no WhatsApp: quando cada um resolve, API oficial ou não oficial, quanto custa por mês e quanto tempo leva para entrar no ar.",
   h1: "Chatbot para WhatsApp ou agente de IA: o que muda para o seu negócio",
   palavraChave: "chatbot whatsapp",
   resposta:
@@ -130,10 +133,35 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
         "Opinion Box, pesquisa WhatsApp no Brasil 2026, publicada em 05/10/2026; Sistema de atendimento da serventia, lido em 14/10/2026. Banco de dados da Motors Store, lido em 17/11/2026.",
     },
     {
+      id: "api-oficial-ou-nao-oficial",
+      titulo: "API oficial ou não oficial: como o número se liga ao WhatsApp",
+      paragrafos: [
+        "Para responder sozinho, o agente precisa de uma ponte entre o seu número e o WhatsApp. Existem dois caminhos: a API oficial, oferecida pela Meta, e as conexões não oficiais, que funcionam como um WhatsApp Web ligado ao celular. A Evolution API, ferramenta de código aberto que a V2O5 usa nos dois cases, trabalha dos dois jeitos, e a escolha depende do caso.",
+      ],
+      tabela: {
+        legenda: "Diferenças entre a API oficial da Meta e uma conexão não oficial pelo WhatsApp Web",
+        colunas: ["Ponto", "API oficial (Meta)", "Não oficial (WhatsApp Web)"],
+        linhas: [
+          ["Como liga", "Pela Cloud API, com um portfólio empresarial na Meta", "Lendo o QR code com o celular, como num aparelho conectado"],
+          ["Custo das mensagens", "A Meta cobra por mensagem, com as primeiras mil de atendimento grátis no mês", "Sem cobrança por mensagem; entra o custo do servidor que mantém a conexão"],
+          ["Mensagens que a empresa inicia", "Por modelos aprovados pela Meta, com botões e listas", "Sem modelos aprovados, e disparo em massa fere os termos do WhatsApp"],
+          ["Risco para o número", "Baixo, dentro das regras da Meta", "O número pode ser bloqueado, porque os termos proíbem mensagens automáticas"],
+          ["Tempo para ligar", "Dias, por causa da conta e da verificação da empresa", "Minutos, depois que o servidor está no ar"],
+          ["Quando faz sentido", "Volume alto, mensagens ativas ou um número que a empresa não pode perder", "Atendimento de entrada em volume baixo, ou um teste antes de migrar"],
+        ],
+      },
+      fechamento: [
+        "A conexão não oficial é mais rápida de ligar e não paga mensagem, mas fica fora do que o WhatsApp permite: os termos de serviço proíbem acessar o aplicativo por meios automatizados e enviar mensagens automáticas ou em massa. Na V2O5, ela só entra em atendimento de entrada, sem disparos, e a proposta diz qual das duas vai ser usada e por quê.",
+        "Antes de contratar, vale perguntar por qual das duas o número se liga e o que acontece se a conexão cair, de onde saem as respostas e o que o agente faz quando não sabe, como a conversa passa para uma pessoa com o histórico inteiro, onde fica o registro de cada cliente e quem ajusta o roteiro depois da entrega.",
+      ],
+      fonte:
+        "Termos de Serviço do WhatsApp, em vigor desde 04/01/2021; README da Evolution API. Consultados em 04/12/2026.",
+    },
+    {
       id: "quanto-custa-por-mes",
       titulo: "Quanto custa por mês, além da implantação",
       paragrafos: [
-        "Pela API oficial do WhatsApp, a conta de todo mês tem duas partes que não dependem de quem monta o agente: as mensagens, cobradas pela Meta, e o uso da IA, cobrado pelo provedor do modelo. Os valores abaixo são os publicados por eles.",
+        "Pela API oficial do WhatsApp, a conta de todo mês tem duas partes que não dependem de quem monta o agente: as mensagens, cobradas pela Meta, e o uso da IA, cobrado pelo provedor do modelo. Na conexão não oficial, a mensagem sai da conta e entra o servidor. Os valores abaixo são os publicados por eles.",
       ],
       tabela: {
         legenda: "Custos mensais de um agente de IA no WhatsApp, com valores consultados em 04/12/2026",
@@ -142,6 +170,7 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
           ["Respostas às conversas que o cliente começa", "As primeiras 1.000 mensagens do mês são grátis em cada número; a partir da 1.001ª, US$ 0,0068 por mensagem para o Brasil", "Meta"],
           ["Mensagens que a empresa envia por modelo aprovado: lembrete, confirmação, promoção", "Utilidade, US$ 0,0068 por mensagem; marketing tem tabela própria, por país", "Meta"],
           ["Uso da IA", "Cerca de US$ 0,004 por conversa de dez trocas num modelo de baixo custo, ou US$ 3,75 a cada mil conversas", "Provedor do modelo de IA"],
+          ["Servidor da conexão não oficial", "O plano mensal da hospedagem, sem custo por mensagem", "Empresa de hospedagem"],
           ["Acompanhamento e ajustes do agente", `Opcional: ${MONITORADAS.nome}, ${mensalEmTexto(MONITORADAS.mensal)}, ou ${EVOLUCAO.nome}, ${mensalEmTexto(EVOLUCAO.mensal)}`, "V2O5"],
         ],
       },
@@ -154,22 +183,26 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
     {
       id: "como-e-a-implantacao",
       titulo: "Como é a implantação, passo a passo",
-      paragrafos: ["Um agente que responde bem depende mais da preparação que da tecnologia. Na V2O5, a implantação segue estas etapas:"],
-      lista: {
-        numerada: true,
-        itens: [
-          "Diagnóstico de 45 minutos, gratuito: o que a equipe responde hoje, quantas vezes por dia e em que ponto o cliente desiste.",
-          "Levantamento: você manda as perguntas que mais chegam, os preços, os horários e as regras do negócio e, se puder, conversas reais exportadas do WhatsApp. É daí que sai a base de conhecimento.",
-          "Conta e número na Meta: a empresa precisa de um portfólio empresarial e de um número com nome de exibição que não esteja em uso no aplicativo do WhatsApp, ou que saia dele antes. A conta nova começa podendo iniciar conversa com até 250 pessoas por dia, e a verificação da empresa ajuda a subir esse limite.",
-          "Base e roteiro: escritos no tom da empresa e aprovados por você, com o que o agente não responde e quando ele chama uma pessoa.",
-          "Teste com a equipe: o agente roda num número de teste da V2O5 até a equipe aprovar as respostas.",
-          "No ar: o agente entra no número oficial, a equipe é treinada e a primeira rodada de ajustes usa as conversas reais.",
+      paragrafos: [
+        "Um agente que responde bem depende mais da preparação que da tecnologia. Na V2O5, a implantação segue estas etapas, com os prazos típicos de um atendimento de porte pequeno, contados em dias úteis:",
+      ],
+      tabela: {
+        legenda: "Etapas da implantação de um agente de IA no WhatsApp e prazo típico de cada uma",
+        colunas: ["Etapa", "O que acontece", "Prazo típico"],
+        linhas: [
+          ["1. Diagnóstico", "Conversa gratuita de 45 minutos: o que a equipe responde hoje, quantas vezes por dia e em que ponto o cliente desiste", "Uma conversa"],
+          ["2. Levantamento", "Você manda as perguntas que mais chegam, preços, horários, regras e, se puder, conversas reais exportadas do WhatsApp", "3 a 5 dias, conforme o material chega"],
+          ["3. Conexão do número", "Na API oficial: portfólio empresarial, número com nome de exibição e verificação da empresa. Na não oficial: servidor e leitura do QR code", "Corre junto com as etapas 2 a 4; na oficial, a verificação pode levar até 14 dias"],
+          ["4. Base e roteiro", "Escritos no tom da empresa e aprovados por você, com o que o agente não responde e quando chama uma pessoa", "3 a 5 dias"],
+          ["5. Teste com a equipe", "O agente roda num número de teste da V2O5 até a equipe aprovar as respostas", "5 a 7 dias"],
+          ["6. No ar e primeiros ajustes", "O agente entra no número da empresa, a equipe é treinada e as conversas reais corrigem o roteiro", "1 dia para entrar, ajustes nas 2 semanas seguintes"],
         ],
       },
       fechamento: [
-        "O que mais atrasa costuma ser o material da segunda etapa e a conta na Meta, que pede documentos da empresa. O prazo de cada etapa vai escrito na proposta.",
+        "Somando as etapas, o agente costuma entrar no ar de três a quatro semanas depois do diagnóstico. O que mais atrasa é o material da segunda etapa e, na API oficial, a verificação da empresa, que pede documentos. Na conta oficial nova, a empresa começa podendo iniciar conversa com até 250 pessoas por dia, e a verificação ajuda a subir esse limite. O prazo fechado vai escrito na proposta.",
       ],
-      fonte: "Meta, documentação de números e de limites de mensagens da API do WhatsApp, atualizada em 21/05/2026 e consultada em 04/12/2026.",
+      fonte:
+        "Meta, documentação de números e de limites de mensagens da API do WhatsApp, atualizada em 21/05/2026; Klaviyo, central de ajuda sobre a verificação da empresa na Meta, que cita até 14 dias úteis, atualizada em 03/11/2026. Consultadas em 04/12/2026.",
     },
     {
       id: "regra-do-whatsapp",
@@ -179,24 +212,6 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
         "No agente que atende os clientes de um negócio, a IA serve ao atendimento sobre produtos, horários e pedidos. Pelos termos, a proibição vale só quando a IA é a função principal oferecida.",
       ],
       fonte: "Termos da Solução Empresarial do WhatsApp, da Meta, modificados em 06/03/2026 e consultados em 02/12/2026.",
-    },
-    {
-      id: "antes-de-contratar",
-      titulo: "O que perguntar antes de contratar",
-      paragrafos: [
-        "A conexão pode ser pela API oficial do WhatsApp, oferecida pela Meta, ou por ferramentas como a Evolution API, que a V2O5 usa nos dois cases. Vale saber qual é a sua, porque cada uma tem regras e custos diferentes.",
-        "Cinco perguntas mostram se o atendimento vai ajudar o cliente ou travar a conversa:",
-      ],
-      lista: {
-        numerada: true,
-        itens: [
-          "Por onde o número se liga ao WhatsApp, e o que acontece se a conexão cair?",
-          "De onde saem as respostas, e o que o agente faz quando não sabe?",
-          "Como a conversa passa para uma pessoa da equipe, e ela recebe o histórico inteiro?",
-          "Onde fica o registro de cada cliente: numa planilha, num CRM ou só no celular?",
-          "Quem ajusta o roteiro depois da entrega, e quanto custam por mês o uso da IA e as mensagens do WhatsApp?",
-        ],
-      },
     },
     {
       id: "sozinho-ou-com-ajuda",
@@ -242,7 +257,7 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
     {
       pergunta: "Quanto tempo leva para colocar um agente no ar?",
       resposta:
-        "Depende de duas coisas: o material do negócio (perguntas, preços e regras) e a conta na Meta, que pede documentos da empresa. O prazo vai na proposta, e o agente só entra no número oficial depois que a equipe aprova as respostas no número de teste.",
+        "Costuma levar de três a quatro semanas depois do diagnóstico, se o material do negócio (perguntas, preços e regras) chega no prazo. Na API oficial, a verificação da empresa pela Meta pode levar até 14 dias úteis, mas corre junto com as outras etapas, e o agente só entra no número depois que a equipe aprova as respostas no teste.",
     },
   ],
   fontes: [
@@ -256,6 +271,9 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
     { titulo: "OpenAI: preços da API (em inglês)", url: OPENAI_PRECOS },
     { titulo: "Anthropic: preços da API (em inglês)", url: ANTHROPIC_PRECOS },
     { titulo: "Opinion Box: pesquisa WhatsApp no Brasil 2026", url: OPINION_BOX },
+    { titulo: "WhatsApp: Termos de Serviço", url: WHATSAPP_TERMOS },
+    { titulo: "Evolution API: README do projeto (em inglês)", url: EVOLUTION_API },
+    { titulo: "Klaviyo: verificação da empresa na Meta (em inglês)", url: KLAVIYO_VERIFICACAO },
     { titulo: "Case Motors Store: o agente Ney e os números lidos no banco da loja", url: "/cases/motors-store" },
     { titulo: "Case 16ª Vara Cível: a triagem de menu e as contagens do sistema de atendimento", url: "/cases/16-vara-civel" },
   ],
@@ -289,7 +307,7 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
   rota: "/guias/quanto-custa-criar-um-site",
   titulo: "Quanto custa criar um site em Curitiba: o que entra no preço",
   descricao:
-    "Quanto custa criar um site para pequeno negócio em Curitiba: as faixas do mercado, os custos de todo ano, como é a entrega e o que perguntar antes de fechar.",
+    "Quanto custa criar um site para pequeno negócio em Curitiba: as faixas do mercado, os custos de todo ano, quanto tempo leva e o que perguntar antes de fechar.",
   h1: "Quanto custa criar um site em Curitiba",
   palavraChave: "quanto custa criar um site",
   resposta: `No mercado brasileiro, um site simples feito por profissional sai de R$ 400 a R$ 2.000 e um site completo, de R$ 2.500 a R$ 10.000, e a diferença está nas páginas, nos textos e na ligação com outros sistemas. Na V2O5, ${PRECOS_DE_SITES}, com domínio, e-mail e manutenção pagos à parte.`,
@@ -358,21 +376,23 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
       id: "como-e-a-entrega",
       titulo: "Do orçamento ao site no ar: como é a entrega",
       paragrafos: [
-        "Um site institucional passa pelas mesmas etapas em qualquer fornecedor sério. Na V2O5, elas são estas, com o que depende de você em cada uma:",
+        "Um site institucional passa pelas mesmas etapas em qualquer fornecedor sério. Na V2O5, elas são estas, com o que depende de você em cada uma e o prazo típico de um Site Personalizado, em dias úteis:",
       ],
-      lista: {
-        numerada: true,
-        itens: [
-          "Diagnóstico, de 45 minutos e gratuito: o que a empresa vende, como o cliente procura e quais sistemas ela já usa.",
-          "Proposta por escrito: o pacote, a lista de páginas, o que fica de fora, o prazo e o valor. A lista de páginas sai das buscas reais do seu serviço.",
-          "Material e acessos: você manda logo, fotos, a descrição dos serviços e o acesso ao domínio. É a etapa que mais atrasa um site, porque depende da agenda do dono.",
-          "Textos e estrutura: os textos são escritos e passam pela sua aprovação antes do visual.",
-          "Construção num endereço de teste: o site é medido no celular, o formulário e o WhatsApp são testados, e você tem duas rodadas de revisão.",
-          "Publicação: o domínio passa a apontar para o site novo, o site é enviado ao Google Search Console e ligado ao Perfil da Empresa no Google.",
+      tabela: {
+        legenda: "Etapas da entrega de um site e prazo típico de cada uma, no Site Personalizado",
+        colunas: ["Etapa", "O que acontece", "Prazo típico"],
+        linhas: [
+          ["1. Diagnóstico", "Conversa gratuita de 45 minutos: o que a empresa vende, como o cliente procura e quais sistemas ela já usa", "Uma conversa"],
+          ["2. Proposta", "Por escrito: o pacote, a lista de páginas tirada das buscas reais do seu serviço, o que fica de fora, o prazo e o valor", "2 a 3 dias"],
+          ["3. Material e acessos", "Você manda logo, fotos, a descrição dos serviços e o acesso ao domínio", "Depende de você, e o prazo da entrega conta a partir daqui"],
+          ["4. Textos e estrutura", "Os textos são escritos e passam pela sua aprovação antes do visual", "5 a 7 dias"],
+          ["5. Construção e revisões", "O site é montado num endereço de teste, medido no celular, com formulário e WhatsApp testados e duas rodadas de revisão", "7 a 10 dias"],
+          ["6. Publicação", "O domínio passa a apontar para o site novo, que é enviado ao Google Search Console e ligado ao Perfil da Empresa no Google", "1 a 2 dias"],
         ],
       },
       fechamento: [
-        "O prazo da proposta conta a partir do material completo. Depois da publicação, o Google ainda precisa rastrear as páginas novas antes de mostrá-las na busca, e pela documentação dele isso pode levar de alguns dias a algumas semanas.",
+        "Somando, um Site Personalizado costuma ir ao ar de três a quatro semanas depois do material completo. A Landing Page, com uma página, leva de uma a duas semanas, e o Site Conectado, de seis a oito, porque a integração depende do acesso e da documentação do outro sistema. O material da terceira etapa é o que mais atrasa um site, e o prazo fechado vai escrito na proposta.",
+        "Depois da publicação, o Google ainda precisa rastrear as páginas novas antes de mostrá-las na busca, e pela documentação dele isso pode levar de alguns dias a algumas semanas.",
       ],
       fonte: "Google Search Central, \"Pedir ao Google para rastrear novamente\", atualizada em 31/12/2025 e consultada em 04/12/2026.",
     },
@@ -425,7 +445,7 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
     {
       pergunta: "Quanto tempo leva para criar um site?",
       resposta:
-        "O prazo vai escrito na proposta e conta a partir do material completo: textos aprovados, fotos e acesso ao domínio. Depois da publicação, o Google pode levar de alguns dias a algumas semanas para rastrear as páginas novas.",
+        "Na V2O5, a Landing Page costuma levar de uma a duas semanas, o Site Personalizado de três a quatro e o Site Conectado de seis a oito, contados a partir do material completo: fotos, descrição dos serviços e acesso ao domínio. Depois da publicação, o Google pode levar de alguns dias a algumas semanas para rastrear as páginas novas.",
     },
     {
       pergunta: "Preciso de site se já vendo pelo WhatsApp e pelo Instagram?",

@@ -102,7 +102,7 @@ const FOCO_EM_PEQUENOS_NEGOCIOS: PostDoBlog = {
         itens: [
           "Diagnóstico gratuito de 45 minutos: eu olho o Google, o site e o WhatsApp do negócio e digo onde ele perde cliente primeiro.",
           "Proposta por escrito: a solução, o que entra, o que fica de fora, o prazo e o valor. Se não fizer sentido seguir, a conversa termina ali.",
-          "Implantação em etapas, com a sua aprovação em cada uma. Site e agente rodam num endereço ou num número de teste antes de ir ao ar.",
+          "Implantação em etapas, com a sua aprovação em cada uma. Site e agente rodam num endereço ou num número de teste antes de ir ao ar. Uma landing page costuma ficar pronta em uma a duas semanas, e um agente de IA, em três a quatro.",
           "Entrega com treinamento da equipe e uma rodada de ajustes com o uso real.",
           "Continuidade, se você quiser: planos mensais opcionais, com horas e prazo de resposta escritos.",
         ],
