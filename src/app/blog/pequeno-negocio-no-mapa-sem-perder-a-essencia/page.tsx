@@ -3,7 +3,7 @@ import PaginaDePost from "@/components/blog/PaginaDePost";
 import { postDa } from "@/conteudo/blog";
 import { metadataDa } from "@/conteudo/paginas";
 
-const POST = postDa("v2o5-agora-digitaliza-pequenos-negocios");
+const POST = postDa("pequeno-negocio-no-mapa-sem-perder-a-essencia");
 
 export const metadata = metadataDa(POST.rota);
 

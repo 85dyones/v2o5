@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { POSTS, postDa, type PostDoBlog } from "@/conteudo/blog";
 import { pedacosDo, textoDo } from "@/conteudo/guias";
-import { ofertaDa, PLANOS_DE_CONTINUIDADE, VALORES_PUBLICOS } from "@/conteudo/ofertas";
+import { ofertaDa, VALORES_PUBLICOS } from "@/conteudo/ofertas";
 import { metadataDa, PAGINAS, paginaDa } from "@/conteudo/paginas";
-import { BRL, mensalEmTexto, precoEmTexto } from "@/conteudo/precos";
+import { BRL } from "@/conteudo/precos";
 import { contextoDaPagina } from "@/lib/medicao";
 import { grafoDoPost, ID_DO_FUNDADOR } from "@/lib/schema";
 import { REDIRECIONAMENTOS_DO_WORDPRESS } from "../next.config";
@@ -127,28 +127,22 @@ describe("blog", () => {
   });
 });
 
-describe("post da mudança de foco", () => {
-  const p = postDa("v2o5-agora-digitaliza-pequenos-negocios");
+// 04/12/2026: o Dyones deu o tom do post. O foco continua sendo digitalizar,
+// com posicionamento, o negócio no mapa e as ferramentas de hoje sem perder a
+// essência. O post não traz tabela de preços.
+describe("post do foco: no mapa, sem perder a essência", () => {
+  const p = postDa("pequeno-negocio-no-mapa-sem-perder-a-essencia");
   const texto = textoDoPost(p);
 
-  it("os preços de entrada e o Cuidado Técnico saem da tabela de ofertas", () => {
-    const [presenca] = ofertaDa("presenca").pacotes;
-    const [landing] = ofertaDa("sites").pacotes;
-    const [atendimento] = ofertaDa("atendimento").pacotes;
-    const cuidado = PLANOS_DE_CONTINUIDADE.find((x) => x.nome === "Cuidado Técnico")!;
-    expect(texto).toContain(`${presenca.nome} sai ${precoEmTexto(presenca.preco)}`);
-    expect(texto).toContain(`${landing.nome}, ${precoEmTexto(landing.preco)}`);
-    expect(texto).toContain(`${atendimento.nome}, ${precoEmTexto(atendimento.preco)}`);
-    expect(texto).toContain(mensalEmTexto(cuidado.mensal));
+  it("fala de posicionamento, de estar no mapa e das ferramentas sem perder a essência", () => {
+    expect(p.secoes.map((s) => s.id)).toEqual(["o-que-torna-unico", "posicionamento", "no-mapa", "ferramentas-sem-perder-a-essencia", "como-comeca"]);
+    expect(texto).toMatch(/posicionamento/i);
+    expect(texto).toMatch(/inteligência artificial/);
   });
 
-  it("as três soluções aparecem na ordem do caminho do cliente, cada uma com o link da sua página", () => {
-    const itens = p.secoes.find((s) => s.id === "tres-solucoes")!.lista!.itens.map((i) => pedacosDo(i).find((x) => "href" in x));
-    expect(itens.map((x) => x && "href" in x && x.href)).toEqual((["presenca", "sites", "atendimento"] as const).map((id) => ofertaDa(id).rota));
-  });
-
-  it("os aposentados não voltam como oferta", () => {
-    expect(texto).not.toMatch(/Sprint Avançado/);
-    expect(texto).toMatch(/Saíram da vitrine o Sprint de Eficiência, a Presença Assistida e a gestão de anúncios/);
+  it("cada solução aparece com o link da sua página, e o post não traz preço", () => {
+    const hrefs = p.secoes.flatMap((s) => [...s.paragrafos, ...(s.fechamento ?? [])]).flatMap((t) => pedacosDo(t)).flatMap((x) => ("href" in x ? [x.href] : []));
+    for (const id of ["presenca", "sites", "atendimento"] as const) expect(hrefs).toContain(ofertaDa(id).rota);
+    expect(texto).not.toMatch(/R\$/);
   });
 });
