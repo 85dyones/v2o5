@@ -1,5 +1,6 @@
 import { HUB_AUTOMOTIVO } from "@/conteudo/automotivo";
 import { CASE_16VC, CASE_MOTORS } from "@/conteudo/case";
+import type { Guia } from "@/conteudo/guias";
 import { SOBRE } from "@/conteudo/sobre";
 import { solucaoDa } from "@/conteudo/solucoes";
 import { ASSINATURA, EMPRESA, PERGUNTAS, PILARES, VISAO_360 } from "@/conteudo/home";
@@ -233,6 +234,44 @@ export function grafoDoCase(): No {
   return {
     "@context": "https://schema.org",
     "@graph": [ref(ID_DA_ORGANIZACAO), fundador(), trilha(CASE_MOTORS.rota), artigoDoCase()],
+  };
+}
+
+/** Trilha Início › Guias › guia: o guia mora dentro do hub `/guias`. */
+export function trilhaDoGuia(guia: Guia): No {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${SITE_URL}${guia.rota}#trilha`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: paginaDa("/guias").titulo, item: `${SITE_URL}/guias` },
+      { "@type": "ListItem", position: 3, name: paginaDa(guia.rota).titulo, item: `${SITE_URL}${guia.rota}` },
+    ],
+  };
+}
+
+/** O guia como artigo assinado pelo fundador (01/12/2026). Rascunho ainda sem `datePublished`. */
+export function artigoDoGuia(guia: Guia): No {
+  const p = paginaDa(guia.rota);
+  return {
+    "@type": "Article",
+    "@id": `${SITE_URL}${guia.rota}#artigo`,
+    headline: guia.h1,
+    description: p.descricao,
+    inLanguage: "pt-BR",
+    keywords: guia.palavraChave,
+    ...(guia.publicadoEm ? { datePublished: guia.publicadoEm } : {}),
+    dateModified: guia.atualizadoEm,
+    mainEntityOfPage: `${SITE_URL}${guia.rota}`,
+    author: ref(ID_DO_FUNDADOR),
+    publisher: ref(ID_DA_ORGANIZACAO),
+  };
+}
+
+export function grafoDoGuia(guia: Guia): No {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [ref(ID_DA_ORGANIZACAO), fundador(), trilhaDoGuia(guia), artigoDoGuia(guia), perguntas(guia.rota, guia.perguntas)],
   };
 }
 
