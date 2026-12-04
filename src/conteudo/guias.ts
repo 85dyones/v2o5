@@ -507,7 +507,178 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
   rascunho: true,
 };
 
-export const GUIAS: Guia[] = [CHATBOT_PARA_WHATSAPP, QUANTO_CUSTA_UM_SITE];
+const PRESENCA = ofertaDa("presenca");
+
+const GOOGLE_CLASSIFICACAO = "https://support.google.com/business/answer/7091?hl=pt-BR";
+const GOOGLE_INSCRICAO = "https://support.google.com/business/answer/10514137?hl=pt-BR";
+const GOOGLE_VERIFICACAO = "https://support.google.com/business/answer/7107242?hl=pt-BR";
+const GOOGLE_CATEGORIA = "https://support.google.com/business/answer/7249669?hl=pt-BR";
+const GOOGLE_DIRETRIZES = "https://support.google.com/business/answer/3038177?hl=pt-BR";
+const GOOGLE_AREA_DE_COBERTURA = "https://support.google.com/business/answer/9157481?hl=pt-BR";
+const GOOGLE_SERVICOS = "https://support.google.com/business/answer/9455399?hl=pt-BR";
+const GOOGLE_PROTECAO = "https://support.google.com/business/answer/14509283?hl=pt-BR";
+const BRIGHTLOCAL_AVALIACOES = "https://www.brightlocal.com/research/local-consumer-review-survey/";
+
+/**
+ * Guia 3 da pauta (04/12/2026): como aparecer no Google Maps. Tudo o que o
+ * Google faz ou exige vem da Central de Ajuda do Perfil da Empresa, lida em
+ * 04/12/2026. Sem número medido de cliente, o exemplo é marcado como ilustrativo.
+ */
+const COMO_APARECER_NO_GOOGLE_MAPS: Guia = {
+  slug: "como-aparecer-no-google-maps",
+  rota: "/guias/como-aparecer-no-google-maps",
+  titulo: "Como aparecer no Google Maps em Curitiba",
+  descricao:
+    "Como aparecer no Google Maps: criar e verificar o Perfil da Empresa, escolher a categoria certa e entender o que faz o Google mostrar o seu negócio no mapa.",
+  h1: "Como aparecer no Google Maps em Curitiba",
+  palavraChave: "como aparecer no google maps",
+  resposta:
+    "Para aparecer no Google Maps, o negócio precisa de um Perfil da Empresa no Google criado, verificado e com as informações completas, e isso é gratuito. Depois disso, a posição no mapa depende de três critérios que o próprio Google declara: o quanto o perfil combina com a busca, a distância de quem procura e o quanto a empresa é conhecida, o que inclui as avaliações.",
+  secoes: [
+    {
+      id: "como-o-google-escolhe",
+      titulo: "Como o Google decide quem aparece no mapa",
+      paragrafos: [
+        "Quem busca \"eletricista\" ou \"pizzaria perto de mim\" vê primeiro um mapa com algumas empresas e só depois a lista de sites. A Central de Ajuda do Google explica que esse resultado local se baseia principalmente em três critérios, e diz também que não há como pedir ou pagar por uma posição melhor nele.",
+      ],
+      tabela: {
+        legenda: "Os três critérios do resultado local no Google e o que o dono do negócio controla em cada um",
+        colunas: ["Critério", "O que o Google olha", "O que você controla"],
+        linhas: [
+          ["Relevância", "Se o perfil combina com o que a pessoa buscou", "Categoria certa, serviços listados e informações completas e corretas"],
+          ["Distância", "Quão perto a empresa está de quem busca ou do lugar citado na busca", "Endereço exato, ou as regiões atendidas bem definidas"],
+          ["Destaque", "O quanto a empresa é conhecida, contando avaliações, notas e links de outros sites para ela", "Avaliações recentes, respostas a cada uma e sites que falam do negócio"],
+        ],
+      },
+      fechamento: [
+        "A distância você não muda, mas os outros dois critérios dependem quase só do cuidado com o perfil. O Google também diz que empresa verificada tem mais chance de aparecer e que as categorias escolhidas afetam a classificação.",
+      ],
+      fonte: "Central de Ajuda do Perfil da Empresa no Google: dicas para melhorar a classificação local e gerenciar a categoria, lidas em 04/12/2026.",
+    },
+    {
+      id: "criar-e-verificar",
+      titulo: "Passo a passo: criar e verificar o Perfil da Empresa",
+      paragrafos: [
+        "O Perfil da Empresa é o antigo Google Meu Negócio. Montar e verificar é gratuito e leva sete passos:",
+      ],
+      lista: {
+        numerada: true,
+        itens: [
+          "Procure o nome do negócio no Google e no Maps antes de criar. Se o perfil já existir, peça a propriedade a quem gerencia, porque o Google pode suspender a conta que mantém mais de um perfil para a mesma empresa na mesma região.",
+          "Entre com uma conta do Google que fique com a empresa, e dê acesso aos outros pelo próprio perfil, cada um no seu papel, para não depender da conta pessoal de quem pode sair.",
+          "Escreva o nome real do negócio, do jeito que aparece na fachada, nas notas e nas redes. As diretrizes proíbem incluir slogan, serviço, bairro, telefone ou horário no nome.",
+          "Escolha a categoria principal mais específica da lista, como \"Salão de manicure\" em vez de \"Salão\". Mudar a categoria depois pode pedir uma nova verificação.",
+          "Diga se o cliente vai até um endereço seu. Se não vai, deixe o endereço oculto e informe as regiões que você atende, como mostra a próxima seção.",
+          "Preencha telefone, site, horário de funcionamento, horários especiais de feriado, serviços, fotos e vídeos.",
+          "Faça a verificação. O Google escolhe o método conforme o negócio e a região: vídeo, ligação ou SMS, e-mail ou cartão pelo correio.",
+        ],
+      },
+      fechamento: [
+        "A análise da verificação leva até cinco dias úteis, e em casos raros mais tempo. Pelo correio, a maioria dos códigos chega em até 14 dias e vale por 30. Não peça um código novo enquanto espera, porque ele anula o anterior, e não mude nome, endereço ou categoria nesse meio tempo.",
+        "Na verificação por vídeo, é preciso estar no local, em horário de funcionamento, e mostrar onde fica o negócio, os equipamentos e algo que prove que você o administra, como a chave ou o caixa.",
+      ],
+      fonte:
+        "Central de Ajuda do Perfil da Empresa no Google: inscrição, verificação, categoria e diretrizes para representar a empresa, lidas em 04/12/2026.",
+    },
+    {
+      id: "sem-endereco",
+      titulo: "Sem loja aberta ao público também dá para aparecer",
+      paragrafos: [
+        "Quem atende na casa do cliente, faz entrega ou vende pelo WhatsApp entra no Google como empresa de serviço local. As diretrizes pedem que esse negócio não mostre o endereço, e o exemplo da própria ajuda é o encanador que administra a empresa de casa. No lugar do endereço, o perfil mostra as regiões atendidas.",
+        "As regiões são cidades, CEPs ou outras áreas escolhidas numa lista, até 20, e a área toda não deve passar de duas horas de carro a partir de onde o negócio fica. Caixa postal e escritório virtual não servem como endereço.",
+        "Um exemplo ilustrativo: uma eletricista que trabalha de casa, no Bacacheri, oculta o endereço e marca Curitiba, Colombo e Pinhais. Sem endereço à mostra, o que ela controla está nos outros dois critérios: a categoria \"Eletricista\", os serviços listados e as avaliações de quem já atendeu.",
+      ],
+      fonte: "Central de Ajuda do Perfil da Empresa no Google: diretrizes para representar a empresa e áreas de cobertura, lidas em 04/12/2026.",
+    },
+    {
+      id: "avaliacoes",
+      titulo: "Avaliações e respostas: o que pesa para quem escolhe",
+      paragrafos: [
+        "O Google conta as avaliações e as notas no critério de destaque, e quem compara empresas lê o que os clientes contaram. Na pesquisa de consumo local da BrightLocal de 2026, feita com consumidores dos Estados Unidos, 97% disseram ler avaliações de empresas locais, 74% consideram só as dos últimos três meses e 89% esperam que o dono responda.",
+        "Para a avaliação chegar sem forçar a barra:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Peça logo depois de um atendimento que deu certo, com o link direto para avaliar, enquanto a experiência está fresca.",
+          "Responda todas, as boas e as ruins, falando do caso de cada cliente. Na mesma pesquisa, metade dos consumidores disse desconfiar de resposta genérica.",
+          "Nunca compre avaliação nem peça para amigos avaliarem sem terem sido clientes. O Google remove engajamento falso e pode restringir o perfil.",
+        ],
+      },
+      fonte: "BrightLocal, Local Consumer Review Survey 2026, publicada em 11/02/2026 e lida em 04/12/2026; Central de Ajuda do Perfil da Empresa no Google, lida em 04/12/2026.",
+    },
+    {
+      id: "manter-atualizado",
+      titulo: "Depois de verificado: manter o perfil vivo",
+      paragrafos: [
+        "O Google afirma que empresa com informação completa e precisa tem mais chance de aparecer na busca local. Na prática, o perfil é uma vitrine que precisa de manutenção, e quatro cuidados fazem a maior diferença:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Horário certo o ano todo, com os horários especiais de feriado e de fim de ano lançados antes da data, para ninguém dar com a porta fechada.",
+          "Atributos que o cliente usa para decidir, como estacionamento, acessibilidade ou Wi-Fi, marcados na lista do próprio Google.",
+          "Fotos e vídeos reais da fachada, do ambiente, da equipe e do trabalho entregue, trocados quando algo muda.",
+          "Serviços listados com o nome que o cliente usa na busca. O Google diz que, quando alguém procura um serviço que você oferece, ele pode aparecer em destaque no perfil.",
+        ],
+      },
+      fechamento: [
+        "Cada mudança grande, como trocar de endereço ou de categoria, pode passar por nova análise do Google, então vale fazer uma por vez e conferir se entrou.",
+      ],
+      fonte: "Central de Ajuda do Perfil da Empresa no Google: classificação local, serviços e categoria, lidas em 04/12/2026.",
+    },
+    {
+      id: "sozinho-ou-com-ajuda",
+      titulo: "O que dá para fazer sozinho e quando chamar alguém",
+      paragrafos: [
+        "Criar, verificar e preencher o perfil dá para fazer sozinho, sem pagar nada ao Google. Desconfie de quem liga cobrando para manter ou verificar o perfil: o Google diz que nunca pede pagamento por isso nem pede código por telefone.",
+        "Vale chamar alguém quando o perfil foi criado por outra pessoa e ninguém tem o acesso, quando a verificação falha de novo, quando o perfil é suspenso ou quando ele está certo e mesmo assim não aparece no bairro. Nesses casos o trabalho passa pela categoria, pelos serviços, pelas avaliações e pelos sites que falam do negócio, e a [Presença Digital Local](/presenca-digital-local) cuida disso junto com o site e as redes.",
+        "Se quiser saber antes onde o seu perfil perde cliente, o [diagnóstico gratuito](/diagnostico) mostra o que corrigir primeiro.",
+      ],
+      fonte: "Central de Ajuda do Perfil da Empresa no Google: proteger o perfil, lida em 04/12/2026.",
+    },
+  ],
+  perguntas: [
+    {
+      pergunta: "Quanto custa aparecer no Google Maps?",
+      resposta:
+        "O Perfil da Empresa no Google é gratuito, e o Google diz que não dá para pagar por uma posição melhor no resultado local. O custo que pode existir é o de anúncio pago e o do tempo de quem cuida do perfil.",
+    },
+    {
+      pergunta: "Quanto tempo leva para o perfil ser verificado?",
+      resposta:
+        "A análise leva até cinco dias úteis, segundo o Google, e em casos raros mais tempo. Se o método for o cartão pelo correio, a maioria dos códigos chega em até 14 dias e vale por 30.",
+    },
+    {
+      pergunta: "Posso aparecer no Maps sem endereço comercial?",
+      resposta:
+        "Pode. Quem atende na casa do cliente oculta o endereço e informa até 20 regiões atendidas, numa área de até duas horas de carro. Caixa postal e escritório virtual não servem como endereço.",
+    },
+    {
+      pergunta: "Colocar o bairro ou o serviço no nome da empresa ajuda?",
+      resposta:
+        "As diretrizes do Google proíbem incluir serviço, local, telefone ou slogan no nome, que deve ser o nome real do negócio. O bairro entra nas regiões atendidas e o serviço entra na categoria e na lista de serviços.",
+    },
+  ],
+  fontes: [
+    { titulo: "Google, Dicas para melhorar sua classificação local no Google, lida em 04/12/2026", url: GOOGLE_CLASSIFICACAO },
+    { titulo: "Google, Fazer a inscrição no Perfil da Empresa, lida em 04/12/2026", url: GOOGLE_INSCRICAO },
+    { titulo: "Google, Verificar sua empresa no Google, lida em 04/12/2026", url: GOOGLE_VERIFICACAO },
+    { titulo: "Google, Gerenciar sua categoria de negócios, lida em 04/12/2026", url: GOOGLE_CATEGORIA },
+    { titulo: "Google, Diretrizes para representar sua empresa no Google, lida em 04/12/2026", url: GOOGLE_DIRETRIZES },
+    { titulo: "Google, Gerenciar as áreas de cobertura, lida em 04/12/2026", url: GOOGLE_AREA_DE_COBERTURA },
+    { titulo: "Google, Gerenciar seus serviços no Perfil da Empresa, lida em 04/12/2026", url: GOOGLE_SERVICOS },
+    { titulo: "Google, Ajude a proteger seu Perfil da Empresa no Google, lida em 04/12/2026", url: GOOGLE_PROTECAO },
+    { titulo: "BrightLocal, Local Consumer Review Survey 2026, publicada em 11/02/2026, lida em 04/12/2026", url: BRIGHTLOCAL_AVALIACOES },
+  ],
+  precosDeTerceiros: [],
+  saida: { href: PRESENCA.rota, texto: "Ver Presença Digital Local" },
+  publicadoEm: null,
+  atualizadoEm: "2026-12-04",
+  rascunho: true,
+};
+
+export const GUIAS: Guia[] = [CHATBOT_PARA_WHATSAPP, QUANTO_CUSTA_UM_SITE, COMO_APARECER_NO_GOOGLE_MAPS];
 
 export function guiaDa(slug: string): Guia {
   const guia = GUIAS.find((g) => g.slug === slug);
