@@ -551,7 +551,7 @@ const COMO_APARECER_NO_GOOGLE_MAPS: Guia = {
         ],
       },
       fechamento: [
-        "A distância você não muda, mas as outras duas colunas dependem quase só do cuidado com o perfil. O Google também diz que empresa verificada tem mais chance de aparecer e que as categorias escolhidas afetam a classificação.",
+        "A distância você não muda, mas os outros dois critérios dependem quase só do cuidado com o perfil. O Google também diz que empresa verificada tem mais chance de aparecer e que as categorias escolhidas afetam a classificação.",
       ],
       fonte: "Central de Ajuda do Perfil da Empresa no Google: dicas para melhorar a classificação local e gerenciar a categoria, lidas em 04/12/2026.",
     },
@@ -585,7 +585,7 @@ const COMO_APARECER_NO_GOOGLE_MAPS: Guia = {
       titulo: "Sem loja aberta ao público também dá para aparecer",
       paragrafos: [
         "Quem atende na casa do cliente, faz entrega ou vende pelo WhatsApp entra no Google como empresa de serviço local. As diretrizes pedem que esse negócio não mostre o endereço, e o exemplo da própria ajuda é o encanador que administra a empresa de casa. No lugar do endereço, o perfil mostra as regiões atendidas.",
-        "As regiões são cidades, CEPs ou bairros escolhidos numa lista, até 20, e a área toda não deve passar de duas horas de carro a partir de onde o negócio fica. Caixa postal e escritório virtual não servem como endereço.",
+        "As regiões são cidades, CEPs ou outras áreas escolhidas numa lista, até 20, e a área toda não deve passar de duas horas de carro a partir de onde o negócio fica. Caixa postal e escritório virtual não servem como endereço.",
         "Um exemplo ilustrativo: uma eletricista que trabalha de casa, no Bacacheri, oculta o endereço e marca Curitiba, Colombo e Pinhais. Sem endereço à mostra, o que ela controla está nos outros dois critérios: a categoria \"Eletricista\", os serviços listados e as avaliações de quem já atendeu.",
       ],
       fonte: "Central de Ajuda do Perfil da Empresa no Google: diretrizes para representar a empresa e áreas de cobertura, lidas em 04/12/2026.",
