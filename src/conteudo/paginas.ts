@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { POSTS } from "@/conteudo/blog";
 import { GUIAS } from "@/conteudo/guias";
 
 /**
@@ -143,6 +144,8 @@ export const PAGINAS: Pagina[] = [
   },
   // Um guia por rota (`guias.ts`, 01/12/2026); rascunho fica fora do índice.
   ...GUIAS.map((g) => ({ rota: g.rota, titulo: g.titulo, descricao: g.descricao, atualizadaEm: g.atualizadoEm, pronta: !g.rascunho })),
+  // Um post por rota (`blog.ts`, 03/12/2026), com a mesma regra do rascunho.
+  ...POSTS.map((p) => ({ rota: p.rota, titulo: p.titulo, descricao: p.descricao, atualizadaEm: p.atualizadoEm, pronta: !p.rascunho })),
   {
     rota: "/privacidade",
     titulo: "Política de privacidade",

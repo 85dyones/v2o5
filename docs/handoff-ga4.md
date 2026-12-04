@@ -35,7 +35,7 @@ O `page_view` de entrada sai da própria tag do GA4 e chega sem `page_type`, `se
 
 A tag manda o `page_view` automático quando processa o `gtag('js')` e não aplica parâmetro de `config` nem de `set`. Só chega o que vai no próprio evento. Por isso não vale mandar as três chaves vazias nas trocas de rota: nenhum parâmetro da entrada fica guardado para vazar no evento seguinte.
 
-**O que fazer no GA4.** Admin → Exibição de dados → Eventos → Modificar evento → Criar. O Google aplica as modificações no navegador, antes do envio. Elas valem para o `page_view` automático, levam cerca de uma hora para entrar e não mudam o passado. O limite é 50 modificações por propriedade; aqui são 15.
+**O que fazer no GA4.** Admin → Exibição de dados → Eventos → Modificar evento → Criar. O Google aplica as modificações no navegador, antes do envio. Elas valem para o `page_view` automático, levam cerca de uma hora para entrar e não mudam o passado. O limite é 50 modificações por propriedade; aqui são 16.
 
 Em cada linha da tabela, crie uma modificação:
 - condição 1: `event_name` é igual a `page_view`;
@@ -60,9 +60,12 @@ O valor que a regra põe é o mesmo que o site já manda nas trocas de rota (`co
 | Entrada Diagnóstico recebido | `^https://(www\.)?v2o5\.com\.br/diagnostico/recebido/?([?#].*)?$` | `recebido` | | |
 | Entrada Sobre | `^https://(www\.)?v2o5\.com\.br/sobre/?([?#].*)?$` | `sobre` | | |
 | Entrada Guias | `^https://(www\.)?v2o5\.com\.br/guias(/[^?#]*)?([?#].*)?$` | `guia` | | |
+| Entrada Blog | `^https://(www\.)?v2o5\.com\.br/blog/[^/?#]+/?([?#].*)?$` | `post` | | |
 | Entrada Privacidade | `^https://(www\.)?v2o5\.com\.br/privacidade/?([?#].*)?$` | `privacidade` | | |
 
 Desde 25/11/2026 (foco em pequenos negócios) a tabela tem 15 regras: saíram as do Sprint de Eficiência e do rastreamento, cujas rotas redirecionam, e a página do agente virou a do Atendimento com IA, com `service_line=atendimento`. Se as regras já estiverem criadas no GA4, troque o valor da regra do agente de `agente` para `atendimento` e apague as duas que saíram (sem isso elas só deixam de casar).
+
+Desde 03/12/2026 entra a 16ª, "Entrada Blog", para os posts em `/blog/<slug>` (`page_type=post`). Ela só precisa existir no GA4 quando o primeiro post for publicado: até lá os posts são rascunho e devolvem 404 em produção. O endereço `/blog` sozinho redireciona para `/guias` e não leva regra.
 
 A página de erro (`nao-encontrada`) fica sem regra: ela não tem endereço próprio, aparece no endereço que não existe. Endereço sem regra segue com "(not set)" na entrada.
 
