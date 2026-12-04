@@ -285,11 +285,6 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
 };
 
 const SITES = ofertaDa("sites");
-const [LANDING, PERSONALIZADO, CONECTADO] = SITES.pacotes;
-const CUIDADO_TECNICO = PLANOS_DE_CONTINUIDADE.find((p) => p.nome === "Cuidado Técnico")!;
-const PRECOS_DE_SITES = `a ${LANDING.nome} custa ${precoEmTexto(LANDING.preco)}, o ${PERSONALIZADO.nome}, ${precoEmTexto(PERSONALIZADO.preco)}, e o ${CONECTADO.nome}, ${precoEmTexto(CONECTADO.preco)}`;
-/** "Landing Page, R$ 1.900" */
-const pacoteEmTexto = (p: (typeof SITES.pacotes)[number]) => `${p.nome}, ${precoEmTexto(p.preco)}`;
 
 const CRONOSHARE = "https://www.cronoshare.com.br/quanto-custa/criar-site";
 const REGISTRO_BR = "https://registro.br/dominio/";
@@ -297,65 +292,123 @@ const HOSTINGER = "https://www.hostinger.com/br/hospedagem-de-sites";
 const WORKSPACE = "https://knowledge.workspace.google.com/admin/billing/ai-features-and-pricing-updates-for-google-workspace-business-editions?hl=pt-br";
 const STATCOUNTER = "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/brazil";
 const GOOGLE_VELOCIDADE = "https://www.thinkwithgoogle.com/_qs/documents/2453/64237_mobile-page-speed-new-industry-benchmarks_D2QxHYw.pdf";
-const PERFIL_VERIFICACAO = "https://support.google.com/business/answer/7107242?hl=pt-BR";
+const GOOGLE_VITAIS = "https://developers.google.com/search/docs/appearance/core-web-vitals";
 const GOOGLE_RASTREIO = "https://developers.google.com/search/docs/advanced/crawling/ask-google-to-recrawl?hl=pt-br";
-const TIC_SITE = "https://cetic.br/pt/tics/pesquisa/2025/empresas/B6/";
-const TIC_CANAL = "https://cetic.br/pt/tics/pesquisa/2025/empresas/E2C/";
+const PATCHSTACK = "https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/";
+const LETS_ENCRYPT = "https://letsencrypt.org/";
+const LGPD = "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm";
 
+/**
+ * Reescrito em 04/12/2026, a pedido do Dyones: o guia explica o que existe
+ * por trás de um site e o que pesa no custo, sem a tabela de pacotes da V2O5.
+ * Os preços da V2O5 ficam na página da saída (`/criacao-de-sites`).
+ */
 const QUANTO_CUSTA_UM_SITE: Guia = {
   slug: "quanto-custa-criar-um-site",
   rota: "/guias/quanto-custa-criar-um-site",
   titulo: "Quanto custa criar um site em Curitiba: o que entra no preço",
   descricao:
-    "Quanto custa criar um site para pequeno negócio em Curitiba: as faixas do mercado, os custos de todo ano, quanto tempo leva e o que perguntar antes de fechar.",
+    "Quanto custa criar um site: o que existe por trás de uma página e como integração, código, hospedagem e segurança mudam o preço, mesmo numa landing page.",
   h1: "Quanto custa criar um site em Curitiba",
   palavraChave: "quanto custa criar um site",
-  resposta: `No mercado brasileiro, um site simples feito por profissional sai de R$ 400 a R$ 2.000 e um site completo, de R$ 2.500 a R$ 10.000, e a diferença está nas páginas, nos textos e na ligação com outros sistemas. Na V2O5, ${PRECOS_DE_SITES}, com domínio, e-mail e manutenção pagos à parte.`,
+  resposta:
+    "O preço de um site depende menos da quantidade de páginas e mais do que roda por trás delas: hospedagem, integrações, qualidade do código, segurança e quem cuida do site depois que ele vai ao ar. Por isso duas landing pages com a mesma cara podem ter orçamentos bem diferentes, e a diferença costuma aparecer depois, em página lenta no celular, contato que não chega ou site invadido.",
   secoes: [
     {
-      id: "faixas-de-preco",
-      titulo: "Quanto custa no mercado e na V2O5",
+      id: "o-que-envolve",
+      titulo: "O que existe por trás de um site",
       paragrafos: [
-        "Os preços de site no Brasil variam muito porque \"site\" serve para nomear coisas diferentes: uma página única para uma oferta, um site institucional com uma página por serviço ou um site que puxa dados de outro sistema. A tabela compara as faixas que profissionais cobram no país com os pacotes da V2O5.",
+        "Quem visita vê textos, fotos e um botão de WhatsApp. Para isso funcionar todo dia, um site junta várias partes, e cada uma tem custo para montar e para manter:",
       ],
       tabela: {
-        legenda: "Faixas de preço de criação de site no Brasil e os pacotes da V2O5",
-        colunas: ["Tipo de site", "Faixa no mercado", "Na V2O5"],
+        legenda: "As partes de um site, o que cada uma faz e onde pesa no custo",
+        colunas: ["Parte", "O que faz", "Onde pesa no custo"],
         linhas: [
-          ["Landing page: uma página para um serviço ou uma oferta", "R$ 800 a R$ 2.000", pacoteEmTexto(LANDING)],
-          ["Site simples: poucas páginas, texto do cliente", "R$ 400 a R$ 2.000", "Sem pacote equivalente"],
-          ["Site completo: uma página por serviço, textos escritos para a busca", "R$ 2.500 a R$ 10.000", `${pacoteEmTexto(PERSONALIZADO)}, até seis páginas`],
-          ["Site ligado a um sistema: agenda, CRM, estoque ou catálogo", "Orçado caso a caso", pacoteEmTexto(CONECTADO)],
+          ["Domínio", "O endereço, como suaempresa.com.br, apontado para o site e para o e-mail", "Pouco: uma taxa por ano e a configuração inicial"],
+          ["Hospedagem", "O servidor que entrega o site a cada visita, do plano compartilhado ao servidor próprio", "Cresce com o número de visitas, com o que o site processa e com a garantia de ficar no ar"],
+          ["Código e design", "As páginas montadas para abrir rápido no celular e para serem fáceis de mudar depois", "Template pronto custa menos na entrada; código feito para o negócio custa mais e dá menos retrabalho"],
+          ["Conteúdo", "Os textos, as fotos e a lista de páginas pensada a partir do que o cliente procura", "Texto escrito para a busca dá mais trabalho que texto enviado pronto"],
+          ["Formulários e medição", "O contato que chega no lugar certo e o registro de onde veio cada cliente", "Cada destino e cada evento medido precisa ser configurado e testado"],
+          ["Integrações", "A ligação com agenda, CRM, estoque, pagamento ou WhatsApp", "É a parte que mais varia: depende da documentação e do acesso de cada sistema"],
+          ["Segurança e manutenção", "Certificado HTTPS, atualizações, cópias de segurança e alguém de olho se o site cair", "Continua enquanto o site existir"],
         ],
       },
       fechamento: [
-        "A faixa de baixo serve quando o negócio precisa de um endereço com telefone e WhatsApp e o próprio dono escreve os textos. O site começa a custar mais quando cada serviço ganha página própria, com texto pensado para o que o cliente digita no Google, e quando o site passa a gravar de onde veio cada contato.",
-        "O Site Conectado é o caso da [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba: o estoque entra sozinho do Revenda Mais, com 148 veículos sincronizados, e o site tem 26 guias publicados.",
+        "Quando um orçamento sai muito abaixo dos outros, alguma dessas partes costuma ter ficado de fora. Antes de comparar valores, vale perguntar qual.",
       ],
-      fonte:
-        "Guia de preços da Cronoshare, de 30/01/2026, feito com orçamentos enviados por profissionais na plataforma, consultado em 04/12/2026; Banco de dados da Motors Store, lido em 17/11/2026.",
     },
     {
-      id: "o-que-pesa-no-preco",
-      titulo: "O que pesa no preço de um site",
+      id: "complexidade",
+      titulo: "Como a complexidade muda o preço, mesmo numa landing page",
       paragrafos: [
-        "Dois orçamentos para \"um site\" raramente cobrem o mesmo trabalho. Antes de comparar valores, compare estas quatro coisas:",
+        "Uma landing page tem uma página só, e ainda assim o trabalho muda muito conforme o que ela precisa fazer. A tabela mostra os níveis mais comuns, com a faixa que profissionais cobram no Brasil e o prazo típico de cada um:",
+      ],
+      tabela: {
+        legenda: "Níveis de complexidade de um site, faixa de preço no mercado e prazo típico",
+        colunas: ["Nível", "O que o site faz", "Faixa no mercado", "Prazo típico"],
+        linhas: [
+          ["Site simples", "Poucas páginas para apresentar o negócio, com telefone, WhatsApp e texto enviado pelo dono", "R$ 400 a R$ 2.000", "1 a 2 semanas"],
+          ["Landing page de captação", "Uma página para uma oferta, com formulário, medição dos anúncios e contato que chega no CRM ou no e-mail certo", "R$ 800 a R$ 2.000", "1 a 2 semanas"],
+          ["Site institucional", "Uma página por serviço, com texto escrito a partir das buscas, ligação com o Perfil da Empresa no Google e medição de contatos", "R$ 2.500 a R$ 10.000", "3 a 4 semanas"],
+          ["Site integrado", "Puxa ou grava dados em outro sistema: estoque, agenda, catálogo, pagamento ou CRM", "Orçado caso a caso", "6 a 8 semanas"],
+        ],
+      },
+      fechamento: [
+        "Em qualquer nível, o que mais empurra o preço é o que acontece depois do clique. Um formulário que só manda e-mail é rápido de montar; um que grava o contato no CRM, avisa o vendedor no WhatsApp e registra de qual anúncio ele veio exige configurar e testar cada passo, e cada sistema tem as suas regras de acesso.",
+        "O site da [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba, é um site integrado: o estoque entra sozinho do Revenda Mais, com 148 veículos sincronizados, e o site tem 26 guias publicados.",
+        "Os prazos contam a partir do material completo, com logo, fotos, descrição dos serviços e acesso ao domínio, e esse material é o que mais atrasa um site.",
+      ],
+      fonte:
+        "Faixas: guia de preços da Cronoshare, de 30/01/2026, feito com orçamentos enviados por profissionais na plataforma, consultado em 04/12/2026. Prazos: estimativa da V2O5 a partir dos projetos que entrega. Banco de dados da Motors Store, lido em 17/11/2026.",
+    },
+    {
+      id: "qualidade-do-codigo",
+      titulo: "Qualidade do código: velocidade, celular e facilidade de mudar",
+      paragrafos: [
+        "O código é a parte que o cliente não vê e a que mais aparece depois. Em novembro de 2026, 50,24% do acesso à internet no Brasil veio do celular, e num estudo do Google a chance de quem visita pelo celular ir embora sobe 113% quando a página passa de um para sete segundos para carregar.",
+        "O Google mede essa experiência com três números, as Core Web Vitals, e recomenda estes limites:",
       ],
       lista: {
         numerada: false,
         itens: [
-          "Quantidade de páginas: uma página para cada serviço custa mais que uma página única, e é ela que aparece quando alguém procura aquele serviço no Google.",
-          "Quem escreve os textos: o texto que você manda pronto sai mais barato; o texto escrito a partir das buscas reais do seu serviço dá mais trabalho e traz mais visitas.",
-          "Integração: ligar o site a uma agenda, a um CRM ou a um estoque exige ler a documentação do sistema, conseguir o acesso e testar, e cada sistema tem as suas regras.",
-          "Revisões, prazo e medição: cada rodada de ajustes, cada entrega com pressa e a configuração para saber de onde vem cada contato entram na conta.",
+          "Carregamento (LCP): o maior conteúdo da página aparece em até 2,5 segundos.",
+          "Resposta (INP): a página reage a um toque em menos de 200 milissegundos.",
+          "Estabilidade (CLS): os elementos não pulam de lugar enquanto a página carrega, com nota abaixo de 0,1.",
         ],
       },
+      fechamento: [
+        "Chegar nesses números pede imagens no tamanho certo, pouco código de terceiros e uma hospedagem que responda rápido, e isso leva tempo de desenvolvimento. Código organizado também barateia o futuro: trocar um preço, criar uma página ou ligar um sistema novo fica mais rápido quando quem pega o projeto entende o que encontrou.",
+      ],
+      fonte:
+        "StatCounter, Brasil, novembro de 2026; Google e SOASTA, estudo de velocidade no celular de fevereiro de 2017; Google Search Central, página sobre Core Web Vitals, atualizada em 10/12/2025. Consultados em 04/12/2026.",
     },
     {
-      id: "custos-por-fora",
+      id: "seguranca",
+      titulo: "Segurança: o que protege o site e os dados dos clientes",
+      paragrafos: [
+        "Site pequeno também corre risco, porque as falhas mais comuns estão em peças que milhares de sites usam. No ecossistema do WordPress, a Patchstack registrou 11.334 falhas novas em 2025, 91% delas em plugins, e 46% ainda não tinham correção quando foram divulgadas.",
+        "Por isso a segurança aparece no orçamento em quatro frentes:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Certificado HTTPS: é o cadeado do navegador. Existe de graça, como o do Let's Encrypt, e precisa estar ativo e renovando sozinho.",
+          "Menos peças de terceiros: cada plugin ou script a mais é uma porta a mais para manter atualizada.",
+          "Atualizações e cópias de segurança: alguém precisa aplicar as correções e guardar uma cópia que dê para restaurar.",
+          "Dados dos formulários: nome, telefone e e-mail de clientes são dados pessoais, e a LGPD pede medidas de segurança para protegê-los e informação clara sobre o uso que se faz deles.",
+        ],
+      },
+      fechamento: [
+        "Site sem manutenção fica mais exposto a cada mês, porque as falhas novas são divulgadas e as correções não se aplicam sozinhas.",
+      ],
+      fonte:
+        "Patchstack, State of WordPress Security in 2026, atualizado em 25/02/2026, e página do Let's Encrypt, consultados em 04/12/2026; Lei 13.709/2018 (LGPD), artigos 9 e 46.",
+    },
+    {
+      id: "custos-depois-do-ar",
       titulo: "Os custos de todo ano e de todo mês",
       paragrafos: [
-        "O preço da criação paga o projeto. Depois que o site vai ao ar, alguns custos se repetem, e vale somá-los antes de fechar:",
+        "O preço da criação paga o projeto. Depois que o site vai ao ar, alguns custos se repetem, e vale somá-los antes de comparar orçamentos:",
       ],
       tabela: {
         legenda: "Custos recorrentes de um site, com valores consultados em 04/12/2026",
@@ -363,117 +416,81 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
         linhas: [
           ["Domínio .com.br", "R$ 40 por ano", "Registro.br, no CNPJ da sua empresa"],
           ["Hospedagem compartilhada", "R$ 5,99/mês na promoção com 48 meses pagos adiantado, renovando a R$ 23,99/mês", "Hostinger, plano de entrada"],
+          ["Certificado HTTPS", "Gratuito", "Let's Encrypt, que muitas hospedagens já instalam"],
           ["E-mail com o nome da empresa", "R$ 40,90 por usuário/mês no plano anual, ou R$ 49 no plano flexível", "Google Workspace, plano Business Starter"],
-          ["Hospedagem, backup, monitoramento e suporte", `${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com até 1 hora de suporte por mês`, "V2O5, Cuidado Técnico, opcional"],
+          ["Manutenção técnica", "Por hora ou por mensalidade, conforme o fornecedor e o tamanho do site", "Quem desenvolveu o site ou outro profissional"],
         ],
       },
       fechamento: [
-        "Promoção de hospedagem costuma pedir o pagamento de vários anos adiantado, então compare pelo valor da renovação. E confira se o domínio fica registrado no CNPJ da sua empresa: quem tem o domínio controla o endereço do site e do e-mail.",
+        "Promoção de hospedagem costuma pedir o pagamento de vários anos adiantado, então compare pelo valor da renovação. Site integrado ou com muitas visitas pode precisar de um servidor próprio, que custa mais e também precisa de alguém cuidando.",
+        "E confira se o domínio fica registrado no CNPJ da sua empresa: quem tem o domínio controla o endereço do site e do e-mail.",
       ],
       fonte: "Páginas de preço do Registro.br, da Hostinger e do Google Workspace, consultadas em 04/12/2026. Preço de hospedagem em promoção muda com frequência.",
     },
     {
-      id: "como-e-a-entrega",
-      titulo: "Do orçamento ao site no ar: como é a entrega",
-      paragrafos: [
-        "Um site institucional passa pelas mesmas etapas em qualquer fornecedor sério. Na V2O5, elas são estas, com o que depende de você em cada uma e o prazo típico de um Site Personalizado, em dias úteis:",
-      ],
-      tabela: {
-        legenda: "Etapas da entrega de um site e prazo típico de cada uma, no Site Personalizado",
-        colunas: ["Etapa", "O que acontece", "Prazo típico"],
-        linhas: [
-          ["1. Diagnóstico", "Conversa gratuita de 45 minutos: o que a empresa vende, como o cliente procura e quais sistemas ela já usa", "Uma conversa"],
-          ["2. Proposta", "Por escrito: o pacote, a lista de páginas tirada das buscas reais do seu serviço, o que fica de fora, o prazo e o valor", "2 a 3 dias"],
-          ["3. Material e acessos", "Você manda logo, fotos, a descrição dos serviços e o acesso ao domínio", "Depende de você, e o prazo da entrega conta a partir daqui"],
-          ["4. Textos e estrutura", "Os textos são escritos e passam pela sua aprovação antes do visual", "5 a 7 dias"],
-          ["5. Construção e revisões", "O site é montado num endereço de teste, medido no celular, com formulário e WhatsApp testados e duas rodadas de revisão", "7 a 10 dias"],
-          ["6. Publicação", "O domínio passa a apontar para o site novo, que é enviado ao Google Search Console e ligado ao Perfil da Empresa no Google", "1 a 2 dias"],
-        ],
-      },
-      fechamento: [
-        "Somando, um Site Personalizado costuma ir ao ar de três a quatro semanas depois do material completo. A Landing Page, com uma página, leva de uma a duas semanas, e o Site Conectado, de seis a oito, porque a integração depende do acesso e da documentação do outro sistema. O material da terceira etapa é o que mais atrasa um site, e o prazo fechado vai escrito na proposta.",
-        "Depois da publicação, o Google ainda precisa rastrear as páginas novas antes de mostrá-las na busca, e pela documentação dele isso pode levar de alguns dias a algumas semanas.",
-      ],
-      fonte: "Google Search Central, \"Pedir ao Google para rastrear novamente\", atualizada em 31/12/2025 e consultada em 04/12/2026.",
-    },
-    {
-      id: "construtor-ou-sob-medida",
-      titulo: "Construtor de sites, template ou site feito para o negócio",
-      paragrafos: ["Os três caminhos funcionam para negócios diferentes:"],
-      tabela: {
-        legenda: "Comparação entre construtor de sites, template e site feito para o negócio",
-        colunas: ["Caminho", "Quando faz sentido", "O que observar"],
-        linhas: [
-          ["Construtor com mensalidade", "Começar sozinho, com poucas páginas e pouco orçamento", "A mensalidade dura enquanto o site existir, e mudar de plataforma costuma significar refazer o site"],
-          ["Template pronto", "Orçamento curto e alguém que saiba instalar e manter", "Velocidade no celular e atualizações de segurança ficam por sua conta"],
-          ["Site feito para o negócio", "Vários serviços que pedem página própria, ou site ligado a agenda, CRM ou estoque", "Custa mais na entrada; confira se o domínio e o código ficam no nome da empresa"],
-        ],
-      },
-      fechamento: [
-        "Seja qual for o caminho, teste no celular. Em novembro de 2026, 50,24% do acesso à internet no Brasil veio do celular, e num estudo do Google a chance de quem visita pelo celular ir embora sobe 113% quando a página passa de um para sete segundos para carregar.",
-      ],
-      fonte: "StatCounter, Brasil, novembro de 2026; Google e SOASTA, estudo de velocidade no celular de fevereiro de 2017. Consultados em 04/12/2026.",
-    },
-    {
       id: "antes-de-fechar",
       titulo: "O que perguntar antes de fechar",
-      paragrafos: ["Cinco perguntas mostram se o orçamento cobre o que o seu negócio precisa:"],
+      paragrafos: ["Seis perguntas mostram o que um orçamento cobre de verdade:"],
       lista: {
         numerada: true,
         itens: [
           "O domínio e o código ficam no nome da minha empresa?",
-          "Quantas páginas entram, e quem escreve os textos?",
-          "O site é testado no celular e enviado ao Google Search Console antes de ir ao ar?",
-          "Quanto custa por mês para manter o site no ar, e o que essa mensalidade cobre?",
+          "Quem escreve os textos, e quantas páginas entram?",
+          "Onde o site fica hospedado, e quanto custa a renovação?",
+          "O site é testado no celular e atende as Core Web Vitals antes de ir ao ar?",
+          "Quem cuida das atualizações e das cópias de segurança depois da entrega?",
           "Se eu quiser trocar de fornecedor, recebo o código, os dados e os acessos?",
         ],
       },
       fechamento: [
-        "Se você ainda não sabe qual pacote cabe, o [diagnóstico](/diagnostico) da V2O5 é gratuito, leva 45 minutos e termina com a recomendação por escrito.",
+        "Se você quer saber qual nível cabe no seu negócio, o [diagnóstico](/diagnostico) da V2O5 é gratuito, leva 45 minutos e termina com a recomendação por escrito.",
       ],
     },
   ],
   perguntas: [
     {
-      pergunta: "Quanto custa um site simples para pequena empresa?",
-      resposta: `Feito por profissional, um site simples custa de R$ 400 a R$ 2.000 no Brasil, pelo guia de preços da Cronoshare de janeiro de 2026. Na V2O5, a ${LANDING.nome} custa ${precoEmTexto(LANDING.preco)} e o ${PERSONALIZADO.nome}, com até seis páginas, ${precoEmTexto(PERSONALIZADO.preco)}.`,
+      pergunta: "Quanto custa uma landing page?",
+      resposta:
+        "Feita por profissional, uma landing page custa de R$ 800 a R$ 2.000 no Brasil, pelo guia de preços da Cronoshare de janeiro de 2026. O valor sobe quando a página grava o contato no CRM, mede os anúncios e precisa abrir rápido no celular.",
     },
     {
       pergunta: "Quanto custa manter um site por mês?",
-      resposta: `O domínio .com.br custa R$ 40 por ano no Registro.br, e a hospedagem de entrada renova na faixa de R$ 23,99 por mês. Na V2O5, o ${CUIDADO_TECNICO.nome} custa ${mensalEmTexto(CUIDADO_TECNICO.mensal)}, com hospedagem, SSL, backup e até 1 hora de suporte por mês.`,
+      resposta:
+        "O domínio .com.br custa R$ 40 por ano no Registro.br, e a hospedagem de entrada renova na faixa de R$ 23,99 por mês. A manutenção técnica, com atualizações e cópias de segurança, vem à parte e muda conforme o fornecedor e o tamanho do site.",
     },
     {
       pergunta: "Quanto tempo leva para criar um site?",
       resposta:
-        "Na V2O5, a Landing Page costuma levar de uma a duas semanas, o Site Personalizado de três a quatro e o Site Conectado de seis a oito, contados a partir do material completo: fotos, descrição dos serviços e acesso ao domínio. Depois da publicação, o Google pode levar de alguns dias a algumas semanas para rastrear as páginas novas.",
+        "Uma landing page costuma levar de uma a duas semanas, um site institucional de três a quatro e um site integrado de seis a oito, contados a partir do material completo. Depois da publicação, o Google pode levar de alguns dias a algumas semanas para rastrear as páginas novas.",
     },
     {
-      pergunta: "Preciso de site se já vendo pelo WhatsApp e pelo Instagram?",
+      pergunta: "Por que um site barato pode sair caro?",
       resposta:
-        "Pela pesquisa TIC Empresas 2025, do Cetic.br, 53% das empresas de 10 a 49 pessoas têm site, e, entre as que venderam pela internet, 81% usaram o WhatsApp ou outro chat e 30% usaram o próprio site. O site entra quando o cliente procura o seu serviço no Google e precisa achar uma página sua com o botão do WhatsApp.",
+        "O que fica de fora de um orçamento baixo costuma aparecer depois: página lenta no celular, contato que não chega, plugin sem atualização ou site que precisa ser refeito para ganhar uma integração. Compare orçamentos pelo que cada um entrega em hospedagem, código, segurança e manutenção, além do número de páginas.",
     },
     {
       pergunta: "O site fica no meu nome?",
       resposta:
-        "Na V2O5, o domínio e o código ficam no nome da sua empresa, com o projeto pago. Hospedagem e dados seguem os termos do contrato.",
+        "Deveria: com o domínio no CNPJ da sua empresa e o código entregue a você, dá para trocar de fornecedor sem perder o site. Na V2O5, os dois ficam no nome da sua empresa, com o projeto pago.",
     },
   ],
   fontes: [
     { titulo: "Cronoshare: quanto custa criar um site (guia de preços de 30/01/2026)", url: CRONOSHARE },
+    { titulo: "Google Search Central: Core Web Vitals e os resultados da busca (em inglês)", url: GOOGLE_VITAIS },
+    { titulo: "Patchstack: State of WordPress Security in 2026 (em inglês)", url: PATCHSTACK },
+    { titulo: "Let's Encrypt: certificados HTTPS gratuitos (em inglês)", url: LETS_ENCRYPT },
+    { titulo: "Lei Geral de Proteção de Dados (Lei 13.709/2018)", url: LGPD },
     { titulo: "Registro.br: preço do domínio .br", url: REGISTRO_BR },
     { titulo: "Hostinger: planos de hospedagem de sites", url: HOSTINGER },
     { titulo: "Google Workspace: preços das edições Business no Brasil", url: WORKSPACE },
     { titulo: "Google Search Central: pedir ao Google para rastrear novamente", url: GOOGLE_RASTREIO },
-    { titulo: "Cetic.br, TIC Empresas 2025: canais de venda pela internet", url: TIC_CANAL },
-    { titulo: "Cetic.br, TIC Empresas 2025: empresas com website", url: TIC_SITE },
     { titulo: "StatCounter: acesso por celular, computador e tablet no Brasil (em inglês)", url: STATCOUNTER },
     { titulo: "Google e SOASTA: velocidade de página no celular, 2017 (em inglês)", url: GOOGLE_VELOCIDADE },
-    { titulo: "Sites & Integrações: os pacotes e o que fica de fora", url: "/criacao-de-sites" },
-    { titulo: "Continuidade: o Cuidado Técnico e os outros planos mensais", url: "/continuidade" },
     { titulo: "Case Motors Store: o site de estoque e os números lidos no banco da loja", url: "/cases/motors-store" },
+    { titulo: "Sites & Integrações: os pacotes da V2O5 e o que fica de fora", url: "/criacao-de-sites" },
   ],
   precosDeTerceiros: [
-    { valor: "R$ 400", deQuem: "Cronoshare, faixa de site simples", url: CRONOSHARE },
+    { valor: "R$ 400", deQuem: "Cronoshare, piso de site simples", url: CRONOSHARE },
     { valor: "R$ 2.000", deQuem: "Cronoshare, teto de site simples e de landing page", url: CRONOSHARE },
     { valor: "R$ 800", deQuem: "Cronoshare, piso de landing page", url: CRONOSHARE },
     { valor: "R$ 2.500", deQuem: "Cronoshare, piso de site completo", url: CRONOSHARE },
