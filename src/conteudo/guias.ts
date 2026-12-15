@@ -674,9 +674,9 @@ const COMO_APARECER_NO_GOOGLE_MAPS: Guia = {
   ],
   precosDeTerceiros: [],
   saida: { href: PRESENCA.rota, texto: "Ver Presença Digital Local" },
-  publicadoEm: null,
+  publicadoEm: "2027-01-04",
   atualizadoEm: "2026-12-04",
-  rascunho: true,
+  rascunho: false,
 };
 
 const GOOGLE_PEDIR_AVALIACOES = "https://support.google.com/business/answer/16816815?hl=pt-BR";
@@ -851,9 +851,9 @@ const COMO_PEDIR_AVALIACAO_NO_GOOGLE: Guia = {
   ],
   precosDeTerceiros: [],
   saida: { href: PRESENCA.rota, texto: "Ver Presença Digital Local" },
-  publicadoEm: null,
+  publicadoEm: "2027-01-04",
   atualizadoEm: "2026-12-15",
-  rascunho: true,
+  rascunho: false,
 };
 
 const HBR_LEADS = "https://www.researchgate.net/publication/298137032_The_short_life_of_online_sales_leads";
@@ -1009,9 +1009,9 @@ const TEMPO_DE_RESPOSTA_NO_WHATSAPP: Guia = {
   ],
   precosDeTerceiros: [],
   saida: { href: ATENDIMENTO.rota, texto: "Ver o Atendimento com IA" },
-  publicadoEm: null,
+  publicadoEm: "2027-01-04",
   atualizadoEm: "2026-12-15",
-  rascunho: true,
+  rascunho: false,
 };
 
 const INSTAGRAM_TERMOS = "https://help.instagram.com/581066165581870";
@@ -1169,9 +1169,9 @@ const PRECISO_DE_SITE_SE_TENHO_INSTAGRAM: Guia = {
   ],
   precosDeTerceiros: [{ valor: "R$ 40", deQuem: "Registro.br, domínio .br por ano", url: REGISTRO_BR }],
   saida: { href: SITES.rota, texto: "Ver Sites & Integrações" },
-  publicadoEm: null,
+  publicadoEm: "2027-01-04",
   atualizadoEm: "2026-12-15",
-  rascunho: true,
+  rascunho: false,
 };
 
 export const GUIAS: Guia[] = [

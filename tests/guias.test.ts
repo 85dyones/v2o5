@@ -262,10 +262,11 @@ describe("guia de como aparecer no Google Maps", () => {
     for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(g.publicadoEm).toBeNull();
-    expect(paginaDa(g.rota).pronta).toBe(false);
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
   });
 });
 
@@ -285,10 +286,11 @@ describe("guia de como pedir avaliação no Google", () => {
     for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(g.publicadoEm).toBeNull();
-    expect(paginaDa(g.rota).pronta).toBe(false);
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
   });
 });
 
@@ -316,10 +318,11 @@ describe("guia de tempo de resposta no WhatsApp", () => {
     expect(g.saida.href).toBe(ofertaDa("atendimento").rota);
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(g.publicadoEm).toBeNull();
-    expect(paginaDa(g.rota).pronta).toBe(false);
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
   });
 });
 
@@ -348,9 +351,10 @@ describe("guia de preciso de site se tenho Instagram", () => {
     expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(g.publicadoEm).toBeNull();
-    expect(paginaDa(g.rota).pronta).toBe(false);
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
   });
 });
