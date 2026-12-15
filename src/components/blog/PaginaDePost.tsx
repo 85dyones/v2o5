@@ -9,6 +9,7 @@ import Topo from "@/components/layout/Topo";
 import { Parada, Trecho } from "@/components/rota/Rota";
 import type { PostDoBlog } from "@/conteudo/blog";
 import { dataBR } from "@/conteudo/precos";
+import { estaAgendado } from "@/lib/publicacao";
 import { grafoDoPost } from "@/lib/schema";
 
 /**
@@ -17,7 +18,9 @@ import { grafoDoPost } from "@/lib/schema";
  * as fontes, quando há; e o fecho escuro, com a saída do post como segunda
  * opção. Sem índice e sem perguntas frequentes. Os textos vêm de `conteudo/blog.ts`.
  */
-export default function PaginaDePost({ post }: { post: PostDoBlog }) {
+export default function PaginaDePost({ post, agora }: { post: PostDoBlog; agora: Date }) {
+  // Agendado só aparece nas prévias: em produção a página dá 404 até o dia.
+  const agendado = estaAgendado(post, agora);
   return (
     <>
       <Topo />
@@ -26,7 +29,7 @@ export default function PaginaDePost({ post }: { post: PostDoBlog }) {
         <Trecho aria-labelledby="titulo-post" adiada={false} className="!border-b-2 !border-texto" miolo="!py-0">
           <div className="grid grid-cols-12">
             <div className="col-span-12 pb-10 pt-12 md:pb-16 md:pt-20 lg:col-span-8 lg:pr-12">
-              <p className="rotulo mb-5 text-texto-secundario">{post.rascunho ? "Blog, em rascunho" : "Blog"}</p>
+              <p className="rotulo mb-5 text-texto-secundario">{post.rascunho ? "Blog, em rascunho" : agendado ? "Blog, agendado" : "Blog"}</p>
               <div className="relative">
                 <Parada />
                 <h1 id="titulo-post" className="titulo-hero max-w-[20ch]">
@@ -46,7 +49,9 @@ export default function PaginaDePost({ post }: { post: PostDoBlog }) {
                 , fundador da V2O5.
               </p>
               <p className="mt-2 text-sm text-texto-secundario">
-                {post.publicadoEm ? `Publicado em ${dataBR(post.publicadoEm)}.` : `Rascunho de ${dataBR(post.atualizadoEm)}.`}
+                {post.publicadoEm
+                  ? `${agendado ? "Entra no ar em" : "Publicado em"} ${dataBR(post.publicadoEm)}.`
+                  : `Rascunho de ${dataBR(post.atualizadoEm)}.`}
               </p>
             </div>
           </div>

@@ -10,10 +10,10 @@ import { ofertaDa } from "@/conteudo/ofertas";
  *
  * Cada post vira uma rota do mapa de páginas (`paginas.ts`) e ganha um
  * `page.tsx` próprio em `src/app/blog/<slug>/`. Post com `rascunho: true`
- * leva `noindex`, fica fora do sitemap e devolve 404 em produção. O endereço
- * `/blog` segue redirecionando para `/guias` (herança do WordPress) até o
- * primeiro post sair; nesse dia entram o índice `/blog` e a trilha
- * Início › Blog › post.
+ * leva `noindex`, fica fora do sitemap e devolve 404 em produção. Aprovado,
+ * ganha o dia em `publicadoEm` e entra no ar sozinho nesse dia
+ * (`lib/publicacao.ts`). O endereço `/blog` leva a `/guias` (herança do
+ * WordPress) até o primeiro post entrar no ar; nesse dia vira o índice.
  *
  * Os preços saem de `ofertas.ts`. Link interno no texto: `[texto](/rota)`,
  * sempre para uma rota do mapa, como nos guias.
@@ -33,7 +33,7 @@ export interface PostDoBlog {
   fontes: FonteDoGuia[];
   /** A saída: um guia, um case ou `/precos`. */
   saida: { href: string; texto: string };
-  /** Data de publicação; `null` enquanto é rascunho. */
+  /** Dia em que entra no ar (`AAAA-MM-DD`, Brasília); `null` enquanto é rascunho. */
   publicadoEm: string | null;
   atualizadoEm: string;
   rascunho: boolean;
@@ -122,9 +122,9 @@ const NO_MAPA_SEM_PERDER_A_ESSENCIA: PostDoBlog = {
     { titulo: "BrightLocal: Local Consumer Review Survey 2026 (em inglês)", url: BRIGHTLOCAL },
   ],
   saida: { href: "/cases/motors-store", texto: "Ver o case da Motors Store" },
-  publicadoEm: null,
+  publicadoEm: "2027-01-11",
   atualizadoEm: "2026-12-04",
-  rascunho: true,
+  rascunho: false,
 };
 
 export const POSTS: PostDoBlog[] = [NO_MAPA_SEM_PERDER_A_ESSENCIA];
