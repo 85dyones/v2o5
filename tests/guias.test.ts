@@ -291,3 +291,34 @@ describe("guia de como pedir avaliação no Google", () => {
     expect(paginaDa(g.rota).pronta).toBe(false);
   });
 });
+
+describe("guia de tempo de resposta no WhatsApp", () => {
+  const g = GUIAS.find((x) => x.slug === "tempo-de-resposta-no-whatsapp")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: o exemplo real é o Ney, com os números do case; a conta do
+  // custo de demorar é ilustrativa.
+  it("os números do Ney são os do case da Motors, e a conta da loja é ilustrativa", () => {
+    const [clientes, primeiras, crm] = CASE_MOTORS.atendimento.numeros;
+    expect(clientes.valor).toBe(125);
+    expect(texto).toContain("atendeu 125 clientes");
+    expect(primeiras.valor).toBe(93);
+    expect(texto).toContain("93 de 100 primeiras mensagens, com mediana de 38 segundos");
+    expect(crm.valor).toBe(37);
+    expect(texto).toContain("37 contatos já qualificados");
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+    expect(texto).toContain("exemplo ilustrativo");
+  });
+
+  it("não tem preço, ensina a medir e sai no Atendimento com IA", () => {
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("Tempo mediano");
+    expect(g.saida.href).toBe(ofertaDa("atendimento").rota);
+  });
+
+  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
+    expect(g.rascunho).toBe(true);
+    expect(g.publicadoEm).toBeNull();
+    expect(paginaDa(g.rota).pronta).toBe(false);
+  });
+});

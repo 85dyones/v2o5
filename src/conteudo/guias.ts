@@ -856,11 +856,170 @@ const COMO_PEDIR_AVALIACAO_NO_GOOGLE: Guia = {
   rascunho: true,
 };
 
+const HBR_LEADS = "https://www.researchgate.net/publication/298137032_The_short_life_of_online_sales_leads";
+const ELIFE_URGENCIA = "https://www.mobiletime.com.br/noticias/15/12/2023/whatsapp-e-o-canal-preferido-do-brasileiro-para-resolver-urgencias-com-empresas/";
+const SEBRAE_PULSO = "https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/";
+
+/**
+ * Guia 4 da pauta (15/12/2026): tempo de resposta no WhatsApp. O exemplo real
+ * é o do Ney, da Motors Store (números iguais aos do case); a conta do custo
+ * de demorar é marcada como ilustrativa. As pesquisas foram lidas em 15/12/2026;
+ * o estudo da HBR é dos Estados Unidos, de 2011, e mede leads de formulário.
+ */
+const TEMPO_DE_RESPOSTA_NO_WHATSAPP: Guia = {
+  slug: "tempo-de-resposta-no-whatsapp",
+  rota: "/guias/tempo-de-resposta-no-whatsapp",
+  titulo: "Tempo de resposta no WhatsApp: como medir e reduzir",
+  descricao:
+    "Tempo de resposta no WhatsApp: como medir sem sistema, quanto a demora custa em vendas e como responder mais rápido com o WhatsApp Business ou com IA.",
+  h1: "Tempo de resposta no WhatsApp: como medir e reduzir",
+  palavraChave: "tempo de resposta whatsapp",
+  resposta:
+    "Tempo de resposta no WhatsApp é o intervalo entre a mensagem do cliente e a primeira resposta de verdade da empresa, e o aplicativo não mostra esse número pronto: dá para medir anotando a hora das duas mensagens numa amostra de conversas. Vale medir porque o cliente tem pressa, já que 60% dos brasileiros esperam resposta em até uma hora no WhatsApp, segundo pesquisa da eLife, e quem demora corre o risco de perder o cliente para quem respondeu antes.",
+  secoes: [
+    {
+      id: "por-que-pesa",
+      titulo: "Por que o tempo de resposta pesa na venda",
+      paragrafos: [
+        "Para o pequeno negócio, o WhatsApp virou o balcão principal. Na 12ª Pesquisa Pulso dos Pequenos Negócios do Sebrae, de 2026, 82% dos empreendedores disseram que ele é o principal canal de comunicação e venda. Do outro lado, numa pesquisa da Opinion Box de julho de 2026, 77% dos usuários disseram já se comunicar com marcas pelo aplicativo.",
+        "E o cliente tem pressa. Numa pesquisa da eLife com 1.006 brasileiros, divulgada em dezembro de 2023, 54% disseram querer atendimento em até uma hora quando procuram uma empresa, e no WhatsApp esse número sobe para 60%.",
+        "O estudo mais citado sobre o assunto é da Harvard Business Review, de 2011, com empresas dos Estados Unidos e pedidos feitos por formulário na internet. Os autores auditaram 2.241 empresas: só 37% responderam em até uma hora, 24% levaram mais de um dia e 23% nunca responderam. Numa base de 1,25 milhão de contatos, quem respondeu em até uma hora teve quase sete vezes mais chance de ter uma conversa útil com quem decide do que quem esperou uma hora a mais, e mais de 60 vezes mais chance do que quem esperou um dia.",
+      ],
+      fechamento: [
+        "O estudo mede conversa útil, não venda fechada, e o canal era outro. Mesmo assim, a direção é a mesma que qualquer vendedor conhece: quem pergunta preço no WhatsApp costuma perguntar para três ou quatro lojas, e a primeira que responde bem sai na frente.",
+      ],
+      fonte:
+        "Sebrae, Pesquisa Pulso dos Pequenos Negócios, 12ª edição, publicada em 16/04/2026; Opinion Box, pesquisa WhatsApp no Brasil 2026, publicada em 05/10/2026; Mobile Time, sobre a pesquisa da eLife, publicada em 15/12/2023; Oldroyd, McElheran e Elkington, Harvard Business Review, março de 2011; todas lidas em 15/12/2026.",
+    },
+    {
+      id: "como-medir",
+      titulo: "Como medir o tempo de resposta sem sistema",
+      paragrafos: [
+        "O WhatsApp Business não mostra o tempo de resposta da empresa. Dá para medir à mão em menos de uma hora, uma vez por mês, em cinco passos:",
+      ],
+      lista: {
+        numerada: true,
+        itens: [
+          "Escolha uma semana normal, sem feriado, e separe as conversas novas que chegaram nela, de clientes que ainda não estavam falando com você. Se forem muitas, pegue de 20 a 30.",
+          "Para cada uma, anote numa planilha a hora da primeira mensagem do cliente e a hora da primeira resposta escrita por uma pessoa da equipe, ou por um assistente que respondeu de fato o que foi perguntado.",
+          "Não conte a saudação automática nem a mensagem de ausência como resposta. Elas avisam que a mensagem chegou, mas não respondem nada.",
+          "Marque se a mensagem chegou dentro ou fora do horário de atendimento, e se a conversa ficou sem resposta.",
+          "Calcule os números da tabela abaixo e guarde, para comparar com o mês seguinte.",
+        ],
+      },
+      tabela: {
+        legenda: "Os quatro números para acompanhar o tempo de resposta no WhatsApp e como calcular cada um",
+        colunas: ["Número", "Como calcular", "O que mostra"],
+        linhas: [
+          ["Tempo mediano", "Ponha os tempos em ordem e pegue o do meio", "O tempo que o cliente típico espera, sem distorção de um caso fora da curva"],
+          ["Respondidas em até uma hora", "Conversas respondidas em até 60 minutos, divididas pelo total", "Quanto do atendimento cumpre o que o cliente espera"],
+          ["Sem resposta", "Conversas que nunca tiveram resposta, divididas pelo total", "Clientes perdidos sem ninguém perceber"],
+          ["Fora do horário", "Os mesmos números, só para as mensagens que chegaram com a loja fechada", "Se a noite e o fim de semana estão custando venda"],
+        ],
+      },
+      fechamento: [
+        "A mediana é melhor que a média porque uma conversa respondida três dias depois puxa a média para cima e esconde o padrão. Olhe as duas, mas decida pela mediana e pelas conversas sem resposta.",
+        "Repita a medição todo mês, na mesma semana do mês, e anote o que mudou na rotina. Assim fica claro se a mensagem de ausência nova, o responsável por turno ou o assistente fizeram diferença, e o número deixa de ser impressão.",
+      ],
+      fonte: "WhatsApp Business, página de recursos do aplicativo, lida em 15/12/2026.",
+    },
+    {
+      id: "quanto-custa-demorar",
+      titulo: "Quanto custa demorar: um exemplo e um caso real",
+      paragrafos: [
+        "Um exemplo ilustrativo: uma loja de móveis planejados recebe 80 pedidos de orçamento por mês no WhatsApp. Medindo como a seção anterior mostra, descobre que 20 deles esperaram mais de um dia pela primeira resposta e 6 nunca foram respondidos. Se a loja fecha um em cada oito orçamentos que atende em tempo, essas 26 conversas valem por volta de três vendas que, todo mês, provavelmente foram para o concorrente que respondeu antes.",
+        "Para quem usa a API oficial do WhatsApp, a demora tem mais um custo. A empresa só pode mandar mensagem livre dentro da janela de atendimento de 24 horas, que abre e reinicia a cada mensagem do cliente. Passado esse prazo, só pode mandar modelos aprovados pela Meta, que são cobrados por mensagem.",
+        "O caso real é o da [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba, que pôs um agente de IA chamado Ney para atender no WhatsApp. Desde 21/10, ele atendeu 125 clientes e respondeu em até um minuto 93 de 100 primeiras mensagens, com mediana de 38 segundos. Desde 04/11, ele também entregou 37 contatos já qualificados ao CRM da loja, para os vendedores seguirem a conversa.",
+      ],
+      fonte:
+        "Banco de dados da Motors Store, lido em 17/11/2026. Meta, preços das mensagens sem modelo da plataforma do WhatsApp Business, lida em 15/12/2026.",
+    },
+    {
+      id: "como-reduzir",
+      titulo: "Como responder mais rápido com o que o WhatsApp Business já tem",
+      paragrafos: [
+        "Antes de pensar em sistema, o aplicativo gratuito resolve boa parte da demora com recursos que pouca gente configura:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Respostas rápidas para as perguntas que mais chegam, como preço, horário, endereço e formas de pagamento, chamadas com uma barra no teclado.",
+          "Etiquetas para separar quem pediu orçamento, quem espera retorno e quem já comprou, e filtrar as conversas que ainda precisam de resposta.",
+          "Mensagem de ausência fora do horário dizendo, com sinceridade, quando a empresa responde, como \"Amanhã a partir das 8h a gente te responde\".",
+          "Horário de atendimento preenchido no perfil, para o cliente saber quando esperar resposta.",
+          "Um responsável por vez pelo WhatsApp, com horário combinado, em vez de todo mundo olhar e ninguém responder.",
+          "O mesmo número aberto em até quatro aparelhos ligados à conta, para quem está no balcão e quem está no escritório verem as mensagens, com a regra de quem responde o quê.",
+        ],
+      },
+      fechamento: [
+        "Some a isso o hábito de responder primeiro a conversa mais antiga, e não a mais fácil. Só a ordem já reduz o número de clientes esquecidos no fim da lista.",
+      ],
+      fonte: "WhatsApp Business, páginas de recursos do aplicativo e de aparelhos conectados, lidas em 15/12/2026.",
+    },
+    {
+      id: "automatico-ou-pessoa",
+      titulo: "Mensagem automática, menu ou agente de IA: o que conta como resposta",
+      paragrafos: [
+        "A saudação e a mensagem de ausência ajudam, mas o cliente que perguntou o preço continua sem o preço. Para o tempo de resposta cair de verdade fora do horário, alguém ou alguma coisa precisa responder o que foi perguntado.",
+        "Um chatbot de menu resolve quando os pedidos cabem em poucas opções, como marcar horário ou pedir segunda via. Um agente de IA lê a pergunta como ela chega e responde com o que a empresa ensinou, e passa para uma pessoa quando não sabe. O [guia de chatbot para WhatsApp](/guias/chatbot-para-whatsapp) compara os dois e mostra quanto custa cada um.",
+        "Rapidez sem conteúdo também atrasa. A primeira resposta boa traz o que o cliente pediu e o próximo passo: se a pergunta foi o preço do sofá de três lugares, vem o preço, o prazo de entrega e uma pergunta que leva a conversa adiante, como a cor ou o bairro para calcular o frete. Um \"Oi, tudo bem? Em que posso ajudar?\" para quem já disse o que queria conta como resposta na planilha, mas faz o cliente esperar de novo.",
+      ],
+    },
+    {
+      id: "sozinho-ou-com-ajuda",
+      titulo: "O que dá para fazer sozinho e quando chamar alguém",
+      paragrafos: [
+        "Medir, configurar as respostas rápidas, as etiquetas e a mensagem de ausência e combinar quem responde dá para fazer sozinho, com o aplicativo gratuito e uma planilha.",
+        "Vale chamar alguém quando a medição mostra muita conversa sem resposta mesmo com a rotina arrumada, quando a maior parte das mensagens chega fora do horário ou quando mais de uma pessoa atende o mesmo número e o cliente se perde entre elas. O [Atendimento com IA](/agente-de-ia-para-whatsapp) da V2O5 responde na hora, todos os dias, e entrega para a equipe só o cliente que precisa de uma pessoa.",
+        "Se quiser saber antes onde o seu atendimento perde cliente, o [diagnóstico gratuito](/diagnostico) mostra o que corrigir primeiro.",
+      ],
+    },
+  ],
+  perguntas: [
+    {
+      pergunta: "Qual é um bom tempo de resposta no WhatsApp?",
+      resposta:
+        "Não existe uma regra oficial, mas 60% dos brasileiros esperam resposta em até uma hora no WhatsApp, segundo pesquisa da eLife. Em horário de atendimento, responder em minutos coloca a empresa na frente de quem leva horas.",
+    },
+    {
+      pergunta: "O WhatsApp Business mostra o tempo de resposta?",
+      resposta:
+        "O aplicativo não mostra esse número. Dá para medir à mão, anotando numa planilha a hora da mensagem do cliente e a da primeira resposta numa amostra de conversas.",
+    },
+    {
+      pergunta: "Mensagem de ausência conta como resposta?",
+      resposta:
+        "Ela avisa que a mensagem chegou e quando a empresa responde, mas não responde o que o cliente perguntou. Na medição, conte só a primeira resposta de verdade.",
+    },
+    {
+      pergunta: "Como responder clientes fora do horário?",
+      resposta:
+        "Com a mensagem de ausência dizendo quando a empresa volta, o cliente pelo menos sabe quando esperar. Para responder de fato à noite e no fim de semana, é preciso alguém de plantão ou um agente de IA treinado com as informações da empresa.",
+    },
+  ],
+  fontes: [
+    { titulo: "Sebrae, WhatsApp se consolida nas vendas on-line (Pesquisa Pulso, 12ª edição), publicada em 16/04/2026, lida em 15/12/2026", url: SEBRAE_PULSO },
+    { titulo: "Opinion Box: pesquisa WhatsApp no Brasil 2026", url: OPINION_BOX },
+    { titulo: "Mobile Time, WhatsApp é o canal preferido do brasileiro para resolver urgências com empresas, publicada em 15/12/2023, lida em 15/12/2026", url: ELIFE_URGENCIA },
+    { titulo: "Oldroyd, McElheran e Elkington, The Short Life of Online Sales Leads, Harvard Business Review, março de 2011, lida em 15/12/2026", url: HBR_LEADS },
+    { titulo: "WhatsApp Business: recursos do aplicativo, lida em 15/12/2026", url: WHATSAPP_APP },
+    { titulo: "Meta: preços das mensagens sem modelo, lida em 15/12/2026", url: META_PRECOS_SEM_MODELO },
+    { titulo: "Case Motors Store: o agente Ney e os números lidos no banco da loja", url: "/cases/motors-store" },
+    { titulo: "WhatsApp: aparelhos conectados no WhatsApp Business", url: WHATSAPP_APARELHOS },
+  ],
+  precosDeTerceiros: [],
+  saida: { href: ATENDIMENTO.rota, texto: "Ver o Atendimento com IA" },
+  publicadoEm: null,
+  atualizadoEm: "2026-12-15",
+  rascunho: true,
+};
+
 export const GUIAS: Guia[] = [
   CHATBOT_PARA_WHATSAPP,
   QUANTO_CUSTA_UM_SITE,
   COMO_APARECER_NO_GOOGLE_MAPS,
   COMO_PEDIR_AVALIACAO_NO_GOOGLE,
+  TEMPO_DE_RESPOSTA_NO_WHATSAPP,
 ];
 
 export function guiaDa(slug: string): Guia {
