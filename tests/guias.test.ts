@@ -262,9 +262,99 @@ describe("guia de como aparecer no Google Maps", () => {
     for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(g.publicadoEm).toBeNull();
-    expect(paginaDa(g.rota).pronta).toBe(false);
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
+  });
+});
+
+describe("guia de como pedir avaliação no Google", () => {
+  const g = GUIAS.find((x) => x.slug === "como-pedir-avaliacao-no-google")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: o que o Google permite e proíbe vem da Central de Ajuda e da
+  // política de contribuições do Maps; sem número medido de cliente, os
+  // exemplos são ilustrativos.
+  it("ensina o link e o QR code, lista o que o Google proíbe, sem preço, e sai na Presença Digital Local", () => {
+    expect(texto).toContain("QR code");
+    for (const proibido of ["incentivo", "seletiva", "pressionar", "Conflito de interesse"]) expect(texto).toContain(proibido);
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("exemplo ilustrativo");
+    expect(g.saida.href).toBe(ofertaDa("presenca").rota);
+    for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
+  });
+
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
+  });
+});
+
+describe("guia de tempo de resposta no WhatsApp", () => {
+  const g = GUIAS.find((x) => x.slug === "tempo-de-resposta-no-whatsapp")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: o exemplo real é o Ney, com os números do case; a conta do
+  // custo de demorar é ilustrativa.
+  it("os números do Ney são os do case da Motors, e a conta da loja é ilustrativa", () => {
+    const [clientes, primeiras, crm] = CASE_MOTORS.atendimento.numeros;
+    expect(clientes.valor).toBe(125);
+    expect(texto).toContain("atendeu 125 clientes");
+    expect(primeiras.valor).toBe(93);
+    expect(texto).toContain("93 de 100 primeiras mensagens, com mediana de 38 segundos");
+    expect(crm.valor).toBe(37);
+    expect(texto).toContain("37 contatos já qualificados");
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+    expect(texto).toContain("exemplo ilustrativo");
+  });
+
+  it("não tem preço, ensina a medir e sai no Atendimento com IA", () => {
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("Tempo mediano");
+    expect(g.saida.href).toBe(ofertaDa("atendimento").rota);
+  });
+
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
+  });
+});
+
+describe("guia de preciso de site se tenho Instagram", () => {
+  const g = GUIAS.find((x) => x.slug === "preciso-de-site-se-tenho-instagram")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: como no guia de custo, sem os preços dos pacotes da V2O5; o
+  // único preço é o do domínio, do Registro.br.
+  it("não traz os preços dos pacotes da V2O5, e a saída é Sites & Integrações", () => {
+    for (const p of ofertaDa("sites").pacotes) expect(texto).not.toContain(precoEmTexto(p.preco));
+    expect(g.precosDeTerceiros.map((p) => p.valor)).toEqual(["R$ 40"]);
+    expect(g.saida.href).toBe(ofertaDa("sites").rota);
+    expect(texto).toContain("exemplo ilustrativo");
+  });
+
+  it("os números do site da Motors são os do case", () => {
+    const itens = CASE_MOTORS.numeros.itens;
+    expect(itens.find((i) => i.valor === 148)?.texto).toContain("sincronizado com o Revenda Mais");
+    expect(itens.find((i) => i.valor === 26)?.texto).toContain("guias publicados");
+    expect(itens.find((i) => i.valor === 237)?.texto).toContain("131 pelos formulários do site");
+    expect(itens.find((i) => i.valor === 113)?.texto).toContain("ligados ao veículo que motivou o contato");
+    expect(texto).toContain("148 veículos sincronizados");
+    expect(texto).toContain("26 guias publicados");
+    expect(texto).toContain("131 leads, e 113 deles chegaram ligados ao veículo que motivou o contato");
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+  });
+
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
   });
 });
