@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
-import { PAGINAS } from "@/conteudo/paginas";
-import { SITE_URL } from "@/lib/site";
+import { paginasDoSitemap } from "@/conteudo/paginas";
+import { horaDaPublicacao } from "@/lib/hora-da-publicacao";
 
-/** Só as páginas prontas, com a data real da última mudança de conteúdo. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGINAS.filter((p) => p.pronta).map((p) => ({
-    url: `${SITE_URL}${p.rota === "/" ? "/" : p.rota}`,
-    lastModified: new Date(`${p.atualizadaEm}T12:00:00-03:00`),
-  }));
+/**
+ * O sitemap, montado por `paginasDoSitemap`. A hora vem do cache de uma hora
+ * (`hora-da-publicacao.ts`): o guia agendado entra no sitemap no dia, sem
+ * deploy (15/12/2026).
+ */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return paginasDoSitemap(await horaDaPublicacao());
 }

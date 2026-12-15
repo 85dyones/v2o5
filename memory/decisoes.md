@@ -2,6 +2,11 @@
 
 Log datado. Decisão nova entra no topo do dia; decisão revogada fica riscada com a data da troca.
 
+## 04/12/2026, estreia dos guias em lote (Dyones: "se vamos estrear uma seção de guias, não é melhor já sair com conteúdo em quantidade, uma vez que conteúdo perene não afeta SEO negativamente e apenas agendar os post-blogs?")
+- **Guias saem em lote, posts do blog saem agendados:** a seção /guias estreia com vários guias de uma vez, no lugar de um a cada duas semanas. Proposta em aberto: seis guias na segunda 04/01/2027 (chatbot, custo de site, Google Maps, tempo de resposta no WhatsApp, avaliação no Google, Instagram x site). Guia novo só vai ao ar depois que ele ler o texto completo.
+- **Guia 3, "Como aparecer no Google Maps em Curitiba":** tudo o que o Google faz ou exige vem da Central de Ajuda do Perfil da Empresa (lida em 04/12/2026); números de avaliação da BrightLocal 2026 (EUA). Sem número medido de cliente, o exemplo é marcado como ilustrativo. Saída: Presença Digital Local.
+- **Área interna:** ele pediu uma lista viva das funcionalidades da futura área interna do site; fica fora do repositório, na pasta do projeto (`v2o5/area-interna.md`).
+
 ## 04/12/2026, post do blog (Dyones: "o foco sempre foi digitalizar, mas o escopo era amplo demais... o foco é criar/ajustar posicionamento, colocar no mapa de fato, abrir a portas para o século da digitalização e IA e oferecer ao pequeno, a chance de trazzer para seu negócio as ferramentas atuais, sem perder a essência e características que o tornam único.... este é o tom do artigo blog")
 - **Post reescrito no tom dele:** sai "A V2O5 agora digitaliza pequenos negócios" (lista de soluções, o que saiu da vitrine e preços) e entra "Seu negócio no mapa, sem perder o que o torna único", em primeira pessoa: o que o pequeno tem de único, posicionamento primeiro (três perguntas), estar no mapa (Google, Maps, avaliações, site), as ferramentas de hoje e a IA no jeito do negócio (Ney da Motors como exemplo) e o diagnóstico. Endereço novo, `/blog/pequeno-negocio-no-mapa-sem-perder-a-essencia` (o post nunca foi publicado). Sem preço no post; a saída passa a ser o case da Motors. O guia de custo reescrito foi aprovado por ele ("ficou bem melhor").
 
