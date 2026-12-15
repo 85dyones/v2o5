@@ -60,12 +60,12 @@ O valor que a regra põe é o mesmo que o site já manda nas trocas de rota (`co
 | Entrada Diagnóstico recebido | `^https://(www\.)?v2o5\.com\.br/diagnostico/recebido/?([?#].*)?$` | `recebido` | | |
 | Entrada Sobre | `^https://(www\.)?v2o5\.com\.br/sobre/?([?#].*)?$` | `sobre` | | |
 | Entrada Guias | `^https://(www\.)?v2o5\.com\.br/guias(/[^?#]*)?([?#].*)?$` | `guia` | | |
-| Entrada Blog | `^https://(www\.)?v2o5\.com\.br/blog/[^/?#]+/?([?#].*)?$` | `post` | | |
+| Entrada Blog | `^https://(www\.)?v2o5\.com\.br/blog(/[^/?#]+)?/?([?#].*)?$` | `post` | | |
 | Entrada Privacidade | `^https://(www\.)?v2o5\.com\.br/privacidade/?([?#].*)?$` | `privacidade` | | |
 
 Desde 25/11/2026 (foco em pequenos negócios) a tabela tem 15 regras: saíram as do Sprint de Eficiência e do rastreamento, cujas rotas redirecionam, e a página do agente virou a do Atendimento com IA, com `service_line=atendimento`. Se as regras já estiverem criadas no GA4, troque o valor da regra do agente de `agente` para `atendimento` e apague as duas que saíram (sem isso elas só deixam de casar).
 
-Desde 03/12/2026 entra a 16ª, "Entrada Blog", para os posts em `/blog/<slug>` (`page_type=post`). Ela só precisa existir no GA4 quando o primeiro post for publicado: até lá os posts são rascunho e devolvem 404 em produção. O endereço `/blog` sozinho redireciona para `/guias` e não leva regra.
+Desde 03/12/2026 entra a 16ª, "Entrada Blog", para os posts em `/blog/<slug>` (`page_type=post`). Ela só precisa existir no GA4 quando o primeiro post for publicado: até lá os posts são rascunho e devolvem 404 em produção. Desde 15/12/2026 a regra também pega o índice `/blog`, que virou página (até o primeiro post ele redireciona para `/guias` em produção). Se a regra já estiver criada no GA4, troque a expressão pela desta tabela.
 
 A página de erro (`nao-encontrada`) fica sem regra: ela não tem endereço próprio, aparece no endereço que não existe. Endereço sem regra segue com "(not set)" na entrada.
 
