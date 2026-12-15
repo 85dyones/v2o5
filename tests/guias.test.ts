@@ -1,12 +1,12 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
 import { CASE_16VC, CASE_MOTORS } from "@/conteudo/case";
 import { GUIAS, pedacosDo, textoDo, type Guia } from "@/conteudo/guias";
-import { VALORES_PUBLICOS } from "@/conteudo/ofertas";
-import { metadataDa, PAGINAS, paginaDa } from "@/conteudo/paginas";
-import { BRL } from "@/conteudo/precos";
+import { ofertaDa, PLANOS_DE_CONTINUIDADE, VALORES_PUBLICOS } from "@/conteudo/ofertas";
+import { metadataDa, PAGINAS, paginaDa, paginasDoSitemap } from "@/conteudo/paginas";
+import { estaNoAr } from "@/lib/publicacao";
+import { BRL, mensalEmTexto, precoEmTexto } from "@/conteudo/precos";
 import { grafoDoGuia, ID_DO_FUNDADOR } from "@/lib/schema";
 import { ler, RAIZ, semComentarios } from "./fonte";
 
@@ -47,17 +47,34 @@ describe("guias", () => {
   it("cada guia é uma rota do mapa com page.tsx próprio, com os dados do guia", () => {
     for (const g of GUIAS) {
       expect(g.rota).toBe(`/guias/${g.slug}`);
-      expect(paginaDa(g.rota)).toEqual({ rota: g.rota, titulo: g.titulo, descricao: g.descricao, atualizadaEm: g.atualizadoEm, pronta: !g.rascunho });
+      expect(paginaDa(g.rota)).toEqual({
+        rota: g.rota,
+        titulo: g.titulo,
+        descricao: g.descricao,
+        atualizadaEm: g.atualizadoEm,
+        pronta: !g.rascunho,
+        ...(g.publicadoEm ? { publicaEm: g.publicadoEm } : {}),
+      });
       expect(existsSync(join(RAIZ, "src/app", g.rota, "page.tsx")), g.rota).toBe(true);
     }
   });
 
   it("rascunho leva noindex, fica fora do sitemap e não tem data de publicação", () => {
-    const noSitemap = new Set(sitemap().map((u) => new URL(u.url).pathname));
+    const noSitemap = new Set(paginasDoSitemap(new Date()).map((u) => new URL(u.url).pathname));
     for (const g of GUIAS.filter((x) => x.rascunho)) {
       expect(noSitemap.has(g.rota), g.rota).toBe(false);
       expect(metadataDa(g.rota).robots, g.rota).toEqual({ index: false, follow: true });
       expect(g.publicadoEm, g.rota).toBeNull();
+    }
+  });
+
+  // 15/12/2026: aprovado sem dia não entra no ar; com dia, entra sozinho.
+  it("guia aprovado tem dia marcado, e a página dá 404 em produção até o dia chegar", () => {
+    for (const g of GUIAS.filter((x) => !x.rascunho)) expect(g.publicadoEm, g.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const g of GUIAS) {
+      const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
+      expect(pagina, g.slug).toMatch(/const agora = await horaDaPublicacao\(\);/);
+      expect(pagina, g.slug).toMatch(/if \(!estaNoAr\(GUIA, agora\) && emProducao\(\)\) notFound\(\);/);
     }
   });
 
@@ -117,8 +134,8 @@ describe("guias", () => {
       const noTexto = textoDoGuia(g).match(/R\$ ?\d{1,3}(?:\.\d{3})*(?:,\d{2})?/g) ?? [];
       for (const v of noTexto) expect(aceitos.has(v), `${g.slug}: ${v}`).toBe(true);
       for (const v of deFora) expect(noTexto, `${g.slug}: ${v} citado`).toContain(v);
-      // Preço de terceiro fica no corpo: título, descrição e resposta só falam da V2O5.
-      for (const curto of [g.titulo, g.descricao, g.resposta]) for (const v of deFora) expect(curto.includes(v), `${g.slug}: ${v}`).toBe(false);
+      // Título e descrição (que vão para o mapa de páginas) só falam de preço da V2O5.
+      for (const curto of [g.titulo, g.descricao]) for (const v of deFora) expect(curto.includes(v), `${g.slug}: ${v}`).toBe(false);
     }
   });
 
@@ -187,10 +204,157 @@ describe("guia de chatbot para WhatsApp", () => {
     expect(texto).toContain("Sistema de atendimento da serventia, lido em 14/10/2026.");
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(paginaDa(g.rota).pronta).toBe(false);
-    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
-    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
+  // 15/12/2026: aprovado em 04/12 e com estreia junto do lote em 04/01/2027 ("pode estrear").
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(estaNoAr(g, new Date("2027-01-03T23:59:00-03:00"))).toBe(false);
+    expect(estaNoAr(g, new Date("2027-01-04T00:00:00-03:00"))).toBe(true);
+  });
+});
+
+describe("guia de quanto custa criar um site", () => {
+  const g = GUIAS.find((x) => x.slug === "quanto-custa-criar-um-site")!;
+  const texto = textoDoGuia(g);
+
+  // 04/12/2026: o Dyones pediu um guia que explique o custo de um site sem a
+  // tabela de pacotes da V2O5. Os preços dela ficam na página da saída.
+  it("explica o custo sem os preços dos pacotes da V2O5, e a saída é a página dos pacotes", () => {
+    for (const p of ofertaDa("sites").pacotes) expect(texto).not.toContain(precoEmTexto(p.preco));
+    const cuidado = PLANOS_DE_CONTINUIDADE.find((p) => p.nome === "Cuidado Técnico")!;
+    expect(texto).not.toContain(mensalEmTexto(cuidado.mensal));
+    expect(g.saida.href).toBe(ofertaDa("sites").rota);
+    for (const id of ["o-que-envolve", "complexidade", "qualidade-do-codigo", "seguranca", "custos-depois-do-ar"]) {
+      expect(g.secoes.map((s) => s.id)).toContain(id);
+    }
+  });
+
+  it("os números do site da Motors são os do case", () => {
+    const itens = CASE_MOTORS.numeros.itens;
+    expect(itens.find((i) => i.valor === 148)?.texto).toContain("sincronizado com o Revenda Mais");
+    expect(itens.find((i) => i.valor === 26)?.texto).toContain("guias publicados");
+    expect(texto).toContain("148 veículos sincronizados");
+    expect(texto).toContain("26 guias publicados");
+    expect(CASE_MOTORS.numeros.fonte).toMatch(/^Banco de dados da Motors Store, lido em 17\/11\/2026\./);
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+  });
+
+  // 15/12/2026: aprovado em 04/12 e com estreia junto do lote em 04/01/2027 ("pode estrear").
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(estaNoAr(g, new Date("2027-01-03T23:59:00-03:00"))).toBe(false);
+    expect(estaNoAr(g, new Date("2027-01-04T00:00:00-03:00"))).toBe(true);
+  });
+});
+
+describe("guia de como aparecer no Google Maps", () => {
+  const g = GUIAS.find((x) => x.slug === "como-aparecer-no-google-maps")!;
+  const texto = textoDoGuia(g);
+
+  // 04/12/2026: tudo o que o Google faz ou exige vem da Central de Ajuda do
+  // Perfil da Empresa; sem número medido de cliente, o exemplo é ilustrativo.
+  it("explica os três critérios do Google, sem preço, e a saída é a Presença Digital Local", () => {
+    for (const criterio of ["Relevância", "Distância", "Destaque"]) expect(texto).toContain(criterio);
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("exemplo ilustrativo");
+    expect(g.saida.href).toBe(ofertaDa("presenca").rota);
+    for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
+  });
+
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
+  });
+});
+
+describe("guia de como pedir avaliação no Google", () => {
+  const g = GUIAS.find((x) => x.slug === "como-pedir-avaliacao-no-google")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: o que o Google permite e proíbe vem da Central de Ajuda e da
+  // política de contribuições do Maps; sem número medido de cliente, os
+  // exemplos são ilustrativos.
+  it("ensina o link e o QR code, lista o que o Google proíbe, sem preço, e sai na Presença Digital Local", () => {
+    expect(texto).toContain("QR code");
+    for (const proibido of ["incentivo", "seletiva", "pressionar", "Conflito de interesse"]) expect(texto).toContain(proibido);
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("exemplo ilustrativo");
+    expect(g.saida.href).toBe(ofertaDa("presenca").rota);
+    for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
+  });
+
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
+  });
+});
+
+describe("guia de tempo de resposta no WhatsApp", () => {
+  const g = GUIAS.find((x) => x.slug === "tempo-de-resposta-no-whatsapp")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: o exemplo real é o Ney, com os números do case; a conta do
+  // custo de demorar é ilustrativa.
+  it("os números do Ney são os do case da Motors, e a conta da loja é ilustrativa", () => {
+    const [clientes, primeiras, crm] = CASE_MOTORS.atendimento.numeros;
+    expect(clientes.valor).toBe(125);
+    expect(texto).toContain("atendeu 125 clientes");
+    expect(primeiras.valor).toBe(93);
+    expect(texto).toContain("93 de 100 primeiras mensagens, com mediana de 38 segundos");
+    expect(crm.valor).toBe(37);
+    expect(texto).toContain("37 contatos já qualificados");
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+    expect(texto).toContain("exemplo ilustrativo");
+  });
+
+  it("não tem preço, ensina a medir e sai no Atendimento com IA", () => {
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("Tempo mediano");
+    expect(g.saida.href).toBe(ofertaDa("atendimento").rota);
+  });
+
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
+  });
+});
+
+describe("guia de preciso de site se tenho Instagram", () => {
+  const g = GUIAS.find((x) => x.slug === "preciso-de-site-se-tenho-instagram")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: como no guia de custo, sem os preços dos pacotes da V2O5; o
+  // único preço é o do domínio, do Registro.br.
+  it("não traz os preços dos pacotes da V2O5, e a saída é Sites & Integrações", () => {
+    for (const p of ofertaDa("sites").pacotes) expect(texto).not.toContain(precoEmTexto(p.preco));
+    expect(g.precosDeTerceiros.map((p) => p.valor)).toEqual(["R$ 40"]);
+    expect(g.saida.href).toBe(ofertaDa("sites").rota);
+    expect(texto).toContain("exemplo ilustrativo");
+  });
+
+  it("os números do site da Motors são os do case", () => {
+    const itens = CASE_MOTORS.numeros.itens;
+    expect(itens.find((i) => i.valor === 148)?.texto).toContain("sincronizado com o Revenda Mais");
+    expect(itens.find((i) => i.valor === 26)?.texto).toContain("guias publicados");
+    expect(itens.find((i) => i.valor === 237)?.texto).toContain("131 pelos formulários do site");
+    expect(itens.find((i) => i.valor === 113)?.texto).toContain("ligados ao veículo que motivou o contato");
+    expect(texto).toContain("148 veículos sincronizados");
+    expect(texto).toContain("26 guias publicados");
+    expect(texto).toContain("131 leads, e 113 deles chegaram ligados ao veículo que motivou o contato");
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+  });
+
+  // 15/12/2026: aprovado pelo Dyones ("Siga") para a estreia do lote em 04/01/2027.
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(paginaDa(g.rota).pronta).toBe(true);
   });
 });

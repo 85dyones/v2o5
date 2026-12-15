@@ -9,6 +9,7 @@ import { Parada, Trecho } from "@/components/rota/Rota";
 import CorpoDaSecao from "@/components/guias/CorpoDaSecao";
 import type { Guia } from "@/conteudo/guias";
 import { dataBR } from "@/conteudo/precos";
+import { estaAgendado } from "@/lib/publicacao";
 import { grafoDoGuia } from "@/lib/schema";
 
 /**
@@ -18,7 +19,9 @@ import { grafoDoGuia } from "@/lib/schema";
  * as fontes e o fecho escuro, com a solução do assunto como segunda saída.
  * Os textos vêm de `conteudo/guias.ts`.
  */
-export default function PaginaDeGuia({ guia }: { guia: Guia }) {
+export default function PaginaDeGuia({ guia, agora }: { guia: Guia; agora: Date }) {
+  // Agendado só aparece nas prévias: em produção a página dá 404 até o dia.
+  const agendado = estaAgendado(guia, agora);
   return (
     <>
       <Topo />
@@ -27,7 +30,7 @@ export default function PaginaDeGuia({ guia }: { guia: Guia }) {
         <Trecho aria-labelledby="titulo-guia" adiada={false} className="!border-b-2 !border-texto" miolo="!py-0">
           <div className="grid grid-cols-12">
             <div className="col-span-12 pb-10 pt-12 md:pb-16 md:pt-20 lg:col-span-8 lg:pr-12">
-              <p className="rotulo mb-5 text-texto-secundario">{guia.rascunho ? "Guia em rascunho" : "Guia"}</p>
+              <p className="rotulo mb-5 text-texto-secundario">{guia.rascunho ? "Guia em rascunho" : agendado ? "Guia agendado" : "Guia"}</p>
               <div className="relative">
                 <Parada />
                 <h1 id="titulo-guia" className="titulo-hero max-w-[20ch]">
@@ -45,7 +48,8 @@ export default function PaginaDeGuia({ guia }: { guia: Guia }) {
                 , fundador da V2O5.
               </p>
               <p className="mt-2 text-sm text-texto-secundario">
-                {guia.publicadoEm ? `Publicado em ${dataBR(guia.publicadoEm)}. ` : ""}Atualizado em {dataBR(guia.atualizadoEm)}.
+                {guia.publicadoEm ? `${agendado ? "Entra no ar em" : "Publicado em"} ${dataBR(guia.publicadoEm)}. ` : ""}Atualizado em{" "}
+                {dataBR(guia.atualizadoEm)}.
               </p>
               <nav aria-labelledby="titulo-indice" className="mt-8">
                 <p id="titulo-indice" className="rotulo text-texto-secundario">
