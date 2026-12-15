@@ -268,3 +268,26 @@ describe("guia de como aparecer no Google Maps", () => {
     expect(paginaDa(g.rota).pronta).toBe(false);
   });
 });
+
+describe("guia de como pedir avaliação no Google", () => {
+  const g = GUIAS.find((x) => x.slug === "como-pedir-avaliacao-no-google")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: o que o Google permite e proíbe vem da Central de Ajuda e da
+  // política de contribuições do Maps; sem número medido de cliente, os
+  // exemplos são ilustrativos.
+  it("ensina o link e o QR code, lista o que o Google proíbe, sem preço, e sai na Presença Digital Local", () => {
+    expect(texto).toContain("QR code");
+    for (const proibido of ["incentivo", "seletiva", "pressionar", "Conflito de interesse"]) expect(texto).toContain(proibido);
+    expect(texto).not.toMatch(/R\$/);
+    expect(texto).toContain("exemplo ilustrativo");
+    expect(g.saida.href).toBe(ofertaDa("presenca").rota);
+    for (const f of g.fontes.filter((f) => f.url.includes("support.google.com"))) expect(f.url).toMatch(/hl=pt-BR$/);
+  });
+
+  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
+    expect(g.rascunho).toBe(true);
+    expect(g.publicadoEm).toBeNull();
+    expect(paginaDa(g.rota).pronta).toBe(false);
+  });
+});

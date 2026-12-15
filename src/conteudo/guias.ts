@@ -679,7 +679,189 @@ const COMO_APARECER_NO_GOOGLE_MAPS: Guia = {
   rascunho: true,
 };
 
-export const GUIAS: Guia[] = [CHATBOT_PARA_WHATSAPP, QUANTO_CUSTA_UM_SITE, COMO_APARECER_NO_GOOGLE_MAPS];
+const GOOGLE_PEDIR_AVALIACOES = "https://support.google.com/business/answer/16816815?hl=pt-BR";
+const GOOGLE_DICAS_AVALIACOES = "https://support.google.com/business/answer/3474122?hl=pt-BR";
+const GOOGLE_POLITICA_CONTRIBUICOES = "https://support.google.com/contributionpolicy/answer/7400114?hl=pt-BR";
+const GOOGLE_RESTRICOES_AVALIACOES = "https://support.google.com/business/answer/14114287?hl=pt-BR";
+const GOOGLE_RESPONDER_AVALIACOES = "https://support.google.com/business/answer/3474050?hl=pt-BR";
+const GOOGLE_DENUNCIAR_AVALIACAO = "https://support.google.com/business/answer/4596773?hl=pt-BR";
+const DECISAO_LOCAL = "https://mercadoeconsumo.com.br/26/03/2025/noticias-varejo/reclame-aqui-96-dos-consumidores-leem-avaliacoes-no-google-antes-de-comprar/";
+
+/**
+ * Guia 5 da pauta (15/12/2026): como pedir avaliação no Google. O que o Google
+ * permite, proíbe e faz vem da Central de Ajuda do Perfil da Empresa e da
+ * política de contribuições do Maps, lidas em 15/12/2026. Os números do Brasil
+ * são do levantamento Decisão Local 2025 (Reclame AQUI com a Harmo), como a
+ * Mercado&Consumo publicou; os dos Estados Unidos, da BrightLocal. Sem número
+ * medido de cliente, o exemplo é marcado como ilustrativo.
+ */
+const COMO_PEDIR_AVALIACAO_NO_GOOGLE: Guia = {
+  slug: "como-pedir-avaliacao-no-google",
+  rota: "/guias/como-pedir-avaliacao-no-google",
+  titulo: "Como pedir avaliação no Google para seus clientes",
+  descricao:
+    "Como pedir avaliação no Google: gerar o link e o QR code, a hora e a mensagem certas para pedir, o que o Google proíbe e como responder cada avaliação.",
+  h1: "Como pedir avaliação no Google para seus clientes",
+  palavraChave: "como pedir avaliação no google",
+  resposta:
+    "Para pedir avaliação no Google, gere o link ou o QR code de avaliação no seu Perfil da Empresa e mande para todo cliente atendido, logo depois do atendimento, com uma mensagem curta e pessoal. O Google permite pedir, mas proíbe oferecer desconto ou brinde em troca, pedir só para quem gostou e pressionar o cliente no balcão.",
+  secoes: [
+    {
+      id: "por-que-pedir",
+      titulo: "Por que vale pedir avaliação",
+      paragrafos: [
+        "Quem procura uma loja, um restaurante ou um prestador de serviço no Google compara as notas antes de ligar. No levantamento Decisão Local 2025, do Reclame AQUI com a Harmo, 96% dos 1.591 entrevistados disseram ler as avaliações de outros consumidores antes de escolher uma loja física, e nove em cada dez descartam empresa com nota abaixo de 4.",
+        "A quantidade também conta. Na pesquisa de consumo local da BrightLocal de 2026, feita com consumidores dos Estados Unidos, 47% disseram não usar empresa com menos de 20 avaliações e 74% consideram só as dos últimos três meses. Ou seja, não basta ter juntado avaliações um dia: elas precisam continuar chegando.",
+        "A boa notícia é que pedir funciona. Na mesma pesquisa, 78% receberam pedido de avaliação de alguma empresa no último ano e 65% avaliaram depois de receber o pedido. O cliente satisfeito costuma avaliar quando alguém lembra e facilita, e o Google ainda conta as avaliações e as notas entre os critérios que decidem quem aparece primeiro no mapa.",
+      ],
+      fonte:
+        "Mercado&Consumo, sobre o levantamento Decisão Local 2025 do Reclame AQUI com a Harmo, publicada em 26/03/2025; BrightLocal, Local Consumer Review Survey 2026; Central de Ajuda do Perfil da Empresa no Google, classificação local; todas lidas em 15/12/2026.",
+    },
+    {
+      id: "link-e-qr-code",
+      titulo: "Passo a passo: o link e o QR code de avaliação",
+      paragrafos: [
+        "O caminho mais curto é mandar o cliente direto para a caixa de avaliação, sem que ele precise procurar a empresa no Google. O link sai do próprio Perfil da Empresa, de graça, em quatro passos:",
+      ],
+      lista: {
+        numerada: true,
+        itens: [
+          "Entre em business.google.com com a conta que administra o perfil. Ele precisa estar verificado, então, se ainda não estiver, comece pela verificação.",
+          "Abra a opção Ler avaliações e toque no ícone de compartilhar, chamado Receba mais avaliações.",
+          "Toque no ícone de copiar para levar o link, ou baixe o QR code. O Google avisa que, por enquanto, o QR code só é gerado no navegador do computador, não no celular.",
+          "Guarde o link onde você consegue colar rápido, como nas respostas rápidas do WhatsApp Business, na assinatura do e-mail e no fim do comprovante.",
+        ],
+      },
+      fechamento: [
+        "O cliente precisa entrar numa Conta do Google para avaliar. A conta pode ser criada com um e-mail que não seja do Gmail, o que vale explicar para quem diz que não tem Google.",
+        "O QR code impresso funciona no balcão, na mesa, na nota fiscal e no cartão que vai junto com a entrega. Ponha uma frase curta ao lado, como \"Conte como foi o seu atendimento\", para o cliente saber o que acontece quando apontar a câmera.",
+      ],
+      fonte: "Central de Ajuda do Perfil da Empresa no Google: pedir avaliações aos clientes e dicas para receber avaliações, lidas em 15/12/2026.",
+    },
+    {
+      id: "quando-e-como-pedir",
+      titulo: "Quando e como pedir sem forçar a barra",
+      paragrafos: [
+        "A melhor hora é logo depois de uma entrega que deu certo, enquanto o cliente ainda lembra do atendimento. Na loja, é a hora de entregar a compra ou o comprovante. No serviço, é quando o trabalho termina e o cliente confere o resultado. Na entrega, é o dia em que o pedido chega.",
+        "Um exemplo ilustrativo: uma oficina de bicicletas no Portão manda, pelo WhatsApp, no fim da tarde em que o cliente retira a bike, a mensagem \"Oi, Carla, obrigado por trazer a sua bike. Se puder contar como foi o atendimento, a sua avaliação ajuda muito quem procura uma oficina no bairro: (link). Qualquer problema na bike, é só chamar aqui.\" A mensagem tem o nome da cliente, um motivo verdadeiro, o link pronto e uma porta aberta para reclamar direto com a oficina.",
+        "No balcão, o pedido pode ser uma frase do atendente na hora de entregar a compra, como \"Se puder, conte no Google como foi, o QR code está aqui no caixa\", e nada mais. O cliente decide se avalia, quando e o que escreve.",
+        "Alguns cuidados fazem diferença na taxa de resposta:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Peça para todos os clientes, do mesmo jeito, e não só para os que pareceram satisfeitos.",
+          "Mande uma mensagem só, com um lembrete no máximo, e nunca cobre a avaliação.",
+          "Escreva como você fala com o cliente no dia a dia, sem texto de robô e sem pedir \"cinco estrelas\".",
+          "Combine com a equipe quem manda o pedido e em que momento, para virar rotina e não depender de lembrar.",
+        ],
+      },
+      fonte: "Central de Ajuda do Perfil da Empresa no Google e política de contribuições do Google Maps, lidas em 15/12/2026.",
+    },
+    {
+      id: "o-que-o-google-proibe",
+      titulo: "O que o Google proíbe ao pedir avaliação",
+      paragrafos: [
+        "A política de contribuições do Google Maps proíbe uma série de práticas comuns no comércio, mesmo quando o dono tem boa intenção. As principais estão na tabela:",
+      ],
+      tabela: {
+        legenda: "O que a política de contribuições do Google Maps proíbe ao pedir avaliação, com exemplos do dia a dia",
+        colunas: ["Prática proibida", "Como aparece no dia a dia"],
+        linhas: [
+          ["Oferecer incentivo", "Desconto, brinde, sorteio ou dinheiro em troca da avaliação"],
+          ["Pedir de forma seletiva", "Mandar o link só para quem elogiou, ou desencorajar quem pode reclamar"],
+          ["Exigir ou pressionar no local", "Condicionar a entrega à avaliação, ou ficar ao lado do cliente até ele avaliar"],
+          ["Pedir conteúdo específico", "Pedir que a avaliação cite o nome de um funcionário"],
+          ["Conflito de interesse", "Avaliação de funcionário, ex-funcionário, familiar ou concorrente"],
+        ],
+      },
+      fechamento: [
+        "Quando encontra engajamento falso, o Google pode remover as avaliações, impedir que o perfil receba novas por um período, tirar as notas do ar e mostrar aos consumidores um aviso de que avaliações falsas foram removidas. Ele avisa o dono antes de aplicar a restrição, e a empresa pode contestar. Nos casos mais graves, a política prevê desde a suspensão de privilégios até o encerramento da conta.",
+        "Comprar avaliação, ou pedir para amigos avaliarem sem nunca terem sido clientes, entra na mesma regra e arrisca justamente o que você quer construir.",
+        "O que continua permitido é o básico: pedir a todos os clientes uma avaliação da experiência real, com o link ou o QR code, mandar um lembrete educado e agradecer quem avaliou, seja a nota alta ou baixa. O próprio Google sugere divulgar o link no comprovante, no e-mail e nas mensagens para o cliente.",
+      ],
+      fonte:
+        "Google, política de contribuições do Maps (engajamento falso e conflito de interesses) e restrições a perfis por avaliações falsas, lidas em 15/12/2026.",
+    },
+    {
+      id: "responder-avaliacoes",
+      titulo: "Como responder as avaliações, boas e ruins",
+      paragrafos: [
+        "No levantamento Decisão Local 2025, 76,5% disseram que as respostas das empresas são fundamentais na escolha do lugar de compra. Responder só é possível com o perfil verificado, e o cliente recebe uma notificação quando você responde. A resposta passa por uma análise do Google, que costuma levar até 10 minutos e às vezes chega a 30 dias.",
+        "Para a resposta ajudar quem lê depois:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Responda todas, inclusive as que só têm a nota.",
+          "Fale do que o cliente contou, com o nome dele, em vez de colar a mesma frase em todas.",
+          "Na avaliação ruim, agradeça, reconheça o que deu errado sem discutir, diga o que mudou e ofereça um contato direto para resolver.",
+          "Não exponha dado do cliente, como telefone, endereço ou detalhe do pedido.",
+        ],
+      },
+      fechamento: [
+        "Um exemplo ilustrativo de resposta a uma avaliação de duas estrelas que reclamou da demora: \"Oi, Marcos, obrigado por contar. A sua bike ficou pronta um dia depois do combinado e você teve que voltar à oficina, o que não devia ter acontecido. Agora avisamos pelo WhatsApp quando o serviço atrasa. Se quiser, me chama no número do perfil que eu resolvo o que ficou pendente.\" Quem lê vê que a oficina ouviu, assumiu o erro e mudou algo.",
+        "Discordar de uma avaliação não é motivo para pedir a remoção. O Google só remove a que viola as políticas, como spam ou linguagem ofensiva. A denúncia é feita no próprio perfil, a análise leva vários dias e cada avaliação aceita uma contestação só.",
+      ],
+      fonte:
+        "Central de Ajuda do Perfil da Empresa no Google: ler e responder avaliações e denunciar avaliações, lidas em 15/12/2026; Mercado&Consumo, publicada em 26/03/2025 e lida em 15/12/2026.",
+    },
+    {
+      id: "sozinho-ou-com-ajuda",
+      titulo: "O que dá para fazer sozinho e quando chamar alguém",
+      paragrafos: [
+        "Gerar o link, imprimir o QR code, pedir e responder dá para fazer sozinho, sem pagar nada ao Google. O que costuma faltar é a rotina: o pedido sai na primeira semana e some na terceira, e as avaliações param de chegar.",
+        "Vale chamar alguém quando o perfil ainda não está verificado, quando chegou uma onda de avaliações ruins ou suspeitas, quando o perfil recebeu restrição do Google ou quando você quer que o pedido saia sozinho depois de cada atendimento, pelo WhatsApp ou pelo sistema de vendas. A [Presença Digital Local](/presenca-digital-local) cuida disso junto com o perfil no Google, o site e as redes.",
+        "Se quiser saber antes onde o seu perfil perde cliente, o [diagnóstico gratuito](/diagnostico) mostra o que corrigir primeiro.",
+      ],
+    },
+  ],
+  perguntas: [
+    {
+      pergunta: "Posso dar desconto para o cliente que avaliar?",
+      resposta:
+        "Não. A política do Google proíbe oferecer pagamento, desconto, brinde ou produto em troca de avaliação, e o Google pode remover as avaliações e restringir o perfil. Pedir a avaliação, sem nada em troca, é permitido.",
+    },
+    {
+      pergunta: "O cliente precisa ter Gmail para avaliar?",
+      resposta:
+        "Precisa de uma Conta do Google, mas ela pode ser criada com um e-mail que não seja do Gmail. Com o link ou o QR code do perfil, ele cai direto na caixa de avaliação.",
+    },
+    {
+      pergunta: "Posso pedir avaliação só para os clientes satisfeitos?",
+      resposta:
+        "Não. O Google proíbe pedir avaliações positivas de forma seletiva e desencorajar as negativas. O certo é pedir para todos os clientes, do mesmo jeito.",
+    },
+    {
+      pergunta: "Dá para apagar uma avaliação negativa?",
+      resposta:
+        "Só o Google remove avaliação, e apenas a que viola as políticas, como spam ou ofensa. Discordar não basta, e a melhor saída é responder com calma e oferecer um contato para resolver.",
+    },
+  ],
+  fontes: [
+    { titulo: "Google, Pedir avaliações aos clientes, lida em 15/12/2026", url: GOOGLE_PEDIR_AVALIACOES },
+    { titulo: "Google, Dicas para receber avaliações, lida em 15/12/2026", url: GOOGLE_DICAS_AVALIACOES },
+    { titulo: "Google, Política de contribuições do Maps: conteúdo proibido e restrito, lida em 15/12/2026", url: GOOGLE_POLITICA_CONTRIBUICOES },
+    { titulo: "Google, Restrições a perfis por avaliações falsas, lida em 15/12/2026", url: GOOGLE_RESTRICOES_AVALIACOES },
+    { titulo: "Google, Ler e responder avaliações, lida em 15/12/2026", url: GOOGLE_RESPONDER_AVALIACOES },
+    { titulo: "Google, Denunciar avaliações inadequadas, lida em 15/12/2026", url: GOOGLE_DENUNCIAR_AVALIACAO },
+    { titulo: "Mercado&Consumo, Reclame Aqui: 96% dos consumidores leem avaliações no Google antes de comprar, publicada em 26/03/2025, lida em 15/12/2026", url: DECISAO_LOCAL },
+    { titulo: "BrightLocal, Local Consumer Review Survey 2026, publicada em 11/02/2026, lida em 15/12/2026", url: BRIGHTLOCAL_AVALIACOES },
+    { titulo: "Google, Dicas para melhorar sua classificação local no Google, lida em 15/12/2026", url: GOOGLE_CLASSIFICACAO },
+  ],
+  precosDeTerceiros: [],
+  saida: { href: PRESENCA.rota, texto: "Ver Presença Digital Local" },
+  publicadoEm: null,
+  atualizadoEm: "2026-12-15",
+  rascunho: true,
+};
+
+export const GUIAS: Guia[] = [
+  CHATBOT_PARA_WHATSAPP,
+  QUANTO_CUSTA_UM_SITE,
+  COMO_APARECER_NO_GOOGLE_MAPS,
+  COMO_PEDIR_AVALIACAO_NO_GOOGLE,
+];
 
 export function guiaDa(slug: string): Guia {
   const guia = GUIAS.find((g) => g.slug === slug);
