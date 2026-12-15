@@ -322,3 +322,35 @@ describe("guia de tempo de resposta no WhatsApp", () => {
     expect(paginaDa(g.rota).pronta).toBe(false);
   });
 });
+
+describe("guia de preciso de site se tenho Instagram", () => {
+  const g = GUIAS.find((x) => x.slug === "preciso-de-site-se-tenho-instagram")!;
+  const texto = textoDoGuia(g);
+
+  // 15/12/2026: como no guia de custo, sem os preços dos pacotes da V2O5; o
+  // único preço é o do domínio, do Registro.br.
+  it("não traz os preços dos pacotes da V2O5, e a saída é Sites & Integrações", () => {
+    for (const p of ofertaDa("sites").pacotes) expect(texto).not.toContain(precoEmTexto(p.preco));
+    expect(g.precosDeTerceiros.map((p) => p.valor)).toEqual(["R$ 40"]);
+    expect(g.saida.href).toBe(ofertaDa("sites").rota);
+    expect(texto).toContain("exemplo ilustrativo");
+  });
+
+  it("os números do site da Motors são os do case", () => {
+    const itens = CASE_MOTORS.numeros.itens;
+    expect(itens.find((i) => i.valor === 148)?.texto).toContain("sincronizado com o Revenda Mais");
+    expect(itens.find((i) => i.valor === 26)?.texto).toContain("guias publicados");
+    expect(itens.find((i) => i.valor === 237)?.texto).toContain("131 pelos formulários do site");
+    expect(itens.find((i) => i.valor === 113)?.texto).toContain("ligados ao veículo que motivou o contato");
+    expect(texto).toContain("148 veículos sincronizados");
+    expect(texto).toContain("26 guias publicados");
+    expect(texto).toContain("131 leads, e 113 deles chegaram ligados ao veículo que motivou o contato");
+    expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
+  });
+
+  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
+    expect(g.rascunho).toBe(true);
+    expect(g.publicadoEm).toBeNull();
+    expect(paginaDa(g.rota).pronta).toBe(false);
+  });
+});

@@ -1014,12 +1014,173 @@ const TEMPO_DE_RESPOSTA_NO_WHATSAPP: Guia = {
   rascunho: true,
 };
 
+const INSTAGRAM_TERMOS = "https://help.instagram.com/581066165581870";
+const STATCOUNTER_BUSCA = "https://gs.statcounter.com/search-engine-market-share/all/brazil";
+const CETIC_TIC_EMPRESAS = "https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf";
+
+/**
+ * Guia 12 da pauta (15/12/2026): tenho Instagram, preciso de site? Sem os
+ * preços dos pacotes da V2O5, como no guia de custo (pedido do Dyones em
+ * 04/12/2026); o único preço é o do domínio, do Registro.br. O exemplo real é
+ * o site da Motors Store, com os números do case.
+ */
+const PRECISO_DE_SITE_SE_TENHO_INSTAGRAM: Guia = {
+  slug: "preciso-de-site-se-tenho-instagram",
+  rota: "/guias/preciso-de-site-se-tenho-instagram",
+  titulo: "Tenho Instagram, preciso de site?",
+  descricao:
+    "Tenho Instagram, preciso de site? O que o perfil faz, o que só o site faz no Google, o risco de depender da conta e quando dá para começar só com a rede social.",
+  h1: "Tenho Instagram, preciso de site?",
+  palavraChave: "preciso de site se tenho instagram",
+  resposta:
+    "Se o seu cliente procura no Google o que você vende, precisa: o Instagram mostra o negócio para quem já segue ou esbarra no perfil, e o site é o que aparece para quem pesquisa e o que continua seu se a conta cair. Se quase todos os clientes chegam por indicação e pelo próprio Instagram, dá para começar sem site, desde que o Perfil da Empresa no Google esteja completo.",
+  secoes: [
+    {
+      id: "o-que-cada-um-faz",
+      titulo: "O que o Instagram faz e o que só o site faz",
+      paragrafos: [
+        "O Instagram é ótimo para mostrar o trabalho, criar relação com quem já conhece a marca e puxar conversa no direct. O site entra em outro momento: quando alguém que nunca ouviu falar de você digita no Google \"marmita fit no Bigorrilho\" ou \"conserto de máquina de lavar em Curitiba\". No Brasil, o Google ficou com 88,41% das buscas em setembro de 2026, segundo a StatCounter.",
+      ],
+      tabela: {
+        legenda: "O que o perfil no Instagram e o site próprio fazem por um pequeno negócio",
+        colunas: ["O que o negócio precisa", "Perfil no Instagram", "Site próprio"],
+        linhas: [
+          ["Mostrar o trabalho para quem já segue", "Faz muito bem, com fotos, vídeos e stories", "Mostra, mas não é onde o seguidor está"],
+          ["Ser achado por quem pesquisa no Google", "Depende do que o Google escolhe mostrar do perfil, sem uma página por serviço", "Cada serviço ganha uma página pensada para a busca"],
+          ["Explicar serviço, preço, prazo e área atendida", "Fica espalhado entre posts e destaques", "Fica organizado, uma página por assunto"],
+          ["Saber de onde veio o cliente", "Só dentro do próprio aplicativo", "Dá para medir o caminho até o WhatsApp"],
+          ["Controlar o endereço e o conteúdo", "As regras e o alcance são da plataforma", "O domínio e o conteúdo são da empresa"],
+        ],
+      },
+      fechamento: [
+        "Os dois não competem. O caminho que funciona para a maioria dos pequenos negócios é o Instagram trazendo quem já se interessou e o site trazendo quem está procurando, com os dois levando para o mesmo WhatsApp.",
+        "Um exemplo ilustrativo: uma confeiteira do Água Verde vende bolos de festa só pelo Instagram e tem a agenda cheia nos fins de semana de quem já a segue. Quem nunca viu o perfil e pesquisa \"bolo de aniversário no Água Verde\" encontra as confeitarias que têm site e perfil no Google. Com uma página para bolos de aniversário, outra para casamento e o WhatsApp em todas, ela passa a disputar também esse cliente, sem mudar nada no Instagram.",
+      ],
+      fonte: "StatCounter, participação dos buscadores no Brasil em setembro de 2026, lida em 15/12/2026.",
+    },
+    {
+      id: "conta-emprestada",
+      titulo: "O perfil fica nas regras da plataforma",
+      paragrafos: [
+        "Quem vende só pelo Instagram construiu a vitrine num terreno que não é dele. Os Termos de Uso do Instagram dizem que a empresa pode parar de fornecer todo o serviço ou parte dele, inclusive desativando o acesso da conta, para proteger a comunidade ou se entender que os termos e as políticas foram violados. Também podem mudar ou encerrar o serviço quando acharem necessário.",
+        "Na prática, isso aparece de três jeitos: a conta suspensa por engano e o tempo perdido para recuperar, a conta invadida, e o alcance que cai de um mês para o outro porque o aplicativo mudou a forma de mostrar os posts. Em qualquer um deles, o cliente que procurava você pelo perfil não encontra mais nada.",
+        "O site, com domínio próprio, continua no ar nesses três casos. É ele que guarda o endereço que vai no cartão, na fachada e no carro, e que leva o cliente ao WhatsApp mesmo quando o perfil está fora do ar.",
+        "Três cuidados reduzem o risco de depender só do perfil:",
+      ],
+      lista: {
+        numerada: false,
+        itens: [
+          "Guarde o contato de quem compra fora do aplicativo, numa planilha ou num CRM, para conseguir falar com o cliente se o perfil sumir.",
+          "Ative a verificação em duas etapas da conta e use um e-mail da empresa no cadastro, e não o de um funcionário.",
+          "Ponha o endereço do site na bio, no cartão e na embalagem, para o cliente saber onde achar você fora do Instagram.",
+        ],
+      },
+      fonte: "Instagram, Termos de Uso, seção 6 (remoção de conteúdo e desativação ou encerramento da conta), lida em 15/12/2026.",
+    },
+    {
+      id: "quem-ja-tem",
+      titulo: "Quantos pequenos negócios têm site",
+      paragrafos: [
+        "Ter site ainda não é regra entre os pequenos. Na pesquisa TIC Empresas 2025, do Cetic.br, 53% das pequenas empresas tinham site, e esse número oscila entre 49% e 54% desde 2019. A pesquisa ouviu 4.174 empresas com dez pessoas ou mais, então entre os microempreendedores a proporção tende a ser menor.",
+        "Na 12ª Pesquisa Pulso dos Pequenos Negócios do Sebrae, de 2026, 82% dos empreendedores disseram que o WhatsApp é o principal canal de comunicação e venda, o Instagram apareceu em segundo, com 57%, e a loja virtual própria caiu de 14% em 2021 para 10% em 2026.",
+        "Ou seja, perto de metade das pequenas empresas ainda não tem um lugar próprio para ser achado no Google. Para quem tem, um site simples, rápido e com uma página para cada serviço já sai na frente de quem depende só do perfil.",
+      ],
+      fonte:
+        "Cetic.br, TIC Empresas 2025, apresentação de lançamento publicada em 15/06/2026; Sebrae, Pesquisa Pulso dos Pequenos Negócios, 12ª edição, publicada em 16/04/2026; as duas lidas em 15/12/2026.",
+    },
+    {
+      id: "quando-da-para-esperar",
+      titulo: "Quando dá para ficar só no Instagram por enquanto",
+      paragrafos: ["Nem todo negócio precisa de site no primeiro mês. Dá para esperar quando estas três coisas são verdade:"],
+      lista: {
+        numerada: false,
+        itens: [
+          "Quase todos os clientes chegam por indicação, pelo próprio Instagram ou passando na porta, e quase ninguém diz que achou você no Google.",
+          "A agenda já está cheia com os clientes que chegam assim.",
+          "O Perfil da Empresa no Google está criado, verificado e completo, com telefone, horário, fotos e o link do WhatsApp, para quem pesquisa achar pelo menos o mapa.",
+        ],
+      },
+      fechamento: [
+        "Se uma delas deixar de ser verdade, como uma agenda com buracos ou um concorrente aparecendo na sua frente no Google, é hora do site. O perfil no Google é gratuito e resolve parte da busca local, mas não tem espaço para explicar cada serviço como uma página própria.",
+        "Para saber de onde os clientes vêm, pergunte nas primeiras mensagens, durante um mês, como a pessoa achou você, e anote numa planilha. Se \"pesquisei no Google\" quase não aparece, pode ser que ninguém procure, mas também pode ser que você simplesmente não apareça para quem procura, e vale pesquisar o seu serviço e o seu bairro para ver quem aparece no lugar.",
+      ],
+    },
+    {
+      id: "o-site-que-funciona",
+      titulo: "O que um site de pequeno negócio precisa ter",
+      paragrafos: ["Um site que trabalha junto com o Instagram não precisa ser grande. Precisa de:"],
+      lista: {
+        numerada: false,
+        itens: [
+          "Domínio próprio, como suaempresa.com.br. O .com.br custa R$ 40 por ano no Registro.br, no CNPJ da sua empresa.",
+          "Uma página para cada serviço importante, com o nome que o cliente usa na busca, o que está incluído, o prazo e a região atendida.",
+          "Botão de WhatsApp em todas as páginas, levando para o mesmo número do perfil.",
+          "Abrir rápido no celular, porque é dele que vem a maior parte das visitas.",
+          "Endereço ou área atendida, horário e o link para o Instagram, para quem chega pelo Google conhecer o trabalho.",
+        ],
+      },
+      fechamento: [
+        "O site da [Motors Store](/cases/motors-store), revenda de seminovos em Curitiba, mostra o que o perfil sozinho não faz: o estoque entra sozinho do Revenda Mais, com 148 veículos sincronizados, e o site tem 26 guias publicados para quem pesquisa antes de comprar. De 05/09 a 17/11, os formulários do site trouxeram 131 leads, e 113 deles chegaram ligados ao veículo que motivou o contato.",
+      ],
+      fonte:
+        "Registro.br, preço do domínio .br, lido em 15/12/2026. StatCounter, acesso por celular, computador e tablet no Brasil, lido em 15/12/2026. Banco de dados da Motors Store, lido em 17/11/2026.",
+    },
+    {
+      id: "sozinho-ou-com-ajuda",
+      titulo: "O que dá para fazer sozinho e quando chamar alguém",
+      paragrafos: [
+        "Registrar o domínio, montar o Perfil da Empresa no Google e fazer uma primeira página num construtor de sites dá para fazer sozinho. O que costuma dar trabalho é o que vem depois: a página abrir rápido no celular, aparecer no Google para a busca certa e levar o contato até o WhatsApp sem se perder.",
+        "Se for usar um construtor de sites pronto, confira três coisas antes de escolher: se dá para usar o seu próprio domínio, se a página abre rápido no celular e se você consegue levar o conteúdo embora caso troque de serviço. Depois que o site estiver no ar, cadastre-o no Search Console, a ferramenta gratuita do Google que mostra por quais buscas ele está aparecendo e quantas pessoas clicaram.",
+        "Vale chamar alguém quando o site precisa aparecer em buscas disputadas, quando cada serviço precisa da sua página ou quando o site tem que puxar informação de um sistema, como estoque, agenda ou catálogo. O [guia de quanto custa criar um site](/guias/quanto-custa-criar-um-site) explica o que muda o preço, e a página de [Sites & Integrações](/criacao-de-sites) mostra os pacotes da V2O5.",
+        "Se quiser saber antes onde o seu negócio perde cliente na internet, o [diagnóstico gratuito](/diagnostico) mostra o que corrigir primeiro.",
+      ],
+    },
+  ],
+  perguntas: [
+    {
+      pergunta: "O Perfil da Empresa no Google não basta?",
+      resposta:
+        "Ele é gratuito e coloca o negócio no mapa, e todo pequeno negócio deveria ter o seu. Mas o perfil não tem uma página para cada serviço, e o site é o que aparece para buscas mais detalhadas e leva o cliente até o WhatsApp.",
+    },
+    {
+      pergunta: "Quanto custa ter um site com domínio próprio?",
+      resposta:
+        "O domínio .com.br custa R$ 40 por ano no Registro.br. O resto depende do que o site precisa fazer, e o guia de quanto custa criar um site explica o que entra no preço.",
+    },
+    {
+      pergunta: "O link na bio substitui um site?",
+      resposta:
+        "O link na bio organiza os contatos para quem já está no perfil, mas não aparece para quem pesquisa no Google e continua dependendo da conta. Ele ajuda, e o site resolve outra parte do caminho.",
+    },
+    {
+      pergunta: "E se a minha conta do Instagram for desativada?",
+      resposta:
+        "Os Termos de Uso permitem que o Instagram pare de fornecer o serviço ou desative o acesso da conta. Com site e domínio próprios, o cliente continua achando a empresa e chegando ao WhatsApp enquanto você tenta recuperar o perfil.",
+    },
+  ],
+  fontes: [
+    { titulo: "StatCounter: participação dos buscadores no Brasil (em inglês), lida em 15/12/2026", url: STATCOUNTER_BUSCA },
+    { titulo: "Instagram: Termos de Uso, lidos em 15/12/2026", url: INSTAGRAM_TERMOS },
+    { titulo: "Cetic.br: TIC Empresas 2025, apresentação de lançamento, publicada em 15/06/2026, lida em 15/12/2026", url: CETIC_TIC_EMPRESAS },
+    { titulo: "Sebrae, WhatsApp se consolida nas vendas on-line (Pesquisa Pulso, 12ª edição), publicada em 16/04/2026, lida em 15/12/2026", url: SEBRAE_PULSO },
+    { titulo: "Registro.br: preço do domínio .br", url: REGISTRO_BR },
+    { titulo: "StatCounter: acesso por celular, computador e tablet no Brasil (em inglês)", url: STATCOUNTER },
+    { titulo: "Case Motors Store: o site de estoque e os números lidos no banco da loja", url: "/cases/motors-store" },
+  ],
+  precosDeTerceiros: [{ valor: "R$ 40", deQuem: "Registro.br, domínio .br por ano", url: REGISTRO_BR }],
+  saida: { href: SITES.rota, texto: "Ver Sites & Integrações" },
+  publicadoEm: null,
+  atualizadoEm: "2026-12-15",
+  rascunho: true,
+};
+
 export const GUIAS: Guia[] = [
   CHATBOT_PARA_WHATSAPP,
   QUANTO_CUSTA_UM_SITE,
   COMO_APARECER_NO_GOOGLE_MAPS,
   COMO_PEDIR_AVALIACAO_NO_GOOGLE,
   TEMPO_DE_RESPOSTA_NO_WHATSAPP,
+  PRECISO_DE_SITE_SE_TENHO_INSTAGRAM,
 ];
 
 export function guiaDa(slug: string): Guia {
