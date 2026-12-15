@@ -1,16 +1,16 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
 import { POSTS, postDa, type PostDoBlog } from "@/conteudo/blog";
 import { pedacosDo, textoDo } from "@/conteudo/guias";
 import { ofertaDa, VALORES_PUBLICOS } from "@/conteudo/ofertas";
-import { metadataDa, PAGINAS, paginaDa } from "@/conteudo/paginas";
+import { metadataDa, PAGINAS, paginaDa, paginasDoSitemap } from "@/conteudo/paginas";
 import { BRL } from "@/conteudo/precos";
 import { contextoDaPagina } from "@/lib/medicao";
+import { estaNoAr } from "@/lib/publicacao";
 import { grafoDoPost, ID_DO_FUNDADOR } from "@/lib/schema";
 import { REDIRECIONAMENTOS_DO_WORDPRESS } from "../next.config";
-import { RAIZ } from "./fonte";
+import { ler, RAIZ, semComentarios } from "./fonte";
 
 /**
  * O molde dos posts (03/12/2026, pauta de guias e blog de 01/12): de 400 a
@@ -44,14 +44,21 @@ describe("blog", () => {
     for (const p of POSTS) {
       expect(p.rota).toBe(`/blog/${p.slug}`);
       expect(postDa(p.slug)).toBe(p);
-      expect(paginaDa(p.rota)).toEqual({ rota: p.rota, titulo: p.titulo, descricao: p.descricao, atualizadaEm: p.atualizadoEm, pronta: !p.rascunho });
+      expect(paginaDa(p.rota)).toEqual({
+        rota: p.rota,
+        titulo: p.titulo,
+        descricao: p.descricao,
+        atualizadaEm: p.atualizadoEm,
+        pronta: !p.rascunho,
+        ...(p.publicadoEm ? { publicaEm: p.publicadoEm } : {}),
+      });
       expect(existsSync(join(RAIZ, "src/app", p.rota, "page.tsx")), p.rota).toBe(true);
       expect(contextoDaPagina(p.rota), p.rota).toEqual({ page_type: "post" });
     }
   });
 
   it("rascunho leva noindex, fica fora do sitemap e não tem data de publicação", () => {
-    const noSitemap = new Set(sitemap().map((u) => new URL(u.url).pathname));
+    const noSitemap = new Set(paginasDoSitemap(new Date()).map((u) => new URL(u.url).pathname));
     for (const p of POSTS.filter((x) => x.rascunho)) {
       expect(noSitemap.has(p.rota), p.rota).toBe(false);
       expect(metadataDa(p.rota).robots, p.rota).toEqual({ index: false, follow: true });
@@ -59,11 +66,32 @@ describe("blog", () => {
     }
   });
 
-  it("enquanto todo post é rascunho, /blog segue redirecionando para /guias", () => {
-    const redireciona = REDIRECIONAMENTOS_DO_WORDPRESS.some((r) => r.source === "/blog" && r.destination === "/guias");
-    if (POSTS.every((p) => p.rascunho)) expect(redireciona).toBe(true);
+  // 15/12/2026: `/blog` virou o índice; antes do primeiro post, leva a `/guias` só em produção e sem 301.
+  it("/blog é o índice, que leva a /guias em produção até o primeiro post entrar no ar", () => {
+    expect(REDIRECIONAMENTOS_DO_WORDPRESS.some((r) => r.source === "/blog")).toBe(false);
+    const indice = semComentarios(ler("src/app/blog/page.tsx"));
+    expect(indice).toMatch(/if \(emProducao\(\)\) redirect\("\/guias"\);/);
+    expect(indice).not.toMatch(/permanentRedirect/);
+    expect(contextoDaPagina("/blog")).toEqual({ page_type: "post" });
     // Nenhum redirecionamento pega o endereço de um post.
     for (const p of POSTS) expect(REDIRECIONAMENTOS_DO_WORDPRESS.some((r) => r.source === p.rota), p.rota).toBe(false);
+  });
+
+  it("post aprovado tem dia marcado, e a página dá 404 em produção até o dia chegar", () => {
+    for (const p of POSTS.filter((x) => !x.rascunho)) expect(p.publicadoEm, p.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const p of POSTS) {
+      const pagina = semComentarios(ler(`src/app${p.rota}/page.tsx`));
+      expect(pagina, p.slug).toMatch(/if \(!estaNoAr\(POST, agora\) && emProducao\(\)\) notFound\(\);/);
+    }
+  });
+
+  // 15/12/2026: aprovado em 04/12, agendado para a segunda depois da estreia dos guias.
+  it("o primeiro post entra no ar em 11/01/2027", () => {
+    const p = postDa("pequeno-negocio-no-mapa-sem-perder-a-essencia");
+    expect(p.rascunho).toBe(false);
+    expect(p.publicadoEm).toBe("2027-01-11");
+    expect(estaNoAr(p, new Date("2027-01-10T23:59:00-03:00"))).toBe(false);
+    expect(estaNoAr(p, new Date("2027-01-11T00:00:00-03:00"))).toBe(true);
   });
 
   it("título até 60 caracteres, descrição de 150 a 160 e de 400 a 700 palavras", () => {

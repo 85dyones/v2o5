@@ -225,7 +225,8 @@ export function contextoDaPagina(pathname: string): ContextoDaPagina {
   if (rota === "/diagnostico/recebido") return { page_type: "recebido" };
   if (rota === "/sobre") return { page_type: "sobre" };
   if (rota.startsWith("/guias")) return { page_type: "guia" };
-  if (rota.startsWith("/blog/")) return { page_type: "post" };
+  // O índice `/blog` conta como post, como `/guias` conta como guia (15/12/2026).
+  if (rota === "/blog" || rota.startsWith("/blog/")) return { page_type: "post" };
   if (rota === "/privacidade") return { page_type: "privacidade" };
   if (rota === "/nao-encontrada") return { page_type: "nao-encontrada" };
   return { page_type: "outra" };

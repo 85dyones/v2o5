@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { metadataDa, PAGINAS } from "@/conteudo/paginas";
+import { metadataDa, PAGINAS, paginaDa, paginaNoAr, paginasDoSitemap } from "@/conteudo/paginas";
 import { LINHAS, NAVEGACAO } from "@/conteudo/home";
-import sitemap from "@/app/sitemap";
 import { arquivos, ler, semComentarios } from "./fonte";
 
 /**
@@ -43,11 +42,48 @@ describe("mapa de páginas", () => {
     expect(semComentarios(ler("src/app/layout.tsx"))).not.toMatch(/canonical/);
   });
 
-  it("página em construção leva noindex e fica fora do sitemap", () => {
-    const noSitemap = new Set(sitemap().map((u) => new URL(u.url).pathname));
+  it("página em construção ou com dia ainda por vir leva noindex e fica fora do sitemap", () => {
+    const agora = new Date();
+    const noSitemap = new Set(paginasDoSitemap(agora).map((u) => new URL(u.url).pathname));
     for (const p of PAGINAS) {
-      expect(noSitemap.has(p.rota), p.rota).toBe(p.pronta);
-      expect(metadataDa(p.rota).robots, p.rota).toEqual(p.pronta ? undefined : { index: false, follow: true });
+      expect(noSitemap.has(p.rota), p.rota).toBe(paginaNoAr(p, agora));
+      expect(metadataDa(p.rota, agora).robots, p.rota).toEqual(paginaNoAr(p, agora) ? undefined : { index: false, follow: true });
+    }
+  });
+
+  // 15/12/2026: guia aprovado entra no ar sozinho à meia-noite de Brasília do dia marcado.
+  it("página agendada entra no sitemap e perde o noindex à meia-noite de Brasília do dia", () => {
+    const agendadas = PAGINAS.filter((p) => p.pronta && p.publicaEm);
+    expect(agendadas.length).toBeGreaterThan(0);
+    for (const p of agendadas) {
+      const vespera = new Date(`${p.publicaEm}T00:00:00-03:00`);
+      vespera.setMinutes(vespera.getMinutes() - 1);
+      const meiaNoite = new Date(`${p.publicaEm}T00:00:00-03:00`);
+      expect(paginaNoAr(p, vespera), p.rota).toBe(false);
+      expect(paginaNoAr(p, meiaNoite), p.rota).toBe(true);
+      expect(metadataDa(p.rota, vespera).robots, p.rota).toEqual({ index: false, follow: true });
+      expect(metadataDa(p.rota, meiaNoite).robots, p.rota).toBeUndefined();
+      expect(paginasDoSitemap(vespera).some((u) => new URL(u.url).pathname === p.rota), p.rota).toBe(false);
+      expect(paginasDoSitemap(meiaNoite).some((u) => new URL(u.url).pathname === p.rota), p.rota).toBe(true);
+    }
+  });
+
+  it("os índices /guias e /blog entram no ar com o primeiro texto", () => {
+    const primeiro = (rotas: string) =>
+      PAGINAS.filter((p) => p.rota.startsWith(rotas) && p.pronta && p.publicaEm)
+        .map((p) => p.publicaEm as string)
+        .sort()[0];
+    expect(paginaDa("/guias").publicaEm).toBe(primeiro("/guias/"));
+    expect(paginaDa("/blog").publicaEm).toBe(primeiro("/blog/"));
+  });
+
+  it("o sitemap da rota lê a hora do cache, e as páginas com dia usam generateMetadata com essa hora", () => {
+    expect(semComentarios(ler("src/app/sitemap.ts"))).toMatch(/paginasDoSitemap\(await horaDaPublicacao\(\)\)/);
+    for (const p of PAGINAS.filter((x) => x.publicaEm || x.rota === "/guias" || x.rota === "/blog")) {
+      const pagina = semComentarios(ler(`src/app${p.rota}/page.tsx`));
+      expect(pagina, p.rota).toMatch(/generateMetadata/);
+      expect(pagina, p.rota).toMatch(/metadataDa\([^)]*, await horaDaPublicacao\(\)\)/);
+      expect(pagina, p.rota).not.toMatch(/new Date\(\)/);
     }
   });
 

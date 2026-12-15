@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, MetadataRoute } from "next";
 import { POSTS } from "@/conteudo/blog";
 import { GUIAS } from "@/conteudo/guias";
+import { inicioDoDia, primeiroDia } from "@/lib/publicacao";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * O mapa de páginas do site (`memory/context/seo.md`), num lugar só.
@@ -12,6 +14,10 @@ import { GUIAS } from "@/conteudo/guias";
  *
  * `atualizadaEm` é a data da última mudança de conteúdo da página, à mão:
  * é o `lastModified` do sitemap e precisa dizer a verdade.
+ *
+ * `publicaEm` (15/12/2026) é o dia em que uma página pronta entra no ar: até
+ * lá segue com `noindex` e fora do sitemap. Vale para guias, posts e os dois
+ * índices; `paginaNoAr` junta as duas coisas.
  */
 export interface Pagina {
   rota: string;
@@ -19,7 +25,26 @@ export interface Pagina {
   descricao: string;
   atualizadaEm: string;
   pronta: boolean;
+  /** Dia (`AAAA-MM-DD`, Brasília) em que a página entra no ar; sem ele, entra quando fica pronta. */
+  publicaEm?: string;
 }
+
+/** Pronta e, se tem dia marcado, com o dia já chegado. */
+export function paginaNoAr(p: Pagina, agora?: Date): boolean {
+  if (!p.pronta) return false;
+  if (!p.publicaEm) return true;
+  return inicioDoDia(p.publicaEm) <= (agora ?? new Date());
+}
+
+/** O dia de publicação de um guia ou post, se ele tem um. */
+const dia = (publicadoEm: string | null) => (publicadoEm ? { publicaEm: publicadoEm } : {});
+
+/** A última mudança entre os aprovados, para o `lastModified` do índice. */
+const ultimaMudanca = (itens: { rascunho: boolean; atualizadoEm: string }[], padrao: string) =>
+  itens.filter((i) => !i.rascunho).map((i) => i.atualizadoEm).sort().reverse()[0] ?? padrao;
+
+const PRIMEIRO_GUIA = primeiroDia(GUIAS);
+const PRIMEIRO_POST = primeiroDia(POSTS);
 
 export const TITULO_PADRAO = "V2O5 Vendas e Tecnologia | Digitalização para pequenos negócios";
 
@@ -139,13 +164,24 @@ export const PAGINAS: Pagina[] = [
     rota: "/guias",
     titulo: "Guias",
     descricao: "Guias práticos para quem vende pelo WhatsApp: como aparecer no Google e atender bem quem chega.",
-    atualizadaEm: "2026-11-27",
-    pronta: false,
+    // O índice entra no ar com o primeiro guia (15/12/2026).
+    atualizadaEm: ultimaMudanca(GUIAS, "2026-11-27"),
+    pronta: PRIMEIRO_GUIA !== undefined,
+    ...(PRIMEIRO_GUIA ? { publicaEm: PRIMEIRO_GUIA } : {}),
   },
-  // Um guia por rota (`guias.ts`, 01/12/2026); rascunho fica fora do índice.
-  ...GUIAS.map((g) => ({ rota: g.rota, titulo: g.titulo, descricao: g.descricao, atualizadaEm: g.atualizadoEm, pronta: !g.rascunho })),
-  // Um post por rota (`blog.ts`, 03/12/2026), com a mesma regra do rascunho.
-  ...POSTS.map((p) => ({ rota: p.rota, titulo: p.titulo, descricao: p.descricao, atualizadaEm: p.atualizadoEm, pronta: !p.rascunho })),
+  // Um guia por rota (`guias.ts`, 01/12/2026); rascunho fica fora do índice e agendado entra no dia.
+  ...GUIAS.map((g) => ({ rota: g.rota, titulo: g.titulo, descricao: g.descricao, atualizadaEm: g.atualizadoEm, pronta: !g.rascunho && g.publicadoEm !== null, ...dia(g.publicadoEm) })),
+  {
+    rota: "/blog",
+    titulo: "Blog",
+    descricao: "Textos do Dyones Oliveira sobre presença digital, atendimento e o dia a dia de quem vende pelo WhatsApp.",
+    // O índice entra no ar com o primeiro post; até lá `/blog` leva a `/guias` (15/12/2026).
+    atualizadaEm: ultimaMudanca(POSTS, "2026-12-15"),
+    pronta: PRIMEIRO_POST !== undefined,
+    ...(PRIMEIRO_POST ? { publicaEm: PRIMEIRO_POST } : {}),
+  },
+  // Um post por rota (`blog.ts`, 03/12/2026), com a mesma regra do guia.
+  ...POSTS.map((p) => ({ rota: p.rota, titulo: p.titulo, descricao: p.descricao, atualizadaEm: p.atualizadoEm, pronta: !p.rascunho && p.publicadoEm !== null, ...dia(p.publicadoEm) })),
   {
     rota: "/privacidade",
     titulo: "Política de privacidade",
@@ -172,6 +208,14 @@ export function tituloDaRota(rota: string): string | null {
   return limpa === "/" ? pagina.titulo : `${pagina.titulo}${SUFIXO_DO_TITULO}`;
 }
 
+/** Só as páginas no ar, com a data real da última mudança de conteúdo (`app/sitemap.ts`). */
+export function paginasDoSitemap(agora: Date): MetadataRoute.Sitemap {
+  return PAGINAS.filter((p) => paginaNoAr(p, agora)).map((p) => ({
+    url: `${SITE_URL}${p.rota === "/" ? "/" : p.rota}`,
+    lastModified: new Date(`${p.atualizadaEm}T12:00:00-03:00`),
+  }));
+}
+
 export function paginaDa(rota: string): Pagina {
   const pagina = PAGINAS.find((p) => p.rota === rota);
   if (!pagina) throw new Error(`Rota fora do mapa de páginas: ${rota}`);
@@ -181,8 +225,12 @@ export function paginaDa(rota: string): Pagina {
 /** Bloco da marca (`design/marca/bloco-1080.png`), igual ao avatar das redes. */
 const IMAGEM_SOCIAL = { url: "/opengraph-image.png", width: 1080, height: 1080, alt: "V2O5 Vendas e Tecnologia" };
 
-/** `metadata` de uma página do mapa: título, descrição, canonical e robôs. */
-export function metadataDa(rota: string): Metadata {
+/**
+ * `metadata` de uma página do mapa: título, descrição, canonical e robôs.
+ * Página com dia marcado passa `agora` (`horaDaPublicacao`), para o `noindex`
+ * sair no dia sem deploy.
+ */
+export function metadataDa(rota: string, agora?: Date): Metadata {
   const p = paginaDa(rota);
   return {
     // A home usa o título inteiro; as internas passam pelo modelo do layout.
@@ -200,6 +248,6 @@ export function metadataDa(rota: string): Metadata {
       images: [IMAGEM_SOCIAL],
     },
     twitter: { card: "summary", title: p.titulo, description: p.descricao, images: [IMAGEM_SOCIAL.url] },
-    robots: p.pronta ? undefined : { index: false, follow: true },
+    robots: paginaNoAr(p, agora) ? undefined : { index: false, follow: true },
   };
 }

@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
 import { CASE_16VC, CASE_MOTORS } from "@/conteudo/case";
 import { GUIAS, pedacosDo, textoDo, type Guia } from "@/conteudo/guias";
 import { ofertaDa, PLANOS_DE_CONTINUIDADE, VALORES_PUBLICOS } from "@/conteudo/ofertas";
-import { metadataDa, PAGINAS, paginaDa } from "@/conteudo/paginas";
+import { metadataDa, PAGINAS, paginaDa, paginasDoSitemap } from "@/conteudo/paginas";
+import { estaNoAr } from "@/lib/publicacao";
 import { BRL, mensalEmTexto, precoEmTexto } from "@/conteudo/precos";
 import { grafoDoGuia, ID_DO_FUNDADOR } from "@/lib/schema";
 import { ler, RAIZ, semComentarios } from "./fonte";
@@ -47,17 +47,34 @@ describe("guias", () => {
   it("cada guia é uma rota do mapa com page.tsx próprio, com os dados do guia", () => {
     for (const g of GUIAS) {
       expect(g.rota).toBe(`/guias/${g.slug}`);
-      expect(paginaDa(g.rota)).toEqual({ rota: g.rota, titulo: g.titulo, descricao: g.descricao, atualizadaEm: g.atualizadoEm, pronta: !g.rascunho });
+      expect(paginaDa(g.rota)).toEqual({
+        rota: g.rota,
+        titulo: g.titulo,
+        descricao: g.descricao,
+        atualizadaEm: g.atualizadoEm,
+        pronta: !g.rascunho,
+        ...(g.publicadoEm ? { publicaEm: g.publicadoEm } : {}),
+      });
       expect(existsSync(join(RAIZ, "src/app", g.rota, "page.tsx")), g.rota).toBe(true);
     }
   });
 
   it("rascunho leva noindex, fica fora do sitemap e não tem data de publicação", () => {
-    const noSitemap = new Set(sitemap().map((u) => new URL(u.url).pathname));
+    const noSitemap = new Set(paginasDoSitemap(new Date()).map((u) => new URL(u.url).pathname));
     for (const g of GUIAS.filter((x) => x.rascunho)) {
       expect(noSitemap.has(g.rota), g.rota).toBe(false);
       expect(metadataDa(g.rota).robots, g.rota).toEqual({ index: false, follow: true });
       expect(g.publicadoEm, g.rota).toBeNull();
+    }
+  });
+
+  // 15/12/2026: aprovado sem dia não entra no ar; com dia, entra sozinho.
+  it("guia aprovado tem dia marcado, e a página dá 404 em produção até o dia chegar", () => {
+    for (const g of GUIAS.filter((x) => !x.rascunho)) expect(g.publicadoEm, g.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const g of GUIAS) {
+      const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
+      expect(pagina, g.slug).toMatch(/const agora = await horaDaPublicacao\(\);/);
+      expect(pagina, g.slug).toMatch(/if \(!estaNoAr\(GUIA, agora\) && emProducao\(\)\) notFound\(\);/);
     }
   });
 
@@ -187,11 +204,12 @@ describe("guia de chatbot para WhatsApp", () => {
     expect(texto).toContain("Sistema de atendimento da serventia, lido em 14/10/2026.");
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(paginaDa(g.rota).pronta).toBe(false);
-    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
-    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
+  // 15/12/2026: aprovado em 04/12 e com estreia junto do lote em 04/01/2027 ("pode estrear").
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(estaNoAr(g, new Date("2027-01-03T23:59:00-03:00"))).toBe(false);
+    expect(estaNoAr(g, new Date("2027-01-04T00:00:00-03:00"))).toBe(true);
   });
 });
 
@@ -221,11 +239,12 @@ describe("guia de quanto custa criar um site", () => {
     expect(texto).toContain("Banco de dados da Motors Store, lido em 17/11/2026.");
   });
 
-  it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
-    expect(g.rascunho).toBe(true);
-    expect(paginaDa(g.rota).pronta).toBe(false);
-    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
-    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
+  // 15/12/2026: aprovado em 04/12 e com estreia junto do lote em 04/01/2027 ("pode estrear").
+  it("está aprovado e entra no ar em 04/01/2027", () => {
+    expect(g.rascunho).toBe(false);
+    expect(g.publicadoEm).toBe("2027-01-04");
+    expect(estaNoAr(g, new Date("2027-01-03T23:59:00-03:00"))).toBe(false);
+    expect(estaNoAr(g, new Date("2027-01-04T00:00:00-03:00"))).toBe(true);
   });
 });
 
@@ -245,8 +264,7 @@ describe("guia de como aparecer no Google Maps", () => {
 
   it("é rascunho até o Dyones aprovar, e a página devolve 404 em produção", () => {
     expect(g.rascunho).toBe(true);
+    expect(g.publicadoEm).toBeNull();
     expect(paginaDa(g.rota).pronta).toBe(false);
-    const pagina = semComentarios(ler(`src/app${g.rota}/page.tsx`));
-    expect(pagina).toMatch(/GUIA\.rascunho && process\.env\.VERCEL_ENV === "production"\) notFound\(\)/);
   });
 });

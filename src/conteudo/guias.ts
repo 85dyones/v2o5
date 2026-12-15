@@ -10,7 +10,8 @@ import { mensalEmTexto, precoEmTexto } from "@/conteudo/precos";
  * Cada guia vira uma rota do mapa de páginas (`paginas.ts`) e ganha um
  * `page.tsx` próprio em `src/app/guias/<slug>/`. Guia com `rascunho: true`
  * leva `noindex`, fica fora do sitemap e devolve 404 em produção: só aparece
- * nas prévias da Vercel até o Dyones aprovar o texto.
+ * nas prévias da Vercel até o Dyones aprovar o texto. Aprovado, ganha o dia
+ * em `publicadoEm` e entra no ar sozinho nesse dia (`lib/publicacao.ts`).
  *
  * Os números dos cases ficam escritos aqui (`case.ts` importa `home.ts`, e o
  * mapa de páginas importa este arquivo); `tests/guias.test.ts` confere cada
@@ -77,7 +78,7 @@ export interface Guia {
   precosDeTerceiros: PrecoDeTerceiro[];
   /** A saída comercial: a solução que resolve o assunto do guia. */
   saida: { href: string; texto: string };
-  /** Data de publicação; `null` enquanto é rascunho. */
+  /** Dia em que entra no ar (`AAAA-MM-DD`, Brasília); `null` enquanto é rascunho. */
   publicadoEm: string | null;
   atualizadoEm: string;
   rascunho: boolean;
@@ -279,9 +280,9 @@ const CHATBOT_PARA_WHATSAPP: Guia = {
   ],
   precosDeTerceiros: [],
   saida: { href: ATENDIMENTO.rota, texto: "Ver o Atendimento com IA" },
-  publicadoEm: null,
+  publicadoEm: "2027-01-04",
   atualizadoEm: "2026-12-04",
-  rascunho: true,
+  rascunho: false,
 };
 
 const SITES = ofertaDa("sites");
@@ -502,9 +503,9 @@ const QUANTO_CUSTA_UM_SITE: Guia = {
     { valor: "R$ 49", deQuem: "Google Workspace Business Starter, plano flexível", url: WORKSPACE },
   ],
   saida: { href: SITES.rota, texto: "Ver Sites & Integrações" },
-  publicadoEm: null,
+  publicadoEm: "2027-01-04",
   atualizadoEm: "2026-12-04",
-  rascunho: true,
+  rascunho: false,
 };
 
 const PRESENCA = ofertaDa("presenca");
