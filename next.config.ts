@@ -55,7 +55,6 @@ export const REDIRECIONAMENTOS_DO_WORDPRESS = [
   { source: "/solucoes", destination: "/" },
   { source: "/contrate", destination: "/diagnostico" },
   { source: "/politica-privacidade", destination: "/privacidade" },
-  { source: "/blog", destination: "/guias" },
   { source: "/author/dyones", destination: "/sobre" },
   { source: "/feed", destination: "/sitemap.xml" },
   { source: "/comments/feed", destination: "/sitemap.xml" },

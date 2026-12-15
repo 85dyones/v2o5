@@ -6,7 +6,8 @@ Home `/` (1) · soluções `/agente-de-ia-para-whatsapp`, `/automacao-com-ia`, `
 Termos gerais ("agência de IA") são disputados: home carrega marca; busca qualificada vem das soluções com recorte e do automotivo. Demanda veio de autocomplete, sem ferramenta paga: validar no Planejador de Palavras-chave.
 
 ## Redirecionamentos do WordPress (testar em `next.config.ts`)
-`/jornada/`→`/sobre` · `/solucoes/`→`/` · `/contrate/`→`/diagnostico` · `/politica-privacidade/`→`/privacidade` · `/blog/`→`/guias` · `/author/dyones/`→`/sobre` (301) · `/hello-world/`, `/test-post/` (410) · `/feed/`, `/comments/feed/`, `/wp-sitemap*.xml`→`/sitemap.xml`.
+`/jornada/`→`/sobre` · `/solucoes/`→`/` · `/contrate/`→`/diagnostico` · `/politica-privacidade/`→`/privacidade` · `/author/dyones/`→`/sobre` (301) · `/hello-world/`, `/test-post/` (410) · `/feed/`, `/comments/feed/`, `/wp-sitemap*.xml`→`/sitemap.xml`.
+`/blog/` (15/12/2026): virou o índice do blog. Até o primeiro post entrar no ar, a página leva a `/guias` com redirecionamento temporário; no dia do post, mostra o índice.
 
 ## Técnico (herdado da Motors)
 `lang="pt-BR"`; canonical relativo por página, nunca no layout raiz; título e descrição únicos (teste); `sitemap.ts` com `lastModified` real; `robots.ts` com robôs de IA no grupo geral; `llms.txt` (baixa prioridade: Google diz não precisar); IndexNow por cron; Search Console + Bing Webmaster Tools; 404 com saída.
