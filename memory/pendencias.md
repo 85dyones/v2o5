@@ -36,7 +36,7 @@ Atualize ao resolver: mova a decisão para `decisoes.md` e apague daqui.
 33. ~~Aprovar no preview os rascunhos de escopo de 27/10.~~ Aprovados pelo Dyones em 27/10 ("siga sua recomendação"); `oferta.md`, "Quantidades redigidas em 27/10".
 34. Skill `diagnostico-presenca`: ~~subir a versão nova no claude.ai~~ a de 25/11 (Atendimento com IA no lugar do Sprint, sem a Presença Assistida; 88 arquivos, SHA-256 `f5d6bc44…`) está no claude.ai desde 25/11 (Dyones: "já subi a skill"), no lugar das de 27/10, 12/11 e 17/11. Falta só levar os mesmos arquivos ao repositório presenca-digital.
 35. ~~Agente do n8n: publicar o rascunho `fd17c4fd` do fluxo "V2O5 · Agente de IA".~~ Publicado pelo Dyones em 27/10; versão ativa conferida.
-36. Next.js 16.4.0 com vulnerabilidade crítica (`npm audit`, 27/10): subir para 16.4.3 num PR à parte (tarefa sugerida na sessão de 27/10).
+36. ~~Next.js 16.4.0 com vulnerabilidade crítica (`npm audit`, 27/10): subir para 16.4.3 num PR à parte.~~ Feito; em 30/12 subiu da 16.4.3 para a 16.5.3 (falhas moderadas), com `npm audit` zerado.
 
 ## Técnicas
 - `/precos`, `/diagnostico` e `/privacidade` ficaram prontas em 10/10, `/cases/motors-store` em 11/10, o hub `/segmentos/revendas-de-veiculos` em 12/10, as cinco páginas de solução, `/sobre` e a camada de dados (GA4, Pixel, CAPI; só falta ligar os IDs, pendência 16) em 13/10; faltam `/gestao-de-trafego` (fase 2; o molde `PaginaDeSolucao` serve) e `/guias` (com `noindex` até terem texto). Próxima: a troca do DNS. Depois: formulário do diagnóstico embutido nas páginas de solução (plano 6.1) e as páginas de recorte automotivo.
