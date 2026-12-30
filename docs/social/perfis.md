@@ -29,7 +29,7 @@ Pendentes: banner do LinkedIn com o seu retrato (falta a foto, pendência 24b), 
 | Facebook | Não existe página | Falta para anúncios, WhatsApp e `sameAs` |
 | Perfil da Empresa | Não verificado, texto diz "de Curitiba" e "Curitiba e região" | Trocar pelo texto abaixo |
 
-O endereço do LinkedIn precisa continuar `v2o5-consutoria` (é o que está no `sameAs` do site). Trocar o endereço da página exige mudar o schema junto.
+O endereço do LinkedIn é `v2o5-vendas-e-tecnologia` (conferido em 30/12/2026; o antigo `v2o5-consutoria` redireciona). Está no `sameAs` e no rodapé do site: trocar o endereço da página exige mudar `EMPRESA.redes` junto.
 
 ## LinkedIn (página da empresa)
 

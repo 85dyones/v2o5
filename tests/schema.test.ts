@@ -63,7 +63,7 @@ describe("grafo da home", () => {
     const o = organizacao();
     expect(o.sameAs).toEqual([
       "https://www.instagram.com/v2o5_consultoria/",
-      "https://www.linkedin.com/company/v2o5-consutoria/",
+      "https://www.linkedin.com/company/v2o5-vendas-e-tecnologia/",
     ]);
     expect(o).not.toHaveProperty("aggregateRating");
   });

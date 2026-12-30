@@ -171,7 +171,7 @@ Os CTAs e os links de WhatsApp e e-mail não têm JavaScript próprio: levam `da
 
 `data-local` em uso, por rota (topo, menu do celular e rodapé são iguais em todas):
 
-- Comuns: `click_email` → `rodape`, `click_whatsapp` → `rodape`, `cta_click` → `menu`, `cta_click` → `rodape`, `cta_click` → `topo`. O `menu` só existe no celular.
+- Comuns: `click_email` → `rodape`, `click_rede` → `rodape` (30/12, Instagram e LinkedIn), `click_whatsapp` → `rodape`, `cta_click` → `menu`, `cta_click` → `rodape`, `cta_click` → `topo`. O `menu` só existe no celular.
 
 | Rota | `cta_click` | `click_whatsapp` | `click_email` |
 |---|---|---|---|
