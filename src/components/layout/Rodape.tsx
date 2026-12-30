@@ -23,6 +23,12 @@ const RECURSOS = [
   { rotulo: "Automação com IA", href: "/automacao-com-ia" },
 ];
 
+/** Os perfis oficiais, os mesmos do `sameAs` do schema (30/12/2026). */
+const REDES = [
+  { rotulo: "Instagram", href: EMPRESA.redes.instagram },
+  { rotulo: "LinkedIn", href: EMPRESA.redes.linkedin },
+];
+
 const LINK = "inline-flex min-h-9 items-center transition-colors hover:text-texto";
 
 export default function Rodape() {
@@ -101,6 +107,16 @@ export default function Rodape() {
                 {EMPRESA.email}
               </a>
             </li>
+          </ul>
+          <h3 className="rotulo mt-8 text-texto">Redes</h3>
+          <ul className="mt-4 space-y-0.5 text-[0.9375rem] text-texto-secundario">
+            {REDES.map((r) => (
+              <li key={r.href}>
+                <a href={r.href} target="_blank" rel="noopener" className={LINK} data-evento="click_rede" data-local="rodape">
+                  {r.rotulo}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

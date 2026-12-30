@@ -814,10 +814,10 @@ export const EMPRESA = {
    */
   email: "diagnostico@v2o5.com.br",
   emailPrivacidade: "privacidade@v2o5.com.br",
-  /** Perfis oficiais (Dyones, 28/10). Entram no `sameAs` do schema. */
+  /** Perfis oficiais (Dyones, 28/10; endereço novo do LinkedIn conferido em 30/12). Entram no `sameAs` do schema e no rodapé. */
   redes: {
     instagram: "https://www.instagram.com/v2o5_consultoria/",
-    linkedin: "https://www.linkedin.com/company/v2o5-consutoria/",
+    linkedin: "https://www.linkedin.com/company/v2o5-vendas-e-tecnologia/",
   },
   /** Fundação da V2O5, pelo Dyones (13/10): dezembro de 2019. Vai para o schema (`foundingDate`) e para `/sobre`. */
   fundacao: "2019-12",
